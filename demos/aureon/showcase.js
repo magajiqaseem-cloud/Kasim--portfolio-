@@ -3,12 +3,12 @@
     blue: ['exterior', 'drive'],
     gold: ['exterior', 'tailgate', 'interior', 'drive'],
     red: ['exterior', 'interior'],
-    green: ['exterior', 'interior', 'drive']
+    green: ['exterior', 'tailgate', 'interior', 'drive']
   };
   const labels = {
     exterior: 'Exterior',
     interior: 'Interior',
-    tailgate: 'Tailgate opening',
+    tailgate: 'Tailgate view',
     drive: 'Test drive'
   };
   const cars = document.querySelector('#showcase-cars');
@@ -27,7 +27,7 @@
     video.poster = scene === 'exterior' ? `clips/${selectedCar}.webp` : '';
     video.setAttribute('aria-label', `${carName.textContent} — ${labels[scene]}`);
     video.classList.remove('is-changing');
-    status.textContent = labels[scene];
+    status.textContent = '';
     if (video.getAttribute('src') !== source) {
       video.src = source;
     } else if (video.ended) {
@@ -65,6 +65,23 @@
     const button = event.target.closest('button[data-scene]');
     if (button) playScene(button.dataset.scene);
   });
+
+  for (const button of document.querySelectorAll('[data-fullscreen]')) {
+    const player = document.getElementById(button.dataset.fullscreen);
+    const standardFullscreen = document.fullscreenEnabled && player.requestFullscreen;
+    if (!standardFullscreen && !player.webkitEnterFullscreen) continue;
+    button.hidden = false;
+    button.addEventListener('click', () => {
+      if (standardFullscreen) {
+        player.requestFullscreen().catch(() => player.focus());
+      } else if (player.readyState) {
+        player.webkitEnterFullscreen();
+      } else {
+        player.addEventListener('loadedmetadata', () => player.webkitEnterFullscreen(), { once: true });
+        player.load();
+      }
+    });
+  }
 
   video.addEventListener('playing', () => video.classList.add('is-changing'));
   video.addEventListener('play', () => film.pause());

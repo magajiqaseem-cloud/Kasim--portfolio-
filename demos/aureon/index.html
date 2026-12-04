@@ -238,26 +238,37 @@ footer a{color:var(--amber-hi)}
 [hidden]{display:none!important}
 
 /* Aureon showroom and KEDG film */
-.aureon-showcase{background:radial-gradient(ellipse at 82% 28%,#21190e,#0c0d10 64%);border-block:1px solid #403322}
-.aureon-showcase h2,.kedg-film h2{margin-block:8px 14px}
-.aureon-showcase p,.kedg-film p{color:var(--muted)}
-.aureon-showcase .eyebrow,.kedg-film .eyebrow{color:#edbd64}
-.showcase-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,5vw,72px);align-items:center}
-.showcase-stage{display:grid;place-items:center;overflow:hidden;min-width:0;background:#08090b;border:1px solid #42372a;border-radius:20px}
-.showcase-stage video,.kedg-film video{display:block;width:100%;max-width:300px;aspect-ratio:360/640;max-height:62vh;object-fit:contain;background:#08090b}
-.showcase-title{margin:0 0 8px;font-size:clamp(23px,3vw,34px)}
-.showcase-controls{display:flex;flex-wrap:wrap;gap:8px;margin-block:16px}
-.showcase-controls .btn{min-height:44px}
-.showcase-controls .btn[aria-pressed="true"]{border-color:#edbd64;background:#edbd64;color:#15110a}
-.showcase-scenes{border-block:1px solid #403322;padding-block:18px;margin-block:20px}
-.showcase-scenes .showcase-controls{margin-bottom:0}
-.showcase-scenes p{min-height:1.5em;margin-top:10px}
-.showcase-stage video.is-changing{animation:showcase-in 240ms ease-out}
-@keyframes showcase-in{from{opacity:.65}to{opacity:1}}
-@media(prefers-reduced-motion:reduce){.showcase-stage video.is-changing{animation:none}}
-.kedg-film{background:#101113}
-.kedg-film video{margin-inline:auto;border:1px solid #42372a;border-radius:16px}
-@media(max-width:720px){.showcase-grid{grid-template-columns:1fr}.showcase-stage video{max-height:min(48vh,440px)}.kedg-film .film-copy{grid-row:1}}
+.aureon-showcase,.kedg-film{padding:clamp(28px,4vw,58px) 0;background:#0d0c0b;border-block-start:1px solid #3b3020}
+.aureon-showcase .wrap,.kedg-film .wrap{max-width:1600px;padding-inline:clamp(12px,2.5vw,40px)}
+.cinema-heading{margin:0 0 18px}
+.cinema-heading h2{font-size:clamp(30px,4vw,58px);font-weight:500;letter-spacing:-.035em}
+.cinema-heading .eyebrow{margin-bottom:6px;color:var(--amber-hi)}
+.cinema-heading p:not(.eyebrow){color:var(--muted);margin-top:8px}
+.showcase-grid{display:grid;grid-template-columns:minmax(0,1fr) clamp(245px,25vw,360px);gap:clamp(12px,2vw,30px);align-items:start}
+.showcase-stage{min-width:0;overflow:hidden;border:1px solid #4a3923;border-radius:16px;background:#090807}
+.showcase-stage video{display:block;width:100%;height:clamp(540px,82svh,1050px);object-fit:contain;background:radial-gradient(ellipse at 50% 48%,#61492e,#2b2116 49%,#0b0908 86%)}
+.showcase-stage video:fullscreen{width:100%;height:100%;background:#000}
+.cinema-toolbar{display:flex;align-items:center;justify-content:flex-end;padding:6px 10px;background:#15110d}
+.cinema-toolbar button{min-height:44px}
+.cinema-toolbar:has(button[hidden]){display:none}
+.showcase-panel{background:#19140f;border:1px solid #4a3923;border-radius:16px;padding:clamp(14px,2vw,26px)}
+.showcase-title{font-size:clamp(21px,2.35vw,32px);font-weight:500}
+.showcase-controls{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-top:10px}
+.showcase-controls .btn{min-height:44px;padding:7px 8px;line-height:1.2;text-align:center;white-space:normal}
+.showcase-controls .btn[aria-pressed="true"]{border-color:var(--amber-hi);background:var(--amber-hi);color:#15110a}
+.showcase-scenes{border-block-start:1px solid #4a3923;margin-block:18px;padding-top:16px}
+.showcase-error{color:var(--bad);font-size:14px;margin-top:8px}
+.showcase-error:empty{display:none}
+.showcase-actions{display:flex;flex-wrap:wrap;align-items:center;gap:10px}
+.showcase-stage video.is-changing{animation:showcase-in 300ms ease-out}
+@keyframes showcase-in{from{opacity:.55}to{opacity:1}}
+.kedg-film{background:#100e0b}
+.kedg-film .showcase-stage video{height:clamp(560px,88svh,1120px)}
+@media(max-width:900px){
+  .showcase-grid{grid-template-columns:1fr}
+  .showcase-stage video,.kedg-film .showcase-stage video{height:min(83svh,calc((100vw - 26px) * 1.7778))}
+  .showcase-panel{padding:14px}
+}
 </style>
 <script>if(!(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches))document.documentElement.classList.add('m-on')</script>
 <link rel="stylesheet" href="../polish.css">
@@ -297,47 +308,61 @@ footer a{color:var(--amber-hi)}
 
 
 <section class="sec aureon-showcase" id="interactive-showroom" aria-labelledby="showcase-heading">
-  <div class="wrap showcase-grid">
-    <div>
-      <p class="eyebrow">KEDG automotive concept</p>
-      <h2 id="showcase-heading">Step inside the showroom.</h2>
-      <p>Choose a car and watch its available scenes.</p>
-      <div class="showcase-controls" id="showcase-cars" role="group" aria-label="Choose a car">
-        <button class="btn btn-l btn-s" type="button" data-car="blue" aria-pressed="true">Blue coupé</button>
-        <button class="btn btn-l btn-s" type="button" data-car="gold" aria-pressed="false">Gold SUV</button>
-        <button class="btn btn-l btn-s" type="button" data-car="red" aria-pressed="false">Red sports car</button>
-        <button class="btn btn-l btn-s" type="button" data-car="green" aria-pressed="false">Green SUV</button>
-      </div>
-      <div class="showcase-scenes">
-        <h3 class="showcase-title" id="showcase-car-name">Blue coupé</h3>
-        <div class="showcase-controls" id="showcase-clips" role="group" aria-label="Choose a scene">
-          <button class="btn btn-l btn-s" type="button" data-scene="exterior" aria-pressed="true">Exterior</button>
-          <button class="btn btn-l btn-s" type="button" data-scene="drive" aria-pressed="false">Test drive</button>
-        </div>
-        <p id="showcase-status" role="status"></p>
-      </div>
-      <a class="btn btn-a" href="../../contact.html">Hire KEDG</a>
-      <a class="btn btn-l" href="#cinematic-showcase">Watch the full film</a>
+  <div class="wrap">
+    <div class="cinema-heading">
+      <p class="eyebrow">Aureon Motors · KEDG concept</p>
+      <h2 id="showcase-heading">Interactive showroom</h2>
     </div>
-    <div class="showcase-stage">
-      <video id="showcase-video" width="360" height="640" controls muted playsinline preload="none"
-        poster="clips/blue.webp" src="clips/blue-exterior.mp4" aria-label="Blue coupé — Exterior">
-        Your browser does not support video playback.
-      </video>
+    <div class="showcase-grid">
+      <div class="showcase-stage">
+        <video id="showcase-video" width="360" height="640" controls muted playsinline preload="none"
+          poster="clips/blue.webp" src="clips/blue-exterior.mp4" aria-label="Blue coupé — Exterior">
+          Your browser does not support video playback.
+        </video>
+        <div class="cinema-toolbar">
+          <button class="btn btn-l btn-s" type="button" data-fullscreen="showcase-video" hidden>Full screen</button>
+        </div>
+      </div>
+      <div class="showcase-panel">
+        <div class="showcase-controls" id="showcase-cars" role="group" aria-label="Choose a car">
+          <button class="btn btn-l btn-s" type="button" data-car="blue" aria-pressed="true">Blue coupé</button>
+          <button class="btn btn-l btn-s" type="button" data-car="gold" aria-pressed="false">Gold SUV</button>
+          <button class="btn btn-l btn-s" type="button" data-car="red" aria-pressed="false">Red sports car</button>
+          <button class="btn btn-l btn-s" type="button" data-car="green" aria-pressed="false">Green SUV</button>
+        </div>
+        <div class="showcase-scenes">
+          <h3 class="showcase-title" id="showcase-car-name">Blue coupé</h3>
+          <div class="showcase-controls" id="showcase-clips" role="group" aria-label="Choose a scene">
+            <button class="btn btn-l btn-s" type="button" data-scene="exterior" aria-pressed="true">Exterior</button>
+            <button class="btn btn-l btn-s" type="button" data-scene="drive" aria-pressed="false">Test drive</button>
+          </div>
+          <p id="showcase-status" class="showcase-error" role="status"></p>
+        </div>
+        <div class="showcase-actions">
+          <a class="btn btn-a" href="../../contact.html">Hire KEDG</a>
+          <a class="btn btn-l" href="#cinematic-showcase">Full film</a>
+        </div>
+      </div>
     </div>
   </div>
 </section>
 
 <section class="sec kedg-film" id="cinematic-showcase" aria-labelledby="film-heading">
-  <div class="wrap showcase-grid">
-    <video id="kedg-film-video" controls playsinline preload="none" aria-label="Full Aureon Motors promotional film">
-      <source src="../../VID-20261203-WA0037.mp4" type="video/mp4">
-      Your browser does not support video playback.
-    </video>
-    <div class="film-copy">
-      <p class="eyebrow">The full promo · 2 min</p>
+  <div class="wrap">
+    <div class="cinema-heading">
+      <p class="eyebrow">The full film · 2 min</p>
       <h2 id="film-heading">Aureon Motors by KEDG</h2>
-      <p>Watch the complete portfolio film for this fictional automotive showroom.</p>
+      <p>Website design, interactive development and AI cinematic production by Kasim Elite Digital Global.</p>
+    </div>
+    <div class="showcase-stage">
+      <video id="kedg-film-video" width="360" height="640" controls playsinline preload="none"
+        poster="clips/film.webp" aria-label="Full Aureon Motors promotional film">
+        <source src="../../VID-20261203-WA0037.mp4" type="video/mp4">
+        Your browser does not support video playback.
+      </video>
+      <div class="cinema-toolbar">
+        <button class="btn btn-l btn-s" type="button" data-fullscreen="kedg-film-video" hidden>Full screen</button>
+      </div>
     </div>
   </div>
 </section>

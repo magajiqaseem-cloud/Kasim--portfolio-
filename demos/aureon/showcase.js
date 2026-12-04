@@ -19,6 +19,10 @@
       "Exterior, open tailgate and cabin",
       "14.9 s"
     ],
+    "desert-drive": [
+      "Desert Test Drive",
+      "9.5 s"
+    ],
     "drive": [
       "Test drive",
       "10.5 s"

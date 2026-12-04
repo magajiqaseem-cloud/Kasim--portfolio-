@@ -558,6 +558,32 @@ main section[id]{scroll-margin-top:80px}
     {label:'Back to the exterior'}
   ]);
   gt.note='Exterior-to-interior concept tour. Cabin is an illustrative design; transitions do not animate physical doors. Exterior details use the same photograph.';
+  var cabinTours={
+    tr:{alt:'Dune TR-8 cabin with a dark steering wheel, digital instruments and brown door trim',views:[
+      {label:'Steering wheel',x:.40,y:.42,s:1.35},
+      {label:'Instrument cluster',x:.18,y:.36,s:1.35},
+      {label:'Passenger door trim',x:.81,y:.40,s:1.3}
+    ]},
+    rs:{alt:'Corsa RS cockpit with a sculpted dashboard and a leather-trimmed centre console',views:[
+      {label:'Centre console',x:.40,y:.72,s:1.35},
+      {label:'Dashboard trim',x:.40,y:.36,s:1.3}
+    ]},
+    e4:{alt:'Illustrative Lumen E4 electric saloon cabin with pale upholstery and a central dashboard screen',views:[
+      {label:'Steering wheel',x:.29,y:.50,s:1.65},
+      {label:'Central display',x:.53,y:.47,s:1.7},
+      {label:'Seat upholstery',x:.79,y:.91,s:1.55}
+    ]}
+  };
+  CARS.forEach(function(car){
+    var tour=cabinTours[car.id];
+    if(!tour)return;
+    var photo='inventory/'+car.id+'-cabin.webp';
+    var views=[{label:car.id==='e4'?'Step inside · cabin concept':'Step inside · cockpit'}].concat(tour.views);
+    car.views=car.views.concat(views.map(function(view){
+      return Object.assign({src:photo,thumb:photo,alt:tour.alt},view);
+    }),[{label:'Back to the exterior'}]);
+    car.note=car.id==='e4'?'Illustrative Lumen E4 cabin design.':'Cabin details from the '+car.name+' showroom film.';
+  });
   function art(car,detail){
     return '<img src="'+(detail?car.photoLarge:car.photo)+'" width="1600" height="900" alt="" decoding="async"'+(detail?'':' loading="lazy"')+'>';
   }

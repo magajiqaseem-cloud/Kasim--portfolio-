@@ -237,13 +237,43 @@ footer a{color:var(--amber-hi)}
 @media (max-width:640px){.dnav{padding:8px 10px}.dnav-btn{padding:0 12px;font-size:13px}.dnav-pos{font-size:11px;letter-spacing:.08em}.lu{flex-basis:128px}}
 [hidden]{display:none!important}
 
-/* KEDG cinematic film showcase */
-.kedg-film{background:linear-gradient(145deg,#0b0c10,#17130c);border-block:1px solid rgba(227,169,60,.22)}
-.kedg-film .film-layout{display:grid;grid-template-columns:minmax(0,420px) 1fr;gap:clamp(24px,5vw,70px);align-items:center}
-.kedg-film video{display:block;width:100%;max-height:72vh;aspect-ratio:1080/1878;object-fit:contain;background:#050505;border-radius:16px;border:1px solid rgba(227,169,60,.3)}
-.kedg-film .film-copy h3{font-size:clamp(25px,3vw,38px);font-weight:500;margin-bottom:16px}.kedg-film .film-copy p{color:var(--muted);margin-bottom:20px}
-.kedg-film .film-controls{display:flex;gap:10px;flex-wrap:wrap;margin-top:16px}
-@media(max-width:760px){.kedg-film .film-layout{grid-template-columns:1fr}.kedg-film video{max-height:65vh}}
+/* Aureon showroom and KEDG film */
+.aureon-showcase,.kedg-film{padding:clamp(28px,4vw,58px) 0;background:#0d0c0b;border-block-start:1px solid #3b3020}
+.aureon-showcase .wrap,.kedg-film .wrap{max-width:1600px;padding-inline:clamp(12px,2.5vw,40px)}
+.cinema-heading{margin:0 0 18px}
+.cinema-heading h2{font-size:clamp(30px,4vw,58px);font-weight:500;letter-spacing:-.035em}
+.cinema-heading .eyebrow{margin-bottom:6px;color:var(--amber-hi)}
+.cinema-heading p:not(.eyebrow){color:var(--muted);margin-top:8px}
+.showcase-grid{display:grid;grid-template-columns:minmax(0,min(49svh,520px)) minmax(260px,440px);justify-content:center;gap:clamp(12px,2vw,30px);align-items:start}
+.showcase-stage{min-width:0;overflow:hidden;border:1px solid #4a3923;border-radius:16px;background:#090807}
+.showcase-stage video{display:block;width:100%;height:auto;aspect-ratio:9/16;object-fit:contain;background:#090807}
+.showcase-stage video:fullscreen{width:100%;height:100%;background:#000}
+.cinema-toolbar{display:flex;align-items:center;justify-content:flex-end;padding:6px 10px;background:#15110d}
+.cinema-toolbar button{min-height:44px}
+.cinema-toolbar:has(button[hidden]){display:none}
+.showcase-panel{background:#19140f;border:1px solid #4a3923;border-radius:16px;padding:clamp(14px,2vw,26px)}
+.showcase-title{font-size:clamp(21px,2.35vw,32px);font-weight:500}
+.showcase-controls{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-top:10px}
+.showcase-controls .btn{min-height:44px;padding:7px 8px;line-height:1.2;text-align:center;white-space:normal}
+.showcase-controls .btn[aria-pressed="true"]{border-color:var(--amber-hi);background:var(--amber-hi);color:#15110a}
+.showcase-scenes{border-block-start:1px solid #4a3923;margin-block:18px;padding-top:16px}
+.showcase-error{color:var(--bad);font-size:14px;margin-top:8px}
+.showcase-error:empty{display:none}
+.showcase-actions{display:flex;flex-wrap:wrap;align-items:center;gap:10px}
+.showcase-stage video.is-changing{animation:showcase-in 300ms ease-out}
+@keyframes showcase-in{from{opacity:.55}to{opacity:1}}
+.kedg-film{background:#100e0b}
+.kedg-film .showcase-stage{width:min(100%,49svh,520px);margin-inline:auto}
+@media(max-width:900px){
+  .showcase-grid{grid-template-columns:1fr}
+  .showcase-stage,.kedg-film .showcase-stage{width:min(100%,520px);justify-self:center}
+  .showcase-panel,.showcase-scenes{display:contents}
+  #showcase-cars{grid-row:1}
+  #showcase-car-name{grid-row:2}
+  .showcase-grid .showcase-stage{grid-row:3}
+  .showcase-controls{margin-top:0}
+  .showcase-panel{padding:14px}
+}
 </style>
 <script>if(!(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches))document.documentElement.classList.add('m-on')</script>
 <link rel="stylesheet" href="../polish.css">
@@ -269,7 +299,7 @@ footer a{color:var(--amber-hi)}
       <p class="eyebrow">Riyadh &middot; Performance &amp; luxury</p>
       <h1>Drive the one you <em>kept thinking about.</em></h1>
       <p class="lede">Hand-picked coupés, SUVs and saloons, each inspected at 180 points and priced openly. Browse, check the numbers and book a test drive in under a minute.</p>
-      <div class="actions"><a class="btn btn-a" href="#inventory">Browse inventory</a><a class="btn btn-l" href="#testdrive">Book a test drive</a></div>
+      <div class="actions"><a class="btn btn-a" href="#interactive-showroom">Explore the showroom</a><a class="btn btn-l" href="#testdrive">Book a test drive</a></div>
     </div>
     <p class="img-note">Concept imagery. The cars pictured are illustrative and are not the sample inventory below.</p>
   </div>
@@ -282,10 +312,65 @@ footer a{color:var(--amber-hi)}
 </section>
 
 
-<section class="sec kedg-film" id="cinematic-showcase" aria-labelledby="film-heading"><div class="wrap">
-<p class="eyebrow">Cinematic digital experience · KEDG</p><h2 id="film-heading" style="margin-bottom:28px">The showroom, reimagined in motion.</h2>
-<div class="film-layout"><div><video id="kedg-film-video" muted autoplay controls loop playsinline preload="metadata" poster="showroom-720.webp" aria-label="KEDG cinematic automotive promotional film"><source src="../../VID-20261121-WA0032.mp4" type="video/mp4">Your browser does not support video.</video><div class="film-controls"><button class="btn btn-l btn-s" id="kedg-film-toggle" type="button">Pause video</button><button class="btn btn-l btn-s" id="kedg-film-replay" type="button">Replay</button></div></div>
-<div class="film-copy"><h3>Luxury automotive websites. Cinematic digital experiences.</h3><p>A 93-second portfolio concept film by Kasim Elite Digital Global, demonstrating premium automotive digital presentation. This fictional showroom is not a vehicle sales offer.</p><a class="btn btn-a" href="https://kasimempire.com">Explore KEDG services</a></div></div></div></section>
+<section class="sec aureon-showcase" id="interactive-showroom" aria-labelledby="showcase-heading">
+  <div class="wrap">
+    <div class="cinema-heading">
+      <p class="eyebrow">Aureon Motors · KEDG concept</p>
+      <h2 id="showcase-heading">Interactive showroom</h2>
+    </div>
+    <div class="showcase-grid">
+      <div class="showcase-stage">
+        <video id="showcase-video" width="360" height="640" controls muted playsinline preload="none"
+          poster="clips/blue.webp" src="clips/blue-exterior.mp4" aria-label="Blue coupé — Exterior">
+          Your browser does not support video playback.
+        </video>
+        <div class="cinema-toolbar">
+          <button class="btn btn-l btn-s" type="button" data-fullscreen="showcase-video" hidden>Full screen</button>
+        </div>
+      </div>
+      <div class="showcase-panel">
+        <div class="showcase-controls" id="showcase-cars" role="group" aria-label="Choose a car">
+          <button class="btn btn-l btn-s" type="button" data-car="blue" aria-pressed="true">Blue coupé</button>
+          <button class="btn btn-l btn-s" type="button" data-car="gold" aria-pressed="false">Gold SUV</button>
+          <button class="btn btn-l btn-s" type="button" data-car="red" aria-pressed="false">Red sports car</button>
+          <button class="btn btn-l btn-s" type="button" data-car="green" aria-pressed="false">Green SUV</button>
+        </div>
+        <div class="showcase-scenes">
+          <h3 class="showcase-title" id="showcase-car-name">Blue coupé</h3>
+          <div class="showcase-controls" id="showcase-clips" role="group" aria-label="Choose a scene">
+            <button class="btn btn-l btn-s" type="button" data-scene="exterior" aria-pressed="true">Exterior</button>
+            <button class="btn btn-l btn-s" type="button" data-scene="drive" aria-pressed="false">Test drive</button>
+          </div>
+          <p id="showcase-status" class="showcase-error" role="status"></p>
+        </div>
+        <div class="showcase-actions">
+          <a class="btn btn-a" href="../../contact.html">Hire KEDG</a>
+          <a class="btn btn-l" href="#cinematic-showcase">Full film</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="sec kedg-film" id="cinematic-showcase" aria-labelledby="film-heading">
+  <div class="wrap">
+    <div class="cinema-heading">
+      <p class="eyebrow">The full film · 2 min</p>
+      <h2 id="film-heading">Aureon Motors by KEDG</h2>
+      <p>Website design, interactive development and AI cinematic production by Kasim Elite Digital Global.</p>
+    </div>
+    <div class="showcase-stage">
+      <video id="kedg-film-video" width="360" height="640" controls playsinline preload="none"
+        poster="clips/film.webp" aria-label="Full Aureon Motors promotional film">
+        <source src="../../VID-20261203-WA0037.mp4" type="video/mp4">
+        Your browser does not support video playback.
+      </video>
+      <div class="cinema-toolbar">
+        <button class="btn btn-l btn-s" type="button" data-fullscreen="kedg-film-video" hidden>Full screen</button>
+      </div>
+    </div>
+  </div>
+</section>
 <section class="sec feat" id="featured" aria-labelledby="f-title">
   <div class="wrap feat-grid">
     <figure class="feat-media" data-reveal>
@@ -541,6 +626,6 @@ footer a{color:var(--amber-hi)}
 <script src="../motion.js"></script>
 <script type="module" src="../viewer360/viewer360.js"></script>
 
-<script>(function(){var v=document.getElementById('kedg-film-video'),t=document.getElementById('kedg-film-toggle'),r=document.getElementById('kedg-film-replay');if(!v||!t||!r)return;function sync(){t.textContent=v.paused?'Play video':'Pause video'}t.addEventListener('click',function(){if(v.paused){var p=v.play();if(p&&p.catch)p.catch(sync)}else v.pause();sync()});r.addEventListener('click',function(){v.currentTime=0;var p=v.play();if(p&&p.catch)p.catch(sync);sync()});v.addEventListener('play',sync);v.addEventListener('pause',sync);if(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches){v.autoplay=false;v.pause()}else{var p=v.play();if(p&&p.catch)p.catch(sync)}sync()})();</script>
+<script src="showcase.js"></script>
 </body>
 </html>

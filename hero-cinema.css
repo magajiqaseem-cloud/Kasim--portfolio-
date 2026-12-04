@@ -223,3 +223,27 @@
 @media (prefers-reduced-motion:reduce){
   .cine-slide,.cine-slide.is-on,.cine-slide:not(.is-on){transition:none}
 }
+
+/* Pair the studio introduction with the portfolio at reading width. */
+@media (min-width:1000px){
+  .hero .hero-grid{grid-template-columns:minmax(0,.92fr) minmax(0,1.08fr);align-items:center}
+  .hero .hero-copy{display:block}
+  .hero .hero-copy > .lede{margin-top:18px;max-width:52ch}
+  .hero .hero-copy > div{margin-top:22px}
+  .cine-stage{aspect-ratio:1.38}
+  .cine-controls{gap:8px}
+  .cine-segs{grid-template-columns:repeat(3,minmax(0,1fr))}
+}
+.cine-cap{padding:clamp(16px,2.3vw,32px);background:linear-gradient(0deg,#07090f 0%,rgba(7,9,15,.94) 62%,rgba(7,9,15,.80))}
+.cine-cap .cine-kick{color:#f3d87b;line-height:1.5}
+.cine-cap .cine-title{max-width:24ch;color:#fff;font-size:clamp(24px,2.7vw,42px);text-wrap:balance}
+.cine-note{color:#c6c8d1}
+@media (max-width:700px){
+  .cine-stage{aspect-ratio:auto;height:auto;display:grid}
+  .cine-slide{position:relative;grid-area:1/1;display:grid;grid-template-rows:auto 1fr;align-content:start}
+  .cine-slide > img,.cine-ui-frame{position:relative;inset:auto;width:100%;height:auto;aspect-ratio:16/9;align-self:start}
+  .cine-ui-frame{border:0;border-radius:0;box-shadow:none}
+  .cine-ui-frame img{height:calc(100% - 22px);object-fit:contain}
+  .cine-cap{position:relative;align-self:stretch;background:#0d111b;border-top:1px solid #d4af3759}
+  .cine-vignette{display:none}
+}

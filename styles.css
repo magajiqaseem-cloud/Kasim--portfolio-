@@ -909,3 +909,16 @@ h1,h2,h3,.brand-name,.price-row b,.role-list b,.facts dd,.flow-total strong,.boo
   @keyframes kedg-float{0%,100%{transform:translateY(0)}50%{transform:translateY(var(--float))}}
 }
 @media (max-width:640px){.is-floating{--float:-4px}}
+
+/* Keep in-page links and focused fields clear of sticky navigation. */
+html{scroll-padding-block-start:calc(82px + env(safe-area-inset-top))}
+@media(max-width:880px){
+  .head .menu{min-width:44px;min-height:44px}
+  .head .nav a[aria-current="page"]{box-shadow:inset 3px 0 var(--gold);padding-inline-start:14px;background:#d4af370c}
+  .form :is(input,select,textarea){font-size:1rem;max-width:100%;min-width:0}
+}
+@media(max-width:600px){
+  html{scroll-padding-block-end:calc(82px + env(safe-area-inset-bottom))}
+  .mbar .btn{min-width:0;white-space:normal;line-height:1.2;text-align:center}
+}
+@media(prefers-reduced-motion:reduce){html:focus-within,html{scroll-behavior:auto!important}}

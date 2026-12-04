@@ -3,9 +3,10 @@
     blue: ['exterior', 'drive'],
     gold: ['exterior', 'tailgate', 'interior', 'drive'],
     red: ['exterior', 'interior'],
-    green: ['exterior', 'tailgate', 'interior', 'drive']
+    green: ['cabin', 'exterior', 'tailgate', 'drive']
   };
   const labels = {
+    cabin: 'Explore the cabin',
     exterior: 'Exterior',
     interior: 'Interior',
     tailgate: 'Tailgate view',
@@ -58,7 +59,7 @@
         return button;
       }));
     }
-    playScene('exterior');
+    playScene(scenes[selectedCar][0]);
   });
 
   clips.addEventListener('click', event => {

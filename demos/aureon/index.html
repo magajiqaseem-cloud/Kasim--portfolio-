@@ -244,9 +244,9 @@ footer a{color:var(--amber-hi)}
 .cinema-heading h2{font-size:clamp(30px,4vw,58px);font-weight:500;letter-spacing:-.035em}
 .cinema-heading .eyebrow{margin-bottom:6px;color:var(--amber-hi)}
 .cinema-heading p:not(.eyebrow){color:var(--muted);margin-top:8px}
-.showcase-grid{display:grid;grid-template-columns:minmax(0,1fr) clamp(245px,25vw,360px);gap:clamp(12px,2vw,30px);align-items:start}
+.showcase-grid{display:grid;grid-template-columns:minmax(0,min(49svh,520px)) minmax(260px,440px);justify-content:center;gap:clamp(12px,2vw,30px);align-items:start}
 .showcase-stage{min-width:0;overflow:hidden;border:1px solid #4a3923;border-radius:16px;background:#090807}
-.showcase-stage video{display:block;width:100%;height:clamp(540px,82svh,1050px);object-fit:contain;background:radial-gradient(ellipse at 50% 48%,#61492e,#2b2116 49%,#0b0908 86%)}
+.showcase-stage video{display:block;width:100%;height:auto;aspect-ratio:9/16;object-fit:contain;background:#090807}
 .showcase-stage video:fullscreen{width:100%;height:100%;background:#000}
 .cinema-toolbar{display:flex;align-items:center;justify-content:flex-end;padding:6px 10px;background:#15110d}
 .cinema-toolbar button{min-height:44px}
@@ -263,10 +263,15 @@ footer a{color:var(--amber-hi)}
 .showcase-stage video.is-changing{animation:showcase-in 300ms ease-out}
 @keyframes showcase-in{from{opacity:.55}to{opacity:1}}
 .kedg-film{background:#100e0b}
-.kedg-film .showcase-stage video{height:clamp(560px,88svh,1120px)}
+.kedg-film .showcase-stage{width:min(100%,49svh,520px);margin-inline:auto}
 @media(max-width:900px){
   .showcase-grid{grid-template-columns:1fr}
-  .showcase-stage video,.kedg-film .showcase-stage video{height:min(83svh,calc((100vw - 26px) * 1.7778))}
+  .showcase-stage,.kedg-film .showcase-stage{width:min(100%,520px);justify-self:center}
+  .showcase-panel,.showcase-scenes{display:contents}
+  #showcase-cars{grid-row:1}
+  #showcase-car-name{grid-row:2}
+  .showcase-grid .showcase-stage{grid-row:3}
+  .showcase-controls{margin-top:0}
   .showcase-panel{padding:14px}
 }
 </style>

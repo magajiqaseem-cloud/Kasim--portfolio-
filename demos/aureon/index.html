@@ -274,6 +274,14 @@ footer a{color:var(--amber-hi)}
   .showcase-controls{margin-top:0}
   .showcase-panel{padding:14px}
 }
+
+#showcase-clips{grid-template-columns:1fr}
+.clip-choice{display:grid;grid-template-columns:46px minmax(0,1fr) auto;align-items:center;gap:12px;padding:6px 12px 6px 6px;min-height:56px;text-align:left;color:#fff;background:#211c17;border:1px solid #67533a;border-radius:8px;font:inherit;cursor:pointer}
+.clip-choice img{width:46px;height:48px;object-fit:cover;border-radius:4px}
+.clip-choice small{font-size:.875rem;font-variant-numeric:tabular-nums}
+.clip-choice[aria-pressed=true]{border-color:var(--amber-hi);background:#3c3020}
+.clip-choice:focus-visible{outline:3px solid var(--amber-hi);outline-offset:2px}
+@media(min-width:901px){.showcase-grid{grid-template-columns:minmax(0,min(54svh,600px)) minmax(300px,520px)}.kedg-film .showcase-stage{width:min(100%,54svh,600px)}}
 </style>
 <script>if(!(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches))document.documentElement.classList.add('m-on')</script>
 <link rel="stylesheet" href="../polish.css">
@@ -321,7 +329,7 @@ footer a{color:var(--amber-hi)}
     <div class="showcase-grid">
       <div class="showcase-stage">
         <video id="showcase-video" width="360" height="640" controls muted playsinline preload="none"
-          poster="clips/blue.webp" src="clips/blue-exterior.mp4" aria-label="Blue coupé — Exterior">
+          poster="clips/blue-tour.webp" src="clips/blue-tour.mp4" aria-label="Blue coupé — Exterior, door opening and dashboard">
           Your browser does not support video playback.
         </video>
         <div class="cinema-toolbar">
@@ -338,8 +346,7 @@ footer a{color:var(--amber-hi)}
         <div class="showcase-scenes">
           <h3 class="showcase-title" id="showcase-car-name">Blue coupé</h3>
           <div class="showcase-controls" id="showcase-clips" role="group" aria-label="Choose a scene">
-            <button class="btn btn-l btn-s" type="button" data-scene="exterior" aria-pressed="true">Exterior</button>
-            <button class="btn btn-l btn-s" type="button" data-scene="drive" aria-pressed="false">Test drive</button>
+
           </div>
           <p id="showcase-status" class="showcase-error" role="status"></p>
         </div>

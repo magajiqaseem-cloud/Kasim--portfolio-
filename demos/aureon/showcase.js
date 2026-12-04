@@ -1,17 +1,82 @@
 (() => {
   const scenes = {
-    blue: ['exterior', 'drive'],
-    gold: ['exterior', 'tailgate', 'interior', 'drive'],
-    red: ['exterior', 'interior'],
-    green: ['cabin', 'exterior', 'tailgate', 'drive']
-  };
-  const labels = {
-    cabin: 'Explore the cabin',
-    exterior: 'Exterior',
-    interior: 'Interior',
-    tailgate: 'Tailgate view',
-    drive: 'Test drive'
-  };
+  "blue": {
+    "tour": [
+      "Exterior, door opening and dashboard",
+      "21.1 s"
+    ],
+    "drive": [
+      "Test drive",
+      "6.9 s"
+    ],
+    "exterior": [
+      "Exterior view",
+      "4.7 s"
+    ]
+  },
+  "gold": {
+    "tour": [
+      "Exterior, open tailgate and cabin",
+      "14.9 s"
+    ],
+    "drive": [
+      "Test drive",
+      "10.5 s"
+    ],
+    "exterior": [
+      "Exterior view",
+      "5.8 s"
+    ],
+    "tailgate": [
+      "Tailgate detail",
+      "2.0 s"
+    ],
+    "interior": [
+      "Interior detail",
+      "3.6 s"
+    ]
+  },
+  "red": {
+    "tour": [
+      "Sports car exterior, doors and cockpit",
+      "19.5 s"
+    ],
+    "exterior": [
+      "Exterior view",
+      "11.4 s"
+    ],
+    "interior": [
+      "Interior detail",
+      "3.3 s"
+    ]
+  },
+  "green": {
+    "tour": [
+      "SUV exterior, doors and cabin",
+      "12.3 s"
+    ],
+    "drive": [
+      "Test drive",
+      "6.9 s"
+    ],
+    "exterior": [
+      "Exterior view",
+      "4.3 s"
+    ],
+    "tailgate": [
+      "Tailgate detail",
+      "1.3 s"
+    ],
+    "interior": [
+      "Interior detail",
+      "3.5 s"
+    ],
+    "cabin": [
+      "Cabin close-up",
+      "12.3 s"
+    ]
+  }
+};
   const cars = document.querySelector('#showcase-cars');
   const clips = document.querySelector('#showcase-clips');
   const carName = document.querySelector('#showcase-car-name');
@@ -25,8 +90,8 @@
       button.setAttribute('aria-pressed', String(button.dataset.scene === scene));
     }
     const source = `clips/${selectedCar}-${scene}.mp4`;
-    video.poster = scene === 'exterior' ? `clips/${selectedCar}.webp` : '';
-    video.setAttribute('aria-label', `${carName.textContent} — ${labels[scene]}`);
+    video.poster = `clips/${selectedCar}-${scene}.webp`;
+    video.setAttribute('aria-label', `${carName.textContent} — ${scenes[selectedCar][scene][0]}`);
     video.classList.remove('is-changing');
     status.textContent = '';
     if (video.getAttribute('src') !== source) {
@@ -41,6 +106,26 @@
     });
   }
 
+  function renderClips() {
+    clips.replaceChildren(...Object.entries(scenes[selectedCar]).map(([scene, [title, duration]]) => {
+      const button = document.createElement('button');
+      button.type = 'button';
+      button.className = 'clip-choice';
+      button.dataset.scene = scene;
+      button.setAttribute('aria-pressed', String(scene === 'tour'));
+      const thumb = document.createElement('img');
+      thumb.src = `clips/${selectedCar}-${scene}.webp`;
+      thumb.alt = '';
+      const name = document.createElement('span');
+      name.textContent = title;
+      const time = document.createElement('small');
+      time.textContent = duration;
+      button.append(thumb, name, time);
+      return button;
+    }));
+  }
+  renderClips();
+
   cars.addEventListener('click', event => {
     const selected = event.target.closest('button[data-car]');
     if (!selected) return;
@@ -50,16 +135,9 @@
       for (const button of cars.querySelectorAll('button')) {
         button.setAttribute('aria-pressed', String(button === selected));
       }
-      clips.replaceChildren(...scenes[selectedCar].map(scene => {
-        const button = document.createElement('button');
-        button.type = 'button';
-        button.className = 'btn btn-l btn-s';
-        button.dataset.scene = scene;
-        button.textContent = labels[scene];
-        return button;
-      }));
+      renderClips();
     }
-    playScene(scenes[selectedCar][0]);
+    playScene('tour');
   });
 
   clips.addEventListener('click', event => {

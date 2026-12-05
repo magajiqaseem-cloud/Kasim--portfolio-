@@ -131,6 +131,8 @@ dialog::backdrop{background:rgba(3,4,6,.78);backdrop-filter:blur(4px)}
 /* featured car: full 16:9 frame, slow push-in only while on screen */
 .feat{background:linear-gradient(180deg,#0A0C10,#0E1219 60%,#0A0C10)}
 .feat-grid{display:grid;grid-template-columns:1.45fr 1fr;gap:clamp(24px,4vw,56px);align-items:center}
+.feat-heading{margin-bottom:clamp(18px,3vw,32px)}
+.feat-heading .eyebrow{margin-bottom:6px}
 .feat-media{margin:0}
 #featured-picks{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-bottom:14px}
 #featured-picks .chip{display:grid;align-content:center;gap:2px;min-height:56px;padding:7px 12px;text-align:left;border-radius:10px}
@@ -142,7 +144,7 @@ dialog::backdrop{background:rgba(3,4,6,.78);backdrop-filter:blur(4px)}
 .feat-frame img{display:block;width:100%;height:auto;aspect-ratio:16/9;transform-origin:62% 58%}
 .feat-media figcaption{margin-top:10px;font-size:12.5px;color:var(--muted)}
 .feat-copy .eyebrow{margin-bottom:12px}
-.feat-copy h2{font-size:clamp(30px,3.4vw,44px);font-weight:600;letter-spacing:-.01em}
+.feat-copy h3{font-size:clamp(30px,3.4vw,44px);font-weight:600;letter-spacing:-.01em}
 .feat-sub{color:var(--muted);font-size:15px;margin-top:8px}
 .feat-price{font-size:26px;font-weight:600;margin:16px 0 0;color:var(--text)}
 .feat-price small{font-size:13px;font-weight:400;color:var(--muted);margin-left:6px}
@@ -424,7 +426,11 @@ main section[id]{scroll-margin-top:80px}
     </div>
   </div>
 </section>
-<section class="sec feat" id="featured" aria-labelledby="f-title">
+<section class="sec feat" id="featured" aria-labelledby="showroom-title">
+  <header class="wrap feat-heading">
+    <p class="eyebrow">Automotive concept</p>
+    <h2 id="showroom-title">Aureon Motors Showroom</h2>
+  </header>
   <div class="wrap feat-grid">
     <figure class="feat-media" data-reveal>
       <div class="chips" id="featured-picks" role="group" aria-label="Choose a showroom model">
@@ -443,7 +449,7 @@ main section[id]{scroll-margin-top:80px}
     </figure>
     <div class="feat-copy">
       <p class="eyebrow">Featured &middot; Sample listing</p>
-      <h2 id="f-title">Aureon GT Coupé</h2>
+      <h3 id="f-title">Aureon GT Coupé</h3>
       <p class="feat-sub">2025 &middot; Coupé &middot; Midnight Blue</p>
       <p class="feat-price">SAR <span data-count="685000">685,000</span><small>incl. registration</small></p>
       <p class="blurb">A long-bonnet grand tourer with a twin-turbo V8 and a hand-stitched tan leather cabin.</p>

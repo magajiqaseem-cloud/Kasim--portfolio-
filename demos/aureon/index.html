@@ -132,6 +132,12 @@ dialog::backdrop{background:rgba(3,4,6,.78);backdrop-filter:blur(4px)}
 .feat{background:linear-gradient(180deg,#0A0C10,#0E1219 60%,#0A0C10)}
 .feat-grid{display:grid;grid-template-columns:1.45fr 1fr;gap:clamp(24px,4vw,56px);align-items:center}
 .feat-media{margin:0}
+#featured-picks{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-bottom:14px}
+#featured-picks .chip{display:grid;align-content:center;gap:2px;min-height:56px;padding:7px 12px;text-align:left;border-radius:10px}
+#featured-picks .chip span{font-size:12px}
+#featured-picks .chip:focus-visible{outline:2px solid var(--amber);outline-offset:2px}
+@media(max-width:560px){#featured-picks{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.feat-copy[data-model]:not([data-model="gt"]) [data-v360]{display:none}
 .feat-frame{position:relative;overflow:hidden;border-radius:16px;border:1px solid var(--line-2);box-shadow:0 40px 80px -40px #000,0 30px 70px -50px rgba(227,169,60,.45)}
 .feat-frame img{display:block;width:100%;height:auto;aspect-ratio:16/9;transform-origin:62% 58%}
 .feat-media figcaption{margin-top:10px;font-size:12.5px;color:var(--muted)}
@@ -421,8 +427,14 @@ main section[id]{scroll-margin-top:80px}
 <section class="sec feat" id="featured" aria-labelledby="f-title">
   <div class="wrap feat-grid">
     <figure class="feat-media" data-reveal>
-      <p>Discover the Aureon GT exterior and interior concept, then <a href="#inventory">browse the inventory</a> to preview a test-drive request.</p>
-      <div class="chips" id="featured-picks" role="group" aria-label="Featured cars" style="margin-bottom:14px"><button class="chip" type="button" data-feature="rs" aria-pressed="false">Corsa RS</button><button class="chip" type="button" data-feature="tr" aria-pressed="false">Dune TR-8</button><button class="chip" type="button" data-feature="gt" aria-pressed="true">Aureon GT</button></div>
+      <div class="chips" id="featured-picks" role="group" aria-label="Choose a showroom model">
+        <button class="chip" type="button" data-feature="rs" aria-pressed="false"><strong>Corsa RS</strong> <span>Sports coupé</span></button>
+        <button class="chip" type="button" data-feature="tr" aria-pressed="false"><strong>Dune TR-8</strong> <span>Off-road SUV</span></button>
+        <button class="chip" type="button" data-feature="gt" aria-pressed="true"><strong>Aureon GT</strong> <span>Grand tourer</span></button>
+        <button class="chip" type="button" data-feature="sx" aria-pressed="false"><strong>Vanta SX</strong> <span>Hybrid SUV</span></button>
+        <button class="chip" type="button" data-feature="lx" aria-pressed="false"><strong>Meridia LX</strong> <span>Executive saloon</span></button>
+        <button class="chip" type="button" data-feature="e4" aria-pressed="false"><strong>Lumen E4</strong> <span>Electric saloon</span></button>
+      </div>
       <label class="gx-detail-picker">Showcase tour
         <select id="featured-mode"><option value="five">Five-view tour</option><option value="original">Original detail tour</option></select>
       </label>
@@ -628,7 +640,26 @@ main section[id]{scroll-margin-top:80px}
       {label:'Dashboard',x:points[0],y:points[1],s:car.id==='rs'?1.12:1.50},
       {label:'Passenger side',x:points[2],y:points[3],s:1.42}
     ];
+    if(car.id==='sx'){
+      left.label='Left front quarter';
+      right.label='Right front quarter';
+    }
     var exteriorDetails={
+      sx:[
+        {label:'Grille detail',x:.55,y:.62,s:1.32},
+        {label:'Front wheel',x:.56,y:.72,s:1.32},
+        {label:'Headlight detail',x:.65,y:.59,s:1.32}
+      ],
+      lx:[
+        {label:'Headlight detail',x:.48,y:.51,s:1.50},
+        {label:'Front wheel',x:.24,y:.64,s:1.42},
+        {label:'Rear quarter',x:.24,y:.58,s:1.38}
+      ],
+      e4:[
+        {label:'Headlight detail',x:.49,y:.51,s:1.48},
+        {label:'Front wheel',x:.24,y:.64,s:1.42},
+        {label:'Saloon roofline',x:.49,y:.40,s:1.38}
+      ],
       rs:[
         {label:'Headlight detail',x:.69,y:.49,s:1.52},
         {label:'Front wheel',x:.19,y:.63,s:1.38},
@@ -648,7 +679,7 @@ main section[id]{scroll-margin-top:80px}
     var details=exteriorDetails[car.id];
     if(details){
       [front,left,right].forEach(function(view,index){
-        var overview={label:index===0?'Full front':'Full profile',s:1};
+        var overview={label:index===0?'Front overview':car.id==='sx'?'Quarter view':'Full profile',s:1};
         view.stages=[overview,details[index],overview];
       });
     }
@@ -681,7 +712,7 @@ main section[id]{scroll-margin-top:80px}
   var dlg=$('dlg'),cur=null,opener=null;
   function pay(){if(!cur)return;var dep=+$('d-dep').value/100,n=+$('d-term').value,P=cur.price*(1-dep),r=.049/12,m=P*r/(1-Math.pow(1+r,-n));var o=$('d-pay'),prev=parseFloat((o.textContent||'').replace(/[^0-9.]/g,''));if(window.DemoMotion&&o.dataset.car===cur.id)DemoMotion.tween(o,prev,m,function(v){return sar(v)+' per month'});else o.textContent=sar(m)+' per month';o.dataset.car=cur.id}
   var shown=CARS.slice(),gx=null,swapT=0;
-  function gal(c,el,auto,extra){return DemoGallery.mount(el,Object.assign({mobileToolbar:true,src:c.photoLarge,srcset:c.srcset,sizes:'(min-width:1000px) 980px, 100vw',thumb:c.photo,alt:c.alt||'',views:inventoryTour(c),interval:['rs','tr','gt'].includes(c.id)&&!(extra&&extra.original)?2800:4800,details:c.views,auto:auto,label:c.name+' photo gallery',note:false},extra||{}))}
+  function gal(c,el,auto,extra){return DemoGallery.mount(el,Object.assign({mobileToolbar:true,src:c.photoLarge,srcset:c.srcset,sizes:'(min-width:1000px) 980px, 100vw',thumb:c.photo,alt:c.alt||'',views:inventoryTour(c),interval:Boolean($('featured-picks').querySelector('[data-feature="'+c.id+'"]'))&&!(extra&&extra.original)?2800:4800,details:c.views,auto:auto,label:c.name+' photo gallery',note:false},extra||{}))}
   function fill(c){
     if(gx){gx.destroy();gx=null}
     var pane=$('d-art');pane.parentNode.classList.toggle('has-photo',!!c.photo);
@@ -736,6 +767,7 @@ main section[id]{scroll-margin-top:80px}
     var original=$('featured-mode').value==='original';
     if(window.DemoGallery)featuredGallery=gal(c,$('gtGallery'),true,{views:original?c.views:inventoryTour(c),original:original,stageClass:'feat-frame sweep-host',sizes:'(min-width:1240px) 700px, (min-width:900px) 58vw, 100vw',badge:''});
     var copy=document.querySelector('.feat-copy');
+    copy.dataset.model=id;
     $('f-title').textContent=c.name;
     copy.querySelector('.feat-sub').textContent=c.year+' · '+c.body+' · '+c.colName;
     copy.querySelector('.feat-price').innerHTML=sar(c.price)+'<small>incl. registration</small>';

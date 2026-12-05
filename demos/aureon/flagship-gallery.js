@@ -97,7 +97,7 @@
         var control = el.querySelector(sel); if(control) bar.appendChild(control);
       });
       var reset = d.createElement('button'); reset.type = 'button'; reset.className = 'gx-reset';
-      reset.textContent = 'Full view'; reset.addEventListener('click', function(){go(0,true);});
+      reset.textContent = 'Full view'; reset.addEventListener('click', function(){go(Math.max(0,views.findIndex(function(v){return v.label==='Full view'})),true);});
       bar.insertBefore(reset, bar.querySelector('.gx-next'));
     }
     var play = el.querySelector('.gx-play');
@@ -105,10 +105,35 @@
     if(play)play.addEventListener('click',function(){user=!user;schedule();updatePlay();});
     var replay=el.querySelector('.gx-replay');
     if(replay)replay.addEventListener('click',function(){user=false;go(0);});
+    var picker;
+    if(o.details){
+      var field=d.createElement('label');
+      field.className='gx-detail-picker';
+      field.textContent='Inspect a detail';
+      picker=d.createElement('select');
+      picker.add(new Option('Choose a detail',''));
+      o.details.forEach(function(v,k){picker.add(new Option(v.label,k));});
+      field.appendChild(picker);
+      el.querySelector('.gx').appendChild(field);
+      picker.addEventListener('change',function(){
+        if(picker.value===''){go(i,true);return;}
+        var detail=o.details[Number(picker.value)];
+        user=true;clearTimeout(timer);
+        stage.setAttribute('data-inspect','');
+        stage.style.setProperty('--inspection-transform',place(detail));
+        showView(detail);
+        label.textContent=detail.label;
+        thumbs.forEach(function(t){t.removeAttribute('aria-current');});
+        updatePlay();
+      });
+    }
     function go(n, byUser) {
       i = (n + views.length) % views.length;
+      if(picker)picker.value='';
+      stage.removeAttribute('data-inspect');
+      stage.toggleAttribute('data-front',views[i].label==='Front detail');
       showView(views[i]);
-      label.textContent = views[i].label;
+      label.textContent = (o.details?(i+1)+' / '+views.length+' · ':'')+views[i].label;
       thumbs.forEach(function (t, k) { if (k === i) t.setAttribute('aria-current', 'true'); else t.removeAttribute('aria-current'); });
       if (byUser) { user = true; clearTimeout(timer); }
       else schedule();

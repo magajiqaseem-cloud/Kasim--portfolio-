@@ -423,6 +423,9 @@ main section[id]{scroll-margin-top:80px}
     <figure class="feat-media" data-reveal>
       <p>Discover the Aureon GT exterior and interior concept, then <a href="#inventory">browse the inventory</a> to preview a test-drive request.</p>
       <div class="chips" id="featured-picks" role="group" aria-label="Featured cars" style="margin-bottom:14px"><button class="chip" type="button" data-feature="rs" aria-pressed="false">Corsa RS</button><button class="chip" type="button" data-feature="tr" aria-pressed="false">Dune TR-8</button><button class="chip" type="button" data-feature="gt" aria-pressed="true">Aureon GT</button></div>
+      <label class="gx-detail-picker">Showcase tour
+        <select id="featured-mode"><option value="five">Five-view tour</option><option value="original">Original detail tour</option></select>
+      </label>
       <div id="gtGallery" class="feat-gallery"><div class="feat-frame"><img src="featured-gt-1100.webp" width="1600" height="900" alt="Midnight blue Aureon GT grand touring coupé" decoding="async"></div></div>
       <figcaption>Pause, replay or choose a detail. Swipe the image on your phone to explore.</figcaption>
     </figure>
@@ -527,7 +530,7 @@ main section[id]{scroll-margin-top:80px}
   <div class="lineup-wrap"><p class="lineup-h">The showroom</p><div class="lineup" id="d-line" role="group" aria-label="All cars in this search"></div></div>
 </dialog>
 
-<script src="flagship-gallery.js?v=20261205-fit"></script>
+<script src="flagship-gallery.js?v=20261205-cabin"></script>
 <script>
 (function(){
   var CARS=[
@@ -615,7 +618,17 @@ main section[id]{scroll-margin-top:80px}
     if(car.id==='sx')cabin={src:'inventory/sx-cabin.webp',alt:'Vanta SX showroom cabin'};
     if(!cabin)cabin=still('Interior · concept','cabin');
     var cabinLabel=['rs','tr','sx'].includes(car.id)?'Interior':'Interior · concept';
-    return [front,full,left,right,Object.assign({},cabin,{label:cabinLabel})];
+    // Aim each close-up at a detail visible in the actual cabin photograph.
+    var focusPoints={
+      rs:[.23,.62,.79,.43],tr:[.24,.43,.81,.43],sx:[.53,.56,.87,.60]
+    };
+    var points=focusPoints[car.id]||[.35,.49,.79,.53];
+    var stages=[
+      {label:'Cabin overview'},
+      {label:'Dashboard',x:points[0],y:points[1],s:1.50},
+      {label:'Passenger side',x:points[2],y:points[3],s:1.42}
+    ];
+    return [front,full,left,right,Object.assign({},cabin,{label:cabinLabel,stages:stages})];
   }
   function art(car,detail){
     return '<img src="'+(detail?car.photoLarge:car.photo)+'" width="1600" height="900" alt="" decoding="async"'+(detail?'':' loading="lazy"')+'>';
@@ -675,7 +688,7 @@ main section[id]{scroll-margin-top:80px}
   $('d-line').addEventListener('click',function(e){var b=e.target.closest('[data-go]');if(!b)return;var t=CARS.filter(function(c){return c.id===b.dataset.go})[0];var list=shown.indexOf(cur)>-1?shown:CARS;step(list.indexOf(t)<list.indexOf(cur)?-1:1,t);dlg.scrollTo({top:0,behavior:'smooth'})});
   dlg.addEventListener('keydown',function(e){if((e.key==='ArrowLeft'||e.key==='ArrowRight')&&!/^(INPUT|SELECT|TEXTAREA)$/.test(e.target.tagName)){e.preventDefault();step(e.key==='ArrowRight'?1:-1)}});
   function close(){if(dlg.close)dlg.close();else dlg.removeAttribute('open')}
-  dlg.addEventListener('close',function(){clearTimeout(swapT);dlg.querySelector('.dlg').classList.remove('is-out','is-in');if(gx){gx.destroy();gx=null}if(opener&&document.contains(opener))opener.focus()});
+  dlg.addEventListener('close',function(){if(dlg.open)return;clearTimeout(swapT);dlg.querySelector('.dlg').classList.remove('is-out','is-in');if(gx){gx.destroy();gx=null}if(opener&&document.contains(opener))opener.focus()});
   $('d-close').addEventListener('click',close);$('d-close2').addEventListener('click',close);
   dlg.addEventListener('click',function(e){if(e.target===dlg)close()});
   $('d-dep').addEventListener('change',pay);$('d-term').addEventListener('change',pay);
@@ -696,7 +709,8 @@ main section[id]{scroll-margin-top:80px}
   function feature(id){
     var c=CARS.filter(function(x){return x.id===id})[0];
     if(featuredGallery)featuredGallery.destroy();
-    if(window.DemoGallery)featuredGallery=gal(c,$('gtGallery'),true,{stageClass:'feat-frame sweep-host',sizes:'(min-width:1240px) 700px, (min-width:900px) 58vw, 100vw',badge:''});
+    var original=$('featured-mode').value==='original';
+    if(window.DemoGallery)featuredGallery=gal(c,$('gtGallery'),true,{views:original?c.views:inventoryTour(c),original:original,stageClass:'feat-frame sweep-host',sizes:'(min-width:1240px) 700px, (min-width:900px) 58vw, 100vw',badge:''});
     var copy=document.querySelector('.feat-copy');
     $('f-title').textContent=c.name;
     copy.querySelector('.feat-sub').textContent=c.year+' · '+c.body+' · '+c.colName;
@@ -708,6 +722,7 @@ main section[id]{scroll-margin-top:80px}
     document.querySelectorAll('[data-feature]').forEach(function(button){button.setAttribute('aria-pressed',button.dataset.feature===id)});
   }
   $('featured-picks').addEventListener('click',function(e){var button=e.target.closest('[data-feature]');if(button)feature(button.dataset.feature)});
+  $('featured-mode').addEventListener('change',function(){feature($('featured-picks').querySelector('[aria-pressed="true"]').dataset.feature)});
   feature('gt');
   var ff=document.querySelector('.feat-frame');
   if(ff&&'IntersectionObserver' in window)new IntersectionObserver(function(es){ff.classList.toggle('is-on',es[0].isIntersecting)}).observe(ff);

@@ -3,7 +3,7 @@
   "blue": {
     "tour": [
       "Exterior, door opening and dashboard",
-      "21.1 s"
+      "34.3 s"
     ],
     "drive": [
       "Test drive",

@@ -628,6 +628,30 @@ main section[id]{scroll-margin-top:80px}
       {label:'Dashboard',x:points[0],y:points[1],s:car.id==='rs'?1.12:1.50},
       {label:'Passenger side',x:points[2],y:points[3],s:1.42}
     ];
+    var exteriorDetails={
+      rs:[
+        {label:'Headlight detail',x:.69,y:.49,s:1.52},
+        {label:'Front wheel',x:.19,y:.63,s:1.38},
+        {label:'Rear quarter',x:.20,y:.55,s:1.38}
+      ],
+      tr:[
+        {label:'Signature grille',x:.55,y:.58,s:1.32},
+        {label:'Front wheel',x:.22,y:.69,s:1.30},
+        {label:'Headlight detail',x:.55,y:.54,s:1.30}
+      ],
+      gt:[
+        {label:'Headlight detail',x:.66,y:.54,s:1.55},
+        {label:'Front wheel',x:.23,y:.64,s:1.45},
+        {label:'Coupé roofline',x:.47,y:.42,s:1.42}
+      ]
+    };
+    var details=exteriorDetails[car.id];
+    if(details){
+      [front,left,right].forEach(function(view,index){
+        var overview={label:index===0?'Full front':'Full profile',s:1};
+        view.stages=[overview,details[index],overview];
+      });
+    }
     return [front,full,left,right,Object.assign({},cabin,{label:cabinLabel,stages:stages})];
   }
   function art(car,detail){
@@ -657,7 +681,7 @@ main section[id]{scroll-margin-top:80px}
   var dlg=$('dlg'),cur=null,opener=null;
   function pay(){if(!cur)return;var dep=+$('d-dep').value/100,n=+$('d-term').value,P=cur.price*(1-dep),r=.049/12,m=P*r/(1-Math.pow(1+r,-n));var o=$('d-pay'),prev=parseFloat((o.textContent||'').replace(/[^0-9.]/g,''));if(window.DemoMotion&&o.dataset.car===cur.id)DemoMotion.tween(o,prev,m,function(v){return sar(v)+' per month'});else o.textContent=sar(m)+' per month';o.dataset.car=cur.id}
   var shown=CARS.slice(),gx=null,swapT=0;
-  function gal(c,el,auto,extra){return DemoGallery.mount(el,Object.assign({mobileToolbar:true,src:c.photoLarge,srcset:c.srcset,sizes:'(min-width:1000px) 980px, 100vw',thumb:c.photo,alt:c.alt||'',views:inventoryTour(c),details:c.views,auto:auto,label:c.name+' photo gallery',note:false},extra||{}))}
+  function gal(c,el,auto,extra){return DemoGallery.mount(el,Object.assign({mobileToolbar:true,src:c.photoLarge,srcset:c.srcset,sizes:'(min-width:1000px) 980px, 100vw',thumb:c.photo,alt:c.alt||'',views:inventoryTour(c),interval:['rs','tr','gt'].includes(c.id)&&!(extra&&extra.original)?2800:4800,details:c.views,auto:auto,label:c.name+' photo gallery',note:false},extra||{}))}
   function fill(c){
     if(gx){gx.destroy();gx=null}
     var pane=$('d-art');pane.parentNode.classList.toggle('has-photo',!!c.photo);

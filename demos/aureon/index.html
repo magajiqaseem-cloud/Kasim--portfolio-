@@ -582,9 +582,9 @@ main section[id]{scroll-margin-top:80px}
       {label:'Instrument cluster',x:.18,y:.36,s:1.35},
       {label:'Passenger door trim',x:.81,y:.40,s:1.3}
     ]},
-    rs:{alt:'Corsa RS cockpit with a sculpted dashboard and a leather-trimmed centre console',views:[
-      {label:'Centre console',x:.40,y:.72,s:1.35},
-      {label:'Dashboard trim',x:.40,y:.36,s:1.3}
+    rs:{photo:'inventory/rs-dashboard.webp',alt:'Illustrative Corsa RS cockpit with a full steering wheel, digital instruments, central display and passenger dashboard',views:[
+      {label:'Dashboard interface · concept',x:.47,y:.43,s:1.12},
+      {label:'Centre console · film detail',src:'inventory/rs-cabin.webp',thumb:'inventory/rs-cabin.webp',alt:'Centre console from the Corsa RS showroom film',x:.40,y:.72,s:1.35}
     ]},
     e4:{alt:'Illustrative Lumen E4 electric saloon cabin with pale upholstery and a central dashboard screen',views:[
       {label:'Steering wheel',x:.29,y:.50,s:1.65},
@@ -595,12 +595,12 @@ main section[id]{scroll-margin-top:80px}
   CARS.forEach(function(car){
     var tour=cabinTours[car.id];
     if(!tour)return;
-    var photo='inventory/'+car.id+'-cabin.webp';
-    var views=[{label:car.id==='e4'?'Step inside · cabin concept':'Step inside · cockpit'}].concat(tour.views);
+    var photo=tour.photo||'inventory/'+car.id+'-cabin.webp';
+    var views=[{label:car.id==='e4'||car.id==='rs'?'Step inside · cabin concept':'Step inside · cockpit'}].concat(tour.views);
     car.views=car.views.concat(views.map(function(view){
       return Object.assign({src:photo,thumb:photo,alt:tour.alt},view);
     }),[{label:'Back to the exterior'}]);
-    car.note=car.id==='e4'?'Illustrative Lumen E4 cabin design.':'Cabin details from the '+car.name+' showroom film.';
+    car.note=car.id==='rs'?'Illustrative Corsa RS dashboard with a centre-console detail from the showroom film.':car.id==='e4'?'Illustrative Lumen E4 cabin design.':'Cabin details from the '+car.name+' showroom film.';
   });
   // Build inventory tours from the available photographs of each vehicle.
   function inventoryTour(car){
@@ -617,15 +617,15 @@ main section[id]{scroll-margin-top:80px}
     var right=still('Right side'+suffix,'right');
     if(car.id==='sx')cabin={src:'inventory/sx-cabin.webp',alt:'Vanta SX showroom cabin'};
     if(!cabin)cabin=still('Interior · concept','cabin');
-    var cabinLabel=['rs','tr','sx'].includes(car.id)?'Interior':'Interior · concept';
+    var cabinLabel=['tr','sx'].includes(car.id)?'Interior':'Interior · concept';
     // Aim each close-up at a detail visible in the actual cabin photograph.
     var focusPoints={
-      rs:[.23,.62,.79,.43],tr:[.24,.43,.81,.43],sx:[.53,.56,.87,.60]
+      rs:[.47,.43,.77,.45],tr:[.24,.43,.81,.43],sx:[.53,.56,.87,.60]
     };
     var points=focusPoints[car.id]||[.35,.49,.79,.53];
     var stages=[
       {label:'Cabin overview'},
-      {label:'Dashboard',x:points[0],y:points[1],s:1.50},
+      {label:'Dashboard',x:points[0],y:points[1],s:car.id==='rs'?1.12:1.50},
       {label:'Passenger side',x:points[2],y:points[3],s:1.42}
     ];
     return [front,full,left,right,Object.assign({},cabin,{label:cabinLabel,stages:stages})];

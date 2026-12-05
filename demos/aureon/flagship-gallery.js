@@ -97,7 +97,7 @@
         var control = el.querySelector(sel); if(control) bar.appendChild(control);
       });
       var reset = d.createElement('button'); reset.type = 'button'; reset.className = 'gx-reset';
-      reset.textContent = 'Full view'; reset.addEventListener('click', function(){go(0,true);});
+      reset.textContent = 'Full view'; reset.addEventListener('click', function(){go(Math.max(0,views.findIndex(function(v){return v.label==='Full view'})),true);});
       bar.insertBefore(reset, bar.querySelector('.gx-next'));
     }
     var play = el.querySelector('.gx-play');
@@ -105,10 +105,47 @@
     if(play)play.addEventListener('click',function(){user=!user;schedule();updatePlay();});
     var replay=el.querySelector('.gx-replay');
     if(replay)replay.addEventListener('click',function(){user=false;go(0);});
-    function go(n, byUser) {
+    var picker;
+    if(o.details){
+      var field=d.createElement('label');
+      field.className='gx-detail-picker';
+      field.textContent='Inspect a detail';
+      picker=d.createElement('select');
+      picker.add(new Option('Choose a detail',''));
+      o.details.forEach(function(v,k){picker.add(new Option(v.label,k));});
+      field.appendChild(picker);
+      el.querySelector('.gx').appendChild(field);
+      picker.addEventListener('change',function(){
+        if(picker.value===''){go(i,true);return;}
+        var detail=o.details[Number(picker.value)];
+        user=true;clearTimeout(timer);
+        stage.setAttribute('data-inspect','');
+        stage.style.setProperty('--inspection-transform',place(detail));
+        showView(detail);
+        label.textContent=detail.label;
+        thumbs.forEach(function(t){t.removeAttribute('aria-current');});
+        updatePlay();
+      });
+    }
+    var subview=0;
+    function advance(direction,byUser){
+      var next=subview+direction, stages=views[i].stages;
+      if(stages && next>=0 && next<stages.length){go(i,byUser,next);return;}
+      var target=(i+direction+views.length)%views.length;
+      var last=direction<0 && views[target].stages;
+      go(target,byUser,last?last.length-1:0);
+    }
+    function go(n, byUser, part) {
       i = (n + views.length) % views.length;
-      showView(views[i]);
-      label.textContent = views[i].label;
+      if(picker)picker.value='';
+      subview=part||0;
+      var view=views[i], step=view.stages && view.stages[subview];
+      var frame=step?Object.assign({},view,step):view;
+      stage.toggleAttribute('data-inspect',Boolean(step||o.original));
+      stage.style.setProperty('--inspection-transform',place(frame));
+      stage.toggleAttribute('data-front',views[i].label==='Front detail');
+      showView(frame);
+      label.textContent = (o.details?(i+1)+' / '+views.length+' · ':'')+view.label+(step?' · '+(subview+1)+'/'+view.stages.length+' '+step.label:'');
       thumbs.forEach(function (t, k) { if (k === i) t.setAttribute('aria-current', 'true'); else t.removeAttribute('aria-current'); });
       if (byUser) { user = true; clearTimeout(timer); }
       else schedule();
@@ -116,17 +153,17 @@
     }
     function schedule() {
       clearTimeout(timer);
-      if (o.auto && !user && vis && !RM.matches && !d.hidden && views.length > 1) timer = setTimeout(function () { go(i + 1); }, o.interval || 4800);
+      if (o.auto && !user && vis && !RM.matches && !d.hidden && views.length > 1) timer = setTimeout(function () { advance(1); }, o.interval || 4800);
     }
     thumbs.forEach(function (t, k) { t.addEventListener('click', function () { go(k, true); }); });
     var pv = el.querySelector('.gx-prev'), nx = el.querySelector('.gx-next');
-    if (pv) pv.addEventListener('click', function (e) { e.stopPropagation(); go(i - 1, true); });
-    if (nx) nx.addEventListener('click', function (e) { e.stopPropagation(); go(i + 1, true); });
+    if (pv) pv.addEventListener('click', function (e) { e.stopPropagation(); advance(-1, true); });
+    if (nx) nx.addEventListener('click', function (e) { e.stopPropagation(); advance(1, true); });
     var onKey = function (e) {
       if (e.key !== 'ArrowLeft' && e.key !== 'ArrowRight') return;
       if (/^(INPUT|SELECT|TEXTAREA)$/.test(e.target.tagName)) return;
       e.preventDefault(); e.stopPropagation();
-      go(i + (e.key === 'ArrowRight' ? 1 : -1), true);
+      advance(e.key === 'ArrowRight' ? 1 : -1, true);
       if (thumbs[i] && el.contains(d.activeElement) && d.activeElement.classList.contains('gx-thumb')) thumbs[i].focus();
     };
     el.addEventListener('keydown', onKey);
@@ -135,7 +172,7 @@
     stage.addEventListener('pointerup', function (e) {
       if (!on) return; on = false;
       var dx = e.clientX - sx, dy = e.clientY - sy;
-      if (Math.abs(dx) > 44 && Math.abs(dx) > Math.abs(dy) * 1.4) { go(i + (dx < 0 ? 1 : -1), true); if (o.onSwipe) o.onSwipe(); }
+      if (Math.abs(dx) > 44 && Math.abs(dx) > Math.abs(dy) * 1.4) { advance(dx < 0 ? 1 : -1, true); if (o.onSwipe) o.onSwipe(); }
     }, { passive: true });
     stage.addEventListener('pointercancel', function () { on = false; }, { passive: true });
 

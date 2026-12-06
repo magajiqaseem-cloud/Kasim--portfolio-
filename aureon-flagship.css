@@ -1,0 +1,98 @@
+.aureon-flagship {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: clamp(1.35rem, 4vw, 3.5rem);
+  margin-block-start: clamp(2rem, 6vw, 5rem);
+  padding: clamp(1rem, 4vw, 3.25rem);
+  align-items: center;
+  color: #fff;
+  background: radial-gradient(ellipse at 85% 15%, #0038a855, transparent 65%), #050505;
+  border: 1px solid #d4af3766;
+  border-radius: 1rem;
+}
+
+.aureon-flagship [hidden] { display: none; }
+.aureon-intro { min-width: 0; }
+.aureon-intro p { color: #dedee6; }
+.aureon-intro .aureon-kicker {
+  color: #e3c566;
+  font-size: .75rem;
+  font-weight: 700;
+  letter-spacing: .12em;
+  line-height: 1.6;
+}
+
+.aureon-flagship[dir="rtl"] .aureon-kicker { letter-spacing: normal; }
+.aureon-flagship h2 {
+  margin-block: .65rem 1rem;
+  font: 600 clamp(2rem, 4.1vw, 4.4rem)/1.04 "Cormorant Garamond", Georgia, serif;
+  color: #fff;
+  text-wrap: balance;
+  overflow-wrap: break-word;
+}
+.aureon-flagship[dir="rtl"] h2 { font-family: system-ui, sans-serif; line-height: 1.25; }
+
+.aureon-actions { display: flex; flex-wrap: wrap; gap: .65rem; margin-block: 1.35rem 1rem; }
+.aureon-actions a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  padding: .65rem .9rem;
+  border: 1px solid #d4af37;
+  border-radius: .4rem;
+  color: #fff;
+  font-size: .88rem;
+  font-weight: 700;
+  text-decoration: none;
+}
+.aureon-actions .aureon-primary { background: #d4af37; color: #050505; }
+.aureon-actions a:hover { box-shadow: 0 0 0 2px #d4af3770; }
+.aureon-flagship :focus-visible { outline: 2px solid #fff; outline-offset: 3px; }
+.aureon-flagship .aureon-disclosure { margin-block: .7rem 0; color: #cccbd4; font-size: .8rem; }
+
+.aureon-preview {
+  min-width: 0;
+  border: 1px solid #ffffff30;
+  border-radius: .7rem;
+  background: #0e1018;
+}
+.aureon-controls, .aureon-details {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: start;
+  justify-content: space-between;
+  gap: .65rem;
+  padding: .85rem;
+}
+.aureon-flagship label { display: grid; grid-template-columns: minmax(0, 1fr); gap: .2rem; min-width: 0; max-width: 100%; font-size: .8rem; }
+.aureon-flagship select {
+  max-width: 100%;
+  min-height: 44px;
+  padding: .35rem .4rem;
+  color: #fff;
+  background: #171b29;
+  border: 1px solid #8b8f9e;
+  border-radius: .35rem;
+  font: inherit;
+  font-size: 1rem;
+}
+.aureon-stage { display: grid; place-items: center; aspect-ratio: 16 / 9; background: #050505; overflow: hidden; }
+.aureon-stage img { width: 100%; height: 100%; min-height: 0; object-fit: contain; }
+.aureon-details h3, .aureon-details p { margin: 0; }
+.aureon-details h3 { color: #fff; font-size: 1.14rem; }
+#aureon-specs { margin-block: .2rem; color: #dedee6; font-size: .83rem; }
+#aureon-price, #aureon-payment { color: #e3c566; font-weight: 700; }
+.aureon-finance { flex-basis: 100%; border-block-start: 1px solid #ffffff30; }
+.aureon-finance summary { cursor: pointer; padding-block: .75rem; min-height: 44px; }
+.aureon-finance label { justify-items: start; margin-block-end: .45rem; }
+
+@media (min-width: 880px) {
+  .aureon-flagship { grid-template-columns: minmax(0, .95fr) minmax(0, 1.05fr); }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .aureon-flagship.is-entering .aureon-intro { animation: aureon-enter .65s ease-out both; }
+  .aureon-flagship.is-entering .aureon-preview { animation: aureon-enter .7s .08s ease-out both; }
+  .aureon-stage img.is-swapping { animation: aureon-image .28s ease-out both; }
+  @keyframes aureon-enter { from { opacity: .55; transform: translateY(12px); } }
+  @keyframes aureon-image { from { opacity: .55; } }
+}

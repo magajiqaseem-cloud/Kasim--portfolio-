@@ -89,7 +89,89 @@
   const film = document.querySelector('#kedg-film-video');
   let selectedCar = 'blue';
 
+  const cabin = document.querySelector('#cabin-player');
+  const frame = document.querySelector('#cabin-frame');
+  const caption = document.querySelector('#cabin-caption');
+  const nav = cabin.querySelector('.cabin-nav');
+  const narrow = matchMedia('(max-width:760px)');
+  const interiorOnly = ['sx', 'ex'];
+  let timer;
+  let activeScene = 'tour';
+  let view = 0;
+
+  // Keep every focus move on the same model-specific showroom composition.
+  const overviewPhotos = {
+    red: 'cabins/red-overview.webp',
+    gold: 'inventory/tr-cabin.webp',
+    sx: 'inventory/sx-cabin.webp',
+    ex: 'inventory/ex-cabin.webp',
+    green: 'cabins/green-overview.webp'
+  };
+
+  function interiorViews() {
+    const overview = 'Full dashboard';
+    const items = [
+      [overview, ['overview']], ['Steering and instruments', ['driver']],
+      ['Passenger dashboard', ['passengerDash']], ['Front seating', ['seats']],
+      ['Cabin overview', ['overview']]
+    ];
+    return items.concat(narrow.matches
+      ? [[overview + ' · finale', ['overview']], ['Seating · finale', ['seats']]]
+      : [['Dashboard and seating', ['overview', 'seats']]]);
+  }
+
+  function showInterior(index, advance) {
+    clearTimeout(timer);
+    video.pause();
+    film.pause();
+    video.hidden = true;
+    cabin.hidden = false;
+    activeScene = 'presentation';
+    for (const choice of clips.querySelectorAll('button')) {
+      choice.setAttribute('aria-pressed', String(choice.dataset.scene === activeScene));
+    }
+    const views = interiorViews();
+    view = Math.min(index, views.length - 1);
+    const [title, keys] = views[view];
+    frame.replaceChildren(...keys.map(key => {
+      const img = new Image();
+      img.dataset.angle = key;
+      img.src = overviewPhotos[selectedCar];
+      img.alt = carName.textContent + ' — ' + (keys.length === 1 ? title : key === 'overview' ? 'Dashboard' : 'Front seating');
+      const pane = document.createElement('div');
+      pane.className = 'cabin-pane';
+      pane.append(img);
+      return pane;
+    }));
+    caption.textContent = carName.textContent + ' · ' + title + ' · cabin concept';
+    if (nav.children.length !== views.length || nav.dataset.car !== selectedCar) {
+      nav.dataset.car = selectedCar;
+      nav.replaceChildren(...views.map(([label], i) => {
+        const button = document.createElement('button');
+        button.type = 'button';
+        button.textContent = label;
+        button.onclick = () => showInterior(i, false);
+        return button;
+      }));
+    }
+    Array.from(nav.children).forEach((b, i) => b.setAttribute('aria-pressed', String(i === view)));
+    if (advance && view + 1 < views.length) timer = setTimeout(() => showInterior(view + 1, true), 4500);
+  }
+
+  document.querySelector('#cabin-replay').onclick = () => showInterior(0, true);
+  narrow.addEventListener('change', () => {
+    if (!cabin.hidden) showInterior(view, true);
+  });
+  video.addEventListener('ended', () => {
+    if (selectedCar !== 'blue' && ['tour', 'exterior', 'tailgate'].includes(activeScene)) showInterior(0, true);
+  });
+
   function playScene(scene) {
+    if (scene === 'presentation') return showInterior(0, true);
+    clearTimeout(timer);
+    activeScene = scene;
+    video.hidden = false;
+    cabin.hidden = true;
     for (const button of clips.querySelectorAll('button')) {
       button.setAttribute('aria-pressed', String(button.dataset.scene === scene));
     }
@@ -111,7 +193,7 @@
   }
 
   function renderClips() {
-    clips.replaceChildren(...Object.entries(scenes[selectedCar]).map(([scene, [title, duration]]) => {
+    clips.replaceChildren(...Object.entries(scenes[selectedCar] || {}).map(([scene, [title, duration]]) => {
       const button = document.createElement('button');
       button.type = 'button';
       button.className = 'clip-choice';
@@ -127,6 +209,18 @@
       button.append(thumb, name, time);
       return button;
     }));
+    if (selectedCar !== 'blue') {
+      const button = document.createElement('button');
+      button.type = 'button';
+      button.className = 'clip-choice';
+      button.dataset.scene = 'presentation';
+      button.setAttribute('aria-pressed', 'false');
+      const thumb = new Image();
+      thumb.src = overviewPhotos[selectedCar];
+      thumb.alt = '';
+      button.append(thumb, document.createTextNode('Explore the interior'));
+      clips.append(button);
+    }
   }
   renderClips();
 
@@ -141,7 +235,7 @@
       }
       renderClips();
     }
-    playScene('tour');
+    playScene(interiorOnly.includes(selectedCar) ? 'presentation' : 'tour');
   });
 
   clips.addEventListener('click', event => {
@@ -168,5 +262,5 @@
 
   video.addEventListener('playing', () => video.classList.add('is-changing'));
   video.addEventListener('play', () => film.pause());
-  film.addEventListener('play', () => video.pause());
+  film.addEventListener('play', () => { clearTimeout(timer); video.pause(); });
 })();

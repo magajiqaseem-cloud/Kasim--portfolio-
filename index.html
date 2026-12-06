@@ -26,9 +26,11 @@
 <link rel="stylesheet" href="styles.css?v=20261110d">
 <link rel="stylesheet" href="home-upgrade.css?v=20261110d">
 <link rel="stylesheet" href="hero-cinema.css?v=cinematic-scenes">
+<link rel="stylesheet" href="aureon-flagship.css">
 <script>document.documentElement.classList.add('js')</script>
 <script src="app.js?v=20261111w" defer></script>
 <script src="hero-cinema.js?v=cinematic-scenes" defer></script>
+<script src="aureon-flagship.js" defer></script>
 <noscript><style>
 .nav{display:block!important;position:static!important;background:none!important;border:0!important;padding:0!important}
 .nav ul{flex-direction:row!important;flex-wrap:wrap;gap:16px!important}
@@ -307,6 +309,53 @@ html{scroll-behavior:smooth}
         </div>
       </article>
     </div>
+    <section class="aureon-flagship" id="aureon-flagship" aria-labelledby="aureon-title">
+      <div class="aureon-intro">
+        <p class="aureon-kicker" data-copy="eyebrow">FLAGSHIP AUTOMOTIVE CONCEPT<br>DESIGNED FOR GLOBAL DEALERSHIPS</p>
+        <h2 id="aureon-title" data-copy="title">Turn Digital Showroom Visitors Into Test-Drive Enquiries.</h2>
+        <p data-copy="intro">Experience a premium automotive platform combining cinematic vehicle presentations, interactive exploration and seamless customer enquiries, designed for modern dealerships worldwide.</p>
+        <div class="aureon-actions">
+          <a class="aureon-primary" href="demos/aureon/" data-demo="aureon" data-copy="live">Explore Live Showroom</a>
+          <a href="contact.html#enquiry" data-copy="contact">Request a Dealership Website</a>
+        </div>
+        <p class="aureon-disclosure" data-copy="disclosure">Concept Project. Vehicles, specifications, pricing and financing are illustrative.</p>
+      </div>
+      <div class="aureon-preview">
+        <div class="aureon-controls" hidden>
+          <label><span data-copy="vehicle">Vehicle</span>
+            <select id="aureon-model">
+              <option value="gt" data-copy="gt">Grand Touring Coupe</option>
+              <option value="sx" data-copy="sx">Executive SUV</option>
+              <option value="e4" data-copy="e4">Electric Flagship</option>
+            </select>
+          </label>
+          <label><span data-copy="language">Language</span>
+            <select id="aureon-language"><option value="en" lang="en">English</option><option value="ar" lang="ar">العربية</option></select>
+          </label>
+        </div>
+        <div class="aureon-stage">
+          <img id="aureon-photo" src="demos/aureon/featured-gt-card.webp" width="960" height="540" loading="lazy" decoding="async" alt="Midnight-blue Aureon GT Coupé">
+        </div>
+        <div class="aureon-details">
+          <div aria-live="polite" aria-atomic="true">
+            <h3 id="aureon-name">Aureon GT Coupé</h3>
+            <p id="aureon-specs">2025 · 540 hp · Petrol · Rear-wheel drive</p>
+            <p id="aureon-price">USD 182,667</p>
+          </div>
+          <label class="aureon-currency" hidden><span data-copy="currency">Currency</span>
+            <select id="aureon-currency"><option>USD</option><option>SAR</option></select>
+          </label>
+          <details class="aureon-finance" hidden>
+            <summary data-copy="finance">Illustrative monthly payment</summary>
+            <label><span data-copy="term">Term</span>
+              <select id="aureon-term"><option value="36" data-copy="months36">36 months</option><option value="48" data-copy="months48">48 months</option><option value="60" data-copy="months60" selected>60 months</option></select>
+            </label>
+            <p><output id="aureon-payment" aria-live="polite"></output></p>
+            <p class="aureon-disclosure" data-copy="assumptions">Example with 20% down and a 4.9% annual rate. Fees and taxes excluded. USD examples use SAR 3.75 per USD.</p>
+          </details>
+        </div>
+      </div>
+    </section>
     <p class="work-honest">No invented clients, results or testimonials. These are self-initiated concepts that show how we design and build.</p>
   </div>
 </section>

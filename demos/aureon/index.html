@@ -331,9 +331,13 @@ main section[id]{scroll-margin-top:80px}
 }
 #cabin-player{padding:clamp(10px,2vw,20px);background:#0d1015}
 #showcase-video[hidden],#cabin-player[hidden],#cabin-player:not([hidden])+.cinema-toolbar{display:none}
-.cabin-frame{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);align-items:center;gap:8px;height:clamp(220px,43svh,500px);overflow:hidden}
-.cabin-frame img{width:100%;height:100%;min-height:0;object-fit:contain;animation:cabin-enter 4.5s ease-out both}
-@keyframes cabin-enter{0%{opacity:.25;transform:scale(.94)}12%{opacity:1}100%{transform:scale(1)}}
+.cabin-frame{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);grid-template-rows:minmax(0,1fr);align-items:center;gap:8px;aspect-ratio:16/10;overflow:hidden}
+.cabin-pane{height:100%;min-width:0;overflow:hidden}
+.cabin-frame img{display:block;width:100%;height:100%;min-height:0;object-fit:contain;animation:cabin-enter 4.5s ease-in-out both}
+.cabin-frame img[data-angle="driver"]{--zoom:1.32;transform-origin:28% 52%}
+.cabin-frame img[data-angle="passengerDash"]{--zoom:1.32;transform-origin:82% 48%}
+.cabin-frame img[data-angle="seats"]{--zoom:1.55;transform-origin:center 100%}
+@keyframes cabin-enter{0%{opacity:.55;transform:scale(.97)}15%{opacity:1}85%,100%{transform:scale(var(--zoom,1))}}
 #cabin-caption{margin:12px 0;color:#fff}
 .cabin-nav{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:10px}
 .cabin-nav button{padding:6px 10px;min-height:44px;color:#fff;background:#191d23;border:1px solid #555;border-radius:6px;cursor:pointer}
@@ -809,6 +813,6 @@ main section[id]{scroll-margin-top:80px}
 <script src="../motion.js"></script>
 <script type="module" src="../viewer360/viewer360.js"></script>
 
-<script src="showcase.js?v=cabin-tour-1"></script>
+<script src="showcase.js?v=cabin-tour-2"></script>
 </body>
 </html>

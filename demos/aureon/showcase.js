@@ -99,23 +99,25 @@
   let activeScene = 'tour';
   let view = 0;
 
+  // Keep every focus move on the same model-specific showroom composition.
+  const overviewPhotos = {
+    red: 'cabins/red-overview.webp',
+    gold: 'inventory/tr-cabin.webp',
+    sx: 'inventory/sx-cabin.webp',
+    ex: 'inventory/ex-cabin.webp',
+    green: 'cabins/green-overview.webp'
+  };
+
   function interiorViews() {
-    const names = {
-      red: ['Cockpit and console', 'Passenger trim'],
-      gold: ['Dashboard and steering', 'Dashboard and door trim']
-    }[selectedCar] || ['Dashboard and steering', 'Passenger dashboard'];
+    const overview = 'Full dashboard';
     const items = [
-      [names[0], ['dash']], [names[1], ['passenger']],
-      ['Front seating', ['seats']], ['Cabin overview', ['wide']]
+      [overview, ['overview']], ['Steering and instruments', ['driver']],
+      ['Passenger dashboard', ['passengerDash']], ['Front seating', ['seats']],
+      ['Cabin overview', ['overview']]
     ];
     return items.concat(narrow.matches
-      ? [[names[0] + ' · finale', ['dash']], ['Seating · finale', ['seats']]]
-      : [['Dashboard and seating', ['dash', 'seats']]]);
-  }
-
-  function cabinImage(key) {
-    if (key === 'wide' && interiorOnly.includes(selectedCar)) return 'inventory/' + selectedCar + '-cabin.webp';
-    return 'cabins/' + selectedCar + '-' + key + '.webp';
+      ? [[overview + ' · finale', ['overview']], ['Seating · finale', ['seats']]]
+      : [['Dashboard and seating', ['overview', 'seats']]]);
   }
 
   function showInterior(index, advance) {
@@ -133,11 +135,15 @@
     const [title, keys] = views[view];
     frame.replaceChildren(...keys.map(key => {
       const img = new Image();
-      img.src = cabinImage(key);
-      img.alt = carName.textContent + ' — ' + (keys.length === 1 ? title : key === 'dash' ? 'Dashboard' : 'Front seating');
-      return img;
+      img.dataset.angle = key;
+      img.src = overviewPhotos[selectedCar];
+      img.alt = carName.textContent + ' — ' + (keys.length === 1 ? title : key === 'overview' ? 'Dashboard' : 'Front seating');
+      const pane = document.createElement('div');
+      pane.className = 'cabin-pane';
+      pane.append(img);
+      return pane;
     }));
-    caption.textContent = carName.textContent + ' · ' + title;
+    caption.textContent = carName.textContent + ' · ' + title + ' · cabin concept';
     if (nav.children.length !== views.length || nav.dataset.car !== selectedCar) {
       nav.dataset.car = selectedCar;
       nav.replaceChildren(...views.map(([label], i) => {
@@ -210,7 +216,7 @@
       button.dataset.scene = 'presentation';
       button.setAttribute('aria-pressed', 'false');
       const thumb = new Image();
-      thumb.src = cabinImage('wide');
+      thumb.src = overviewPhotos[selectedCar];
       thumb.alt = '';
       button.append(thumb, document.createTextNode('Explore the interior'));
       clips.append(button);

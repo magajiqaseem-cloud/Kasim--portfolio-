@@ -7,11 +7,11 @@
     ],
     "drive": [
       "Test drive",
-      "6.9 s"
+      "10 s"
     ],
     "exterior": [
       "Exterior view",
-      "4.7 s"
+      "10 s"
     ]
   },
   "gold": {
@@ -94,10 +94,27 @@
   const caption = document.querySelector('#cabin-caption');
   const nav = cabin.querySelector('.cabin-nav');
   const narrow = matchMedia('(max-width:760px)');
+  const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
+  const holdMs = 3600;
+  const luggageStills = {
+    gold: 'cabins/gold-boot.webp',
+    green: 'cabins/green-boot.webp'
+  };
+  const conceptCars = new Set(['gold', 'green', 'blue', 'red', 'ex']);
+  const conceptAngles = {
+    rearWide: ['rear-wide', 'Rear cabin and center armrest'],
+    rearLeft: ['rear-left', 'Rear bench from the left door'],
+    rearRight: ['rear-right', 'Rear bench from the right door'],
+    engine: ['engine', 'Engine compartment'],
+    charge: ['charge', 'EV charging port']
+  };
+  const conceptSrc = (car, angle) => `cabins/${car}-${conceptAngles[angle][0]}.webp`;
   const interiorOnly = ['sx', 'ex'];
   let timer;
   let activeScene = 'tour';
   let view = 0;
+  let lastRenderedCar;
+  let autoTour = false;
 
   // Keep every focus move on the same model-specific showroom composition.
   const overviewPhotos = {
@@ -115,35 +132,79 @@
       ['Passenger dashboard', ['passengerDash']], ['Front seating', ['seats']],
       ['Cabin overview', ['overview']]
     ];
-    return items.concat(narrow.matches
+    const sequence = selectedCar === 'blue' ? [] : items.concat(narrow.matches
       ? [[overview + ' · finale', ['overview']], ['Seating · finale', ['seats']]]
       : [['Dashboard and seating', ['overview', 'seats']]]);
+    if (conceptCars.has(selectedCar)) {
+      const rearViews = selectedCar === 'red' ? 'Behind the seats' : 'Rear seats';
+      const cabinTitle = selectedCar === 'red' ? 'Two-seat cockpit and center console'
+        : selectedCar === 'blue' ? 'Rear cabin and center console' : 'Rear cabin and center armrest';
+      sequence.push([cabinTitle, ['rearWide']]);
+      if (narrow.matches) {
+        sequence.push([rearViews + ' · left', ['rearLeft']], [rearViews + ' · right', ['rearRight']]);
+      } else {
+        sequence.push([rearViews + ' · both sides', ['rearLeft', 'rearRight']]);
+      }
+      if (selectedCar === 'ex') {
+        sequence.push(['EV charging port', ['charge']]);
+      } else {
+        sequence.push([selectedCar === 'red' ? 'Rear engine compartment' : 'Engine compartment', ['engine']]);
+      }
+    }
+    if (luggageStills[selectedCar]) {
+      sequence.push(['Boot and luggage compartment', ['boot']]);
+    }
+    return sequence;
   }
 
   function showInterior(index, advance) {
     clearTimeout(timer);
+    autoTour = advance && !reducedMotion.matches;
     video.pause();
     film.pause();
     video.hidden = true;
     cabin.hidden = false;
     activeScene = 'presentation';
-    for (const choice of clips.querySelectorAll('button')) {
-      choice.setAttribute('aria-pressed', String(choice.dataset.scene === activeScene));
-    }
     const views = interiorViews();
     view = Math.min(index, views.length - 1);
     const [title, keys] = views[view];
-    frame.replaceChildren(...keys.map(key => {
+    const isConcept = keys.every(key => key in conceptAngles);
+    const shortcut = keys.includes('boot') ? 'luggage' : keys.includes('engine') ? 'engine' : keys.includes('charge') ? 'charge' : isConcept ? 'rear' : activeScene;
+    for (const choice of clips.querySelectorAll('button')) {
+      choice.setAttribute('aria-pressed', String(choice.dataset.scene === shortcut));
+    }
+    const outgoing = !reducedMotion.matches && lastRenderedCar === selectedCar
+      ? frame.querySelector('.cabin-layer:not(.cabin-outgoing)') : null;
+    const layer = document.createElement('div');
+    layer.className = 'cabin-layer';
+    layer.append(...keys.map(key => {
       const img = new Image();
       img.dataset.angle = key;
-      img.src = overviewPhotos[selectedCar];
-      img.alt = carName.textContent + ' — ' + (keys.length === 1 ? title : key === 'overview' ? 'Dashboard' : 'Front seating');
+      img.draggable = false;
+      img.src = isConcept ? conceptSrc(selectedCar, key)
+        : key === 'boot' ? luggageStills[selectedCar] : overviewPhotos[selectedCar];
+      const angleAlt = selectedCar === 'red' && keys.length > 1
+        ? (key === 'rearLeft' ? 'Cockpit from the driver side' : 'Cockpit from the passenger side')
+        : conceptAngles[key]?.[1];
+      img.alt = carName.textContent + ' — ' + (isConcept ? (keys.length === 1 ? title : angleAlt)
+        : keys.length === 1 ? title : key === 'overview' ? 'Dashboard' : 'Front seating');
+      if (isConcept) img.classList.add('cabin-concept-render');
       const pane = document.createElement('div');
       pane.className = 'cabin-pane';
       pane.append(img);
       return pane;
     }));
-    caption.textContent = carName.textContent + ' · ' + title + ' · cabin concept';
+    frame.replaceChildren(layer);
+    if (outgoing) {
+      outgoing.classList.add('cabin-outgoing');
+      outgoing.setAttribute('aria-hidden', 'true');
+      frame.prepend(outgoing);
+      outgoing.addEventListener('animationend', event => {
+        if (event.target === outgoing) outgoing.remove();
+      });
+    }
+    lastRenderedCar = selectedCar;
+    caption.textContent = carName.textContent + ' · ' + title + (isConcept ? ' · Concept render' : ' · showroom concept');
     if (nav.children.length !== views.length || nav.dataset.car !== selectedCar) {
       nav.dataset.car = selectedCar;
       nav.replaceChildren(...views.map(([label], i) => {
@@ -155,28 +216,83 @@
       }));
     }
     Array.from(nav.children).forEach((b, i) => b.setAttribute('aria-pressed', String(i === view)));
-    if (advance && view + 1 < views.length) timer = setTimeout(() => showInterior(view + 1, true), 4500);
+    if (autoTour && view + 1 < views.length) timer = setTimeout(() => showInterior(view + 1, true), holdMs);
   }
+
+  let swipeStart;
+  frame.addEventListener('pointerdown', event => {
+    if (event.isPrimary && event.button === 0) {
+      swipeStart = {id: event.pointerId, x: event.clientX, y: event.clientY};
+      frame.setPointerCapture(event.pointerId);
+    }
+  });
+  for (const eventName of ['pointercancel', 'lostpointercapture']) {
+    frame.addEventListener(eventName, () => { swipeStart = null; });
+  }
+  frame.addEventListener('keydown', event => {
+    if (!['ArrowLeft', 'ArrowRight'].includes(event.key)) return;
+    event.preventDefault();
+    stepInterior(event.key === 'ArrowRight' ? 1 : -1);
+  });
+  function stepInterior(step) {
+    const count = interiorViews().length;
+    showInterior((view + step + count) % count, false);
+  }
+  frame.addEventListener('pointerup', event => {
+    if (!swipeStart || event.pointerId !== swipeStart.id) return;
+    const dx = event.clientX - swipeStart.x;
+    const dy = event.clientY - swipeStart.y;
+    swipeStart = null;
+    if (Math.abs(dx) < 45 || Math.abs(dx) <= Math.abs(dy)) return;
+    stepInterior(dx < 0 ? 1 : -1);
+  });
 
   document.querySelector('#cabin-replay').onclick = () => showInterior(0, true);
   narrow.addEventListener('change', () => {
-    if (!cabin.hidden) showInterior(view, true);
+    if (!cabin.hidden) {
+      const current = nav.querySelector('[aria-pressed="true"]')?.textContent;
+      const views = interiorViews();
+      let index = views.findIndex(([title]) => title === current);
+      if (index < 0 && current?.includes(' · ')) {
+        const group = current.split(' · ')[0];
+        index = views.findIndex(([title]) => title.startsWith(group + ' · '));
+      }
+      showInterior(index >= 0 ? index : Math.min(view, 5), autoTour);
+    }
+  });
+  reducedMotion.addEventListener('change', () => {
+    if (reducedMotion.matches && !cabin.hidden) showInterior(view, false);
   });
   video.addEventListener('ended', () => {
-    if (selectedCar !== 'blue' && ['tour', 'exterior', 'tailgate'].includes(activeScene)) showInterior(0, true);
+    if (activeScene === 'tour' || (selectedCar !== 'blue' && ['exterior', 'tailgate'].includes(activeScene))) {
+      showInterior(0, true);
+    }
   });
+
+  const sceneFile = (car, scene) => `clips/${car}-${scene}${car === 'blue' && (scene === 'drive' || scene === 'exterior') ? '-dec07' : ''}`;
 
   function playScene(scene) {
     if (scene === 'presentation') return showInterior(0, true);
+    if (conceptCars.has(selectedCar) && ['rear', 'engine', 'charge'].includes(scene)) {
+      const angle = scene === 'rear' ? 'rearWide' : scene;
+      const index = interiorViews().findIndex(([, keys]) => keys.includes(angle));
+      if (index >= 0) showInterior(index, scene === 'rear');
+      return;
+    }
+    if (scene === 'luggage' && luggageStills[selectedCar]) {
+      return showInterior(interiorViews().length - 1, false);
+    }
+    lastRenderedCar = undefined;
     clearTimeout(timer);
+    autoTour = false;
     activeScene = scene;
     video.hidden = false;
     cabin.hidden = true;
     for (const button of clips.querySelectorAll('button')) {
       button.setAttribute('aria-pressed', String(button.dataset.scene === scene));
     }
-    const source = `clips/${selectedCar}-${scene}.mp4`;
-    video.poster = `clips/${selectedCar}-${scene}.webp`;
+    const source = `${sceneFile(selectedCar, scene)}.mp4`;
+    video.poster = `${sceneFile(selectedCar, scene)}.webp`;
     video.setAttribute('aria-label', `${carName.textContent} — ${scenes[selectedCar][scene][0]}`);
     video.classList.remove('is-changing');
     status.textContent = '';
@@ -200,7 +316,7 @@
       button.dataset.scene = scene;
       button.setAttribute('aria-pressed', String(scene === 'tour'));
       const thumb = document.createElement('img');
-      thumb.src = `clips/${selectedCar}-${scene}.webp`;
+      thumb.src = `${sceneFile(selectedCar, scene)}.webp`;
       thumb.alt = '';
       const name = document.createElement('span');
       name.textContent = title;
@@ -219,6 +335,44 @@
       thumb.src = overviewPhotos[selectedCar];
       thumb.alt = '';
       button.append(thumb, document.createTextNode('Explore the interior'));
+      clips.append(button);
+    }
+    if (conceptCars.has(selectedCar)) {
+      const cabinShortcut = selectedCar === 'red' ? 'Explore the two-seat cockpit' : 'Explore rear seats';
+      const engineShortcut = selectedCar === 'red' ? 'Inspect rear engine bay' : 'Inspect engine bay';
+      const finalShortcut = selectedCar === 'ex' ? ['charge', 'charge', 'Inspect EV charging port'] : ['engine', 'engine', engineShortcut];
+      for (const [scene, key, title] of [['rear', 'rearWide', cabinShortcut], finalShortcut]) {
+        const button = document.createElement('button');
+        button.type = 'button';
+        button.className = 'clip-choice';
+        button.dataset.scene = scene;
+        button.setAttribute('aria-pressed', 'false');
+        const thumb = new Image();
+        thumb.src = conceptSrc(selectedCar, key);
+        thumb.alt = '';
+        thumb.loading = 'lazy';
+        const label = document.createElement('span');
+        label.textContent = title;
+        const kind = document.createElement('small');
+        kind.textContent = 'Concept render';
+        button.append(thumb, label, kind);
+        clips.append(button);
+      }
+    }
+    if (luggageStills[selectedCar]) {
+      const button = document.createElement('button');
+      button.type = 'button';
+      button.className = 'clip-choice';
+      button.dataset.scene = 'luggage';
+      button.setAttribute('aria-pressed', 'false');
+      const thumb = new Image();
+      thumb.src = luggageStills[selectedCar];
+      thumb.alt = '';
+      const title = document.createElement('span');
+      title.textContent = 'Inspect luggage space';
+      const kind = document.createElement('small');
+      kind.textContent = 'Photo';
+      button.append(thumb, title, kind);
       clips.append(button);
     }
   }

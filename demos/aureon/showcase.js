@@ -100,7 +100,7 @@
     gold: 'cabins/gold-boot.webp',
     green: 'cabins/green-boot.webp'
   };
-  const conceptCars = new Set(['gold', 'green', 'blue']);
+  const conceptCars = new Set(['gold', 'green', 'blue', 'red']);
   const conceptAngles = {
     rearWide: ['rear-wide', 'Rear cabin and center armrest'],
     rearLeft: ['rear-left', 'Rear bench from the left door'],
@@ -135,13 +135,16 @@
       ? [[overview + ' · finale', ['overview']], ['Seating · finale', ['seats']]]
       : [['Dashboard and seating', ['overview', 'seats']]]);
     if (conceptCars.has(selectedCar)) {
-      sequence.push([selectedCar === 'blue' ? 'Rear cabin and center console' : 'Rear cabin and center armrest', ['rearWide']]);
+      const rearViews = selectedCar === 'red' ? 'Behind the seats' : 'Rear seats';
+      const cabinTitle = selectedCar === 'red' ? 'Two-seat cockpit and center console'
+        : selectedCar === 'blue' ? 'Rear cabin and center console' : 'Rear cabin and center armrest';
+      sequence.push([cabinTitle, ['rearWide']]);
       if (narrow.matches) {
-        sequence.push(['Rear seats · left', ['rearLeft']], ['Rear seats · right', ['rearRight']]);
+        sequence.push([rearViews + ' · left', ['rearLeft']], [rearViews + ' · right', ['rearRight']]);
       } else {
-        sequence.push(['Rear seats · both sides', ['rearLeft', 'rearRight']]);
+        sequence.push([rearViews + ' · both sides', ['rearLeft', 'rearRight']]);
       }
-      sequence.push(['Engine compartment', ['engine']]);
+      sequence.push([selectedCar === 'red' ? 'Rear engine compartment' : 'Engine compartment', ['engine']]);
     }
     if (luggageStills[selectedCar]) {
       sequence.push(['Boot and luggage compartment', ['boot']]);
@@ -175,7 +178,10 @@
       img.draggable = false;
       img.src = isConcept ? conceptSrc(selectedCar, key)
         : key === 'boot' ? luggageStills[selectedCar] : overviewPhotos[selectedCar];
-      img.alt = carName.textContent + ' — ' + (isConcept ? (key === 'rearWide' ? title : conceptAngles[key][1])
+      const angleAlt = selectedCar === 'red' && keys.length > 1
+        ? (key === 'rearLeft' ? 'Cockpit from the driver side' : 'Cockpit from the passenger side')
+        : conceptAngles[key]?.[1];
+      img.alt = carName.textContent + ' — ' + (isConcept ? (keys.length === 1 ? title : angleAlt)
         : keys.length === 1 ? title : key === 'overview' ? 'Dashboard' : 'Front seating');
       if (isConcept) img.classList.add('cabin-concept-render');
       const pane = document.createElement('div');
@@ -242,8 +248,9 @@
       const current = nav.querySelector('[aria-pressed="true"]')?.textContent;
       const views = interiorViews();
       let index = views.findIndex(([title]) => title === current);
-      if (index < 0 && current?.startsWith('Rear seats')) {
-        index = views.findIndex(([title]) => title.startsWith('Rear seats'));
+      if (index < 0 && current?.includes(' · ')) {
+        const group = current.split(' · ')[0];
+        index = views.findIndex(([title]) => title.startsWith(group + ' · '));
       }
       showInterior(index >= 0 ? index : Math.min(view, 5), autoTour);
     }
@@ -322,7 +329,9 @@
       clips.append(button);
     }
     if (conceptCars.has(selectedCar)) {
-      for (const [scene, key, title] of [['rear', 'rearWide', 'Explore rear seats'], ['engine', 'engine', 'Inspect engine bay']]) {
+      const cabinShortcut = selectedCar === 'red' ? 'Explore the two-seat cockpit' : 'Explore rear seats';
+      const engineShortcut = selectedCar === 'red' ? 'Inspect rear engine bay' : 'Inspect engine bay';
+      for (const [scene, key, title] of [['rear', 'rearWide', cabinShortcut], ['engine', 'engine', engineShortcut]]) {
         const button = document.createElement('button');
         button.type = 'button';
         button.className = 'clip-choice';

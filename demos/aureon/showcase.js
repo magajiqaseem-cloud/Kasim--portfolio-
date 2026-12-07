@@ -115,9 +115,13 @@
       ['Passenger dashboard', ['passengerDash']], ['Front seating', ['seats']],
       ['Cabin overview', ['overview']]
     ];
-    return items.concat(narrow.matches
+    const sequence = items.concat(narrow.matches
       ? [[overview + ' · finale', ['overview']], ['Seating · finale', ['seats']]]
       : [['Dashboard and seating', ['overview', 'seats']]]);
+    if (selectedCar === 'gold' || selectedCar === 'green') {
+      sequence.push(['Boot and luggage compartment', ['boot']]);
+    }
+    return sequence;
   }
 
   function showInterior(index, advance) {
@@ -136,7 +140,7 @@
     frame.replaceChildren(...keys.map(key => {
       const img = new Image();
       img.dataset.angle = key;
-      img.src = overviewPhotos[selectedCar];
+      img.src = key === 'boot' ? `cabins/${selectedCar}-boot.webp` : overviewPhotos[selectedCar];
       img.alt = carName.textContent + ' — ' + (keys.length === 1 ? title : key === 'overview' ? 'Dashboard' : 'Front seating');
       const pane = document.createElement('div');
       pane.className = 'cabin-pane';
@@ -157,6 +161,24 @@
     Array.from(nav.children).forEach((b, i) => b.setAttribute('aria-pressed', String(i === view)));
     if (advance && view + 1 < views.length) timer = setTimeout(() => showInterior(view + 1, true), 4500);
   }
+
+  let swipeStart;
+  frame.addEventListener('pointerdown', event => {
+    if (event.isPrimary && event.button === 0) {
+      swipeStart = {id: event.pointerId, x: event.clientX, y: event.clientY};
+      frame.setPointerCapture(event.pointerId);
+    }
+  });
+  frame.addEventListener('pointercancel', () => { swipeStart = null; });
+  frame.addEventListener('pointerup', event => {
+    if (!swipeStart || event.pointerId !== swipeStart.id) return;
+    const dx = event.clientX - swipeStart.x;
+    const dy = event.clientY - swipeStart.y;
+    swipeStart = null;
+    if (Math.abs(dx) < 45 || Math.abs(dx) <= Math.abs(dy)) return;
+    const count = interiorViews().length;
+    showInterior((view + (dx < 0 ? 1 : -1) + count) % count, false);
+  });
 
   document.querySelector('#cabin-replay').onclick = () => showInterior(0, true);
   narrow.addEventListener('change', () => {

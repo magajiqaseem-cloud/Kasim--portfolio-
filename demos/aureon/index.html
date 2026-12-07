@@ -331,12 +331,13 @@ main section[id]{scroll-margin-top:80px}
 }
 #cabin-player{padding:clamp(10px,2vw,20px);background:#0d1015}
 #showcase-video[hidden],#cabin-player[hidden],#cabin-player:not([hidden])+.cinema-toolbar{display:none}
-.cabin-frame{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);grid-template-rows:minmax(0,1fr);align-items:center;gap:8px;aspect-ratio:16/10;overflow:hidden}
+.cabin-frame{touch-action:pan-y;display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);grid-template-rows:minmax(0,1fr);align-items:center;gap:8px;aspect-ratio:16/10;overflow:hidden}
 .cabin-pane{height:100%;min-width:0;overflow:hidden}
 .cabin-frame img{display:block;width:100%;height:100%;min-height:0;object-fit:contain;animation:cabin-enter 4.5s ease-in-out both}
 .cabin-frame img[data-angle="driver"]{--zoom:1.32;transform-origin:28% 52%}
 .cabin-frame img[data-angle="passengerDash"]{--zoom:1.32;transform-origin:82% 48%}
 .cabin-frame img[data-angle="seats"]{--zoom:1.55;transform-origin:center 100%}
+.cabin-frame img[data-angle="boot"]{--zoom:1.06;transform-origin:center 55%}
 @keyframes cabin-enter{0%{opacity:.55;transform:scale(.97)}15%{opacity:1}85%,100%{transform:scale(var(--zoom,1))}}
 #cabin-caption{margin:12px 0;color:#fff}
 .cabin-nav{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:10px}
@@ -708,7 +709,12 @@ main section[id]{scroll-margin-top:80px}
         view.stages=[overview,details[index],overview];
       });
     }
-    return [front,full,left,right,Object.assign({},cabin,{label:cabinLabel,stages:stages})];
+    var views=[front,full,left,right,Object.assign({},cabin,{label:cabinLabel,stages:stages})];
+    if(car.id==='tr'){
+      views.push({label:'Boot and luggage compartment',src:'cabins/gold-boot.webp',
+        alt:'Desert Sand Dune TR-8 with its tailgate raised in the showroom',s:1.04});
+    }
+    return views;
   }
   function art(car,detail){
     return '<img src="'+(detail?car.photoLarge:car.photo)+'" width="1600" height="900" alt="" decoding="async"'+(detail?'':' loading="lazy"')+'>';
@@ -813,6 +819,6 @@ main section[id]{scroll-margin-top:80px}
 <script src="../motion.js"></script>
 <script type="module" src="../viewer360/viewer360.js"></script>
 
-<script src="showcase.js?v=cabin-tour-2"></script>
+<script src="showcase.js?v=boot-1"></script>
 </body>
 </html>

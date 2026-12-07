@@ -100,7 +100,7 @@
     gold: 'cabins/gold-boot.webp',
     green: 'cabins/green-boot.webp'
   };
-  const conceptCars = new Set(['gold', 'green']);
+  const conceptCars = new Set(['gold', 'green', 'blue']);
   const conceptAngles = {
     rearWide: ['rear-wide', 'Rear cabin and center armrest'],
     rearLeft: ['rear-left', 'Rear bench from the left door'],
@@ -131,11 +131,11 @@
       ['Passenger dashboard', ['passengerDash']], ['Front seating', ['seats']],
       ['Cabin overview', ['overview']]
     ];
-    const sequence = items.concat(narrow.matches
+    const sequence = selectedCar === 'blue' ? [] : items.concat(narrow.matches
       ? [[overview + ' · finale', ['overview']], ['Seating · finale', ['seats']]]
       : [['Dashboard and seating', ['overview', 'seats']]]);
     if (conceptCars.has(selectedCar)) {
-      sequence.push(['Rear cabin and center armrest', ['rearWide']]);
+      sequence.push([selectedCar === 'blue' ? 'Rear cabin and center console' : 'Rear cabin and center armrest', ['rearWide']]);
       if (narrow.matches) {
         sequence.push(['Rear seats · left', ['rearLeft']], ['Rear seats · right', ['rearRight']]);
       } else {
@@ -175,7 +175,7 @@
       img.draggable = false;
       img.src = isConcept ? conceptSrc(selectedCar, key)
         : key === 'boot' ? luggageStills[selectedCar] : overviewPhotos[selectedCar];
-      img.alt = carName.textContent + ' — ' + (isConcept ? conceptAngles[key][1]
+      img.alt = carName.textContent + ' — ' + (isConcept ? (key === 'rearWide' ? title : conceptAngles[key][1])
         : keys.length === 1 ? title : key === 'overview' ? 'Dashboard' : 'Front seating');
       if (isConcept) img.classList.add('cabin-concept-render');
       const pane = document.createElement('div');
@@ -252,7 +252,9 @@
     if (reducedMotion.matches && !cabin.hidden) showInterior(view, false);
   });
   video.addEventListener('ended', () => {
-    if (selectedCar !== 'blue' && ['tour', 'exterior', 'tailgate'].includes(activeScene)) showInterior(0, true);
+    if (activeScene === 'tour' || (selectedCar !== 'blue' && ['exterior', 'tailgate'].includes(activeScene))) {
+      showInterior(0, true);
+    }
   });
 
   function playScene(scene) {

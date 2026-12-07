@@ -7,7 +7,7 @@
     ],
     "drive": [
       "Test drive",
-      "6.9 s"
+      "10 s"
     ],
     "exterior": [
       "Exterior view",
@@ -269,6 +269,8 @@
     }
   });
 
+  const sceneFile = (car, scene) => `clips/${car}-${scene}${car === 'blue' && scene === 'drive' ? '-dec07' : ''}`;
+
   function playScene(scene) {
     if (scene === 'presentation') return showInterior(0, true);
     if (conceptCars.has(selectedCar) && ['rear', 'engine', 'charge'].includes(scene)) {
@@ -289,8 +291,8 @@
     for (const button of clips.querySelectorAll('button')) {
       button.setAttribute('aria-pressed', String(button.dataset.scene === scene));
     }
-    const source = `clips/${selectedCar}-${scene}.mp4`;
-    video.poster = `clips/${selectedCar}-${scene}.webp`;
+    const source = `${sceneFile(selectedCar, scene)}.mp4`;
+    video.poster = `${sceneFile(selectedCar, scene)}.webp`;
     video.setAttribute('aria-label', `${carName.textContent} — ${scenes[selectedCar][scene][0]}`);
     video.classList.remove('is-changing');
     status.textContent = '';
@@ -314,7 +316,7 @@
       button.dataset.scene = scene;
       button.setAttribute('aria-pressed', String(scene === 'tour'));
       const thumb = document.createElement('img');
-      thumb.src = `clips/${selectedCar}-${scene}.webp`;
+      thumb.src = `${sceneFile(selectedCar, scene)}.webp`;
       thumb.alt = '';
       const name = document.createElement('span');
       name.textContent = title;

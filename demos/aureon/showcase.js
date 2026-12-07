@@ -100,12 +100,13 @@
     gold: 'cabins/gold-boot.webp',
     green: 'cabins/green-boot.webp'
   };
-  const conceptCars = new Set(['gold', 'green', 'blue', 'red']);
+  const conceptCars = new Set(['gold', 'green', 'blue', 'red', 'ex']);
   const conceptAngles = {
     rearWide: ['rear-wide', 'Rear cabin and center armrest'],
     rearLeft: ['rear-left', 'Rear bench from the left door'],
     rearRight: ['rear-right', 'Rear bench from the right door'],
-    engine: ['engine', 'Engine compartment']
+    engine: ['engine', 'Engine compartment'],
+    charge: ['charge', 'EV charging port']
   };
   const conceptSrc = (car, angle) => `cabins/${car}-${conceptAngles[angle][0]}.webp`;
   const interiorOnly = ['sx', 'ex'];
@@ -144,7 +145,11 @@
       } else {
         sequence.push([rearViews + ' · both sides', ['rearLeft', 'rearRight']]);
       }
-      sequence.push([selectedCar === 'red' ? 'Rear engine compartment' : 'Engine compartment', ['engine']]);
+      if (selectedCar === 'ex') {
+        sequence.push(['EV charging port', ['charge']]);
+      } else {
+        sequence.push([selectedCar === 'red' ? 'Rear engine compartment' : 'Engine compartment', ['engine']]);
+      }
     }
     if (luggageStills[selectedCar]) {
       sequence.push(['Boot and luggage compartment', ['boot']]);
@@ -164,7 +169,7 @@
     view = Math.min(index, views.length - 1);
     const [title, keys] = views[view];
     const isConcept = keys.every(key => key in conceptAngles);
-    const shortcut = keys.includes('boot') ? 'luggage' : keys.includes('engine') ? 'engine' : isConcept ? 'rear' : activeScene;
+    const shortcut = keys.includes('boot') ? 'luggage' : keys.includes('engine') ? 'engine' : keys.includes('charge') ? 'charge' : isConcept ? 'rear' : activeScene;
     for (const choice of clips.querySelectorAll('button')) {
       choice.setAttribute('aria-pressed', String(choice.dataset.scene === shortcut));
     }
@@ -266,9 +271,11 @@
 
   function playScene(scene) {
     if (scene === 'presentation') return showInterior(0, true);
-    if (conceptCars.has(selectedCar) && ['rear', 'engine'].includes(scene)) {
-      const angle = scene === 'rear' ? 'rearWide' : 'engine';
-      return showInterior(interiorViews().findIndex(([, keys]) => keys.includes(angle)), scene === 'rear');
+    if (conceptCars.has(selectedCar) && ['rear', 'engine', 'charge'].includes(scene)) {
+      const angle = scene === 'rear' ? 'rearWide' : scene;
+      const index = interiorViews().findIndex(([, keys]) => keys.includes(angle));
+      if (index >= 0) showInterior(index, scene === 'rear');
+      return;
     }
     if (scene === 'luggage' && luggageStills[selectedCar]) {
       return showInterior(interiorViews().length - 1, false);
@@ -331,7 +338,8 @@
     if (conceptCars.has(selectedCar)) {
       const cabinShortcut = selectedCar === 'red' ? 'Explore the two-seat cockpit' : 'Explore rear seats';
       const engineShortcut = selectedCar === 'red' ? 'Inspect rear engine bay' : 'Inspect engine bay';
-      for (const [scene, key, title] of [['rear', 'rearWide', cabinShortcut], ['engine', 'engine', engineShortcut]]) {
+      const finalShortcut = selectedCar === 'ex' ? ['charge', 'charge', 'Inspect EV charging port'] : ['engine', 'engine', engineShortcut];
+      for (const [scene, key, title] of [['rear', 'rearWide', cabinShortcut], finalShortcut]) {
         const button = document.createElement('button');
         button.type = 'button';
         button.className = 'clip-choice';

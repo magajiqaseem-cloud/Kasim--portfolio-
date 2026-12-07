@@ -350,6 +350,12 @@ main section[id]{scroll-margin-top:80px}
 .tour-drive-copy span{color:#d7d5d0;font-size:13px;white-space:nowrap}
 .tour-drive video{display:block;width:100%;height:auto;aspect-ratio:9/16;object-fit:contain;background:#08090b}
 .gx-stage.gx-cinematic{aspect-ratio:16/10}
+.premiere-controls{display:flex;align-items:center;justify-content:space-between;gap:10px 16px;padding:9px 0 13px;flex-wrap:wrap}
+.premiere-controls p{margin:0;color:#ead7ab;font-weight:600}
+.premiere-controls button{min-height:44px}
+.feat-gallery[data-premiere]>.gx{animation:premiere-entrance .65s ease both}
+@keyframes premiere-entrance{from{opacity:.57}to{opacity:1}}
+@media(prefers-reduced-motion:reduce){.feat-gallery[data-premiere]>.gx{animation:none}}
 .gx-stage.gx-cinematic .gx-img{height:100%;aspect-ratio:auto;object-fit:contain}
 @media(max-width:640px){
  .tour-drive-grid{grid-template-columns:minmax(0,1fr);max-width:395px}
@@ -422,10 +428,14 @@ main section[id]{scroll-margin-top:80px}
         <button class="chip" type="button" data-feature="sp" aria-pressed="false"><strong>Aureon Spyder</strong> <span>Sports convertible</span></button>
       </div>
       <label class="gx-detail-picker">Showcase tour
-        <select id="featured-mode"><option value="five">Complete cinematic tour</option><option value="original">Original detail tour</option></select>
+        <select id="featured-mode"><option value="premiere">Flagship premiere · five vehicles</option><option value="five">Selected vehicle tour</option><option value="original">Original detail tour</option></select>
       </label>
+      <div class="premiere-controls">
+        <p id="premiere-status" role="status">1 of 5 · Blue Coupé</p>
+        <button class="btn btn-l btn-s" type="button" id="premiere-replay">Replay all five</button>
+      </div>
       <div id="gtGallery" class="feat-gallery"><div class="feat-frame"><img src="featured-gt-1100.webp" width="1600" height="900" alt="Midnight blue Aureon GT grand touring coupé" decoding="async"></div></div>
-      <figcaption>Pause, replay or swipe to inspect a detail. Cabin and powertrain concept renders are labeled in the tour.</figcaption>
+      <figcaption>The premiere plays all five vehicles once. Pause, swipe or choose a detail at any time. Illustrative views are labeled Concept render.</figcaption>
     </figure>
     <div class="feat-copy">
       <p class="eyebrow">Featured &middot; Sample listing</p>
@@ -620,7 +630,7 @@ main section[id]{scroll-margin-top:80px}
   <div class="lineup-wrap"><p class="lineup-h">The showroom</p><div class="lineup" id="d-line" role="group" aria-label="All cars in this search"></div></div>
 </dialog>
 
-<script src="flagship-gallery.js?v=take-a-tour-1"></script>
+<script src="flagship-gallery.js?v=premiere-1"></script>
 <script>
 (function(){
   var CARS=[
@@ -785,6 +795,37 @@ main section[id]{scroll-margin-top:80px}
     var views=[full,front,left,right,Object.assign({},cabin,{label:cabinLabel,stages:stages})];
     return views.concat(expandedDetails(car),[{label:'Back to full view',contain:true,s:1,glide:'return',hold:3600}]);
   }
+  // The flagship experience shares the existing gallery and inventory. No video
+  // assets used in the interactive showroom are replaced or edited by this tour.
+  var premiereLineup=['gt','tr','rs','ex','lx'];
+  var premiereName={gt:'Blue Coupé',tr:'Golden SUV',rs:'Red Coupé',ex:'Lumen EX',lx:'Meridia LX'};
+  var premiereShots={
+    gt:{rear:'blue-rear',door:'blue-door',motion:true,dash:'gt-interior-1600.webp',passenger:'gt-interior-1600.webp',power:'gt-engine-close'},
+    tr:{rear:'gold-rear',door:'gold-door',motion:true,doorLabel:'Open driver door · cabin reveal',dash:'inventory/tr-cabin.webp',passenger:'premiere/gold-passenger.webp',power:'tr-engine-close'},
+    rs:{rear:'red-rear',door:'red-door',motion:true,rearConcept:true,dash:'cabins/red-overview.webp',passenger:'cabins/red-rear-right.webp',power:'rs-engine-close'},
+    ex:{rear:'ex-rear',door:'ex-door',rearConcept:true,dash:'inventory/ex-cabin.webp',passenger:'cabins/ex-passenger.webp',power:'ex-charge-close'},
+    lx:{rear:'lx-rear',door:'lx-door',rearConcept:true,dash:'inventory/lx-cabin.webp',passenger:'premiere/lx-passenger.webp',power:'lx-engine-close'}
+  };
+  function premiereTour(car){
+    var s=premiereShots[car.id],base=inventoryTour(car),extras=expandedDetails(car);
+    function shot(label,src,options){
+      return Object.assign({label:label,src:src,alt:car.name+' · '+label,s:1,contain:true,hold:3600},options);
+    }
+    function plain(view){return Object.assign({},view,{stages:null,contain:true});}
+    var doors=shot(s.doorLabel||(s.motion?'Door-opening reveal':'Doors open · cabin reveal'),'premiere/'+s.door+'.webp',{
+      media:s.motion?'premiere/'+s.door+'.mp4':null,concept:!s.motion,hold:s.motion?4100:3650,glide:s.motion?null:'focus'
+    });
+    var bay=Object.assign({},extras[3],{label:car.fuel==='Electric'?'EV charging overview':'Engine bay overview',glide:'focus'});
+    var close=shot(car.fuel==='Electric'?'EV charging port close-up':'Engine close-up','premiere/'+s.power+'.webp',{
+      concept:true,glide:'power',hold:5400,closeHold:4500
+    });
+    var interior=extras.slice(0,3).map(function(v){return Object.assign({},v,{glide:'focus',hold:4500});});
+    return [plain(base[0]),plain(base[1]),plain(base[2]),plain(base[3]),shot('Rear exterior','premiere/'+s.rear+'.webp',{concept:!!s.rearConcept}),doors,
+      shot('Dashboard and steering',s.dash,{concept:true,glide:'focus',hold:4500,focus:'30% 47%'}),
+      shot('Front passenger interior',s.passenger,{concept:car.id!=='tr',glide:'focus',hold:4500,focus:car.id==='gt'?'72% 67%':'50% 60%'})]
+      .concat(interior,[bay,close,{label:'Pull back to full vehicle',contain:true,s:1,glide:'return',hold:2400},
+        Object.assign({},extras[4],{glide:'focus',hold:4500}),{label:'Final full vehicle view',contain:true,s:1,glide:'return',hold:3600}]);
+  }
   function art(car,detail){
     return '<img src="'+(detail?car.photoLarge:car.photo)+'" width="1600" height="900" alt="" decoding="async"'+(detail?'':' loading="lazy"')+'>';
   }
@@ -861,11 +902,28 @@ main section[id]{scroll-margin-top:80px}
   /* featured car: book button pre-selects it; slow zoom runs only while visible */
   [].forEach.call(document.querySelectorAll('[data-book]'),function(a){a.addEventListener('click',function(){$('t-car').value=a.dataset.book})});
   var featuredGallery=null;
+  var featuredMode=$('featured-mode'),premiereStatus=$('premiere-status'),premiereHost=$('gtGallery');
   function feature(id){
     var c=CARS.filter(function(x){return x.id===id})[0];
+    var original=featuredMode.value==='original';
+    var premiere=featuredMode.value==='premiere'&&premiereLineup.includes(id);
     if(featuredGallery)featuredGallery.destroy();
-    var original=$('featured-mode').value==='original';
-    if(window.DemoGallery)featuredGallery=gal(c,$('gtGallery'),true,{views:original?c.views:inventoryTour(c),original:original,stageClass:'feat-frame sweep-host',sizes:'(min-width:1240px) 700px, (min-width:900px) 58vw, 100vw',badge:''});
+    premiereHost.toggleAttribute('data-premiere',premiere);
+    var position=premiereLineup.indexOf(id);
+    premiereStatus.textContent=premiere?(position+1)+' of '+premiereLineup.length+' · '+premiereName[id]:'Selected vehicle · '+c.name;
+    var views=premiere?premiereTour(c):original?c.views:inventoryTour(c);
+    var details=premiere?views.filter(function(v){return !!v.src}):null;
+    var options={views:views,original:original,stageClass:'feat-frame sweep-host',sizes:'(min-width:1240px) 700px, (min-width:900px) 58vw, 100vw',badge:''};
+    if(premiere){
+      options.details=details;
+      options.once=true;
+      options.onComplete=function(){
+        if(featuredMode.value!=='premiere')return;
+        if(position+1<premiereLineup.length)feature(premiereLineup[position+1]);
+        else premiereStatus.textContent='Premiere complete · 5 of 5';
+      };
+    }
+    if(window.DemoGallery)featuredGallery=gal(c,premiereHost,true,options);
     var copy=document.querySelector('.feat-copy');
     copy.dataset.model=id;
     $('f-title').textContent=c.name;
@@ -877,9 +935,17 @@ main section[id]{scroll-margin-top:80px}
     copy.querySelector('[data-book]').dataset.book=id;
     document.querySelectorAll('[data-feature]').forEach(function(button){button.setAttribute('aria-pressed',button.dataset.feature===id)});
   }
-  $('featured-picks').addEventListener('click',function(e){var button=e.target.closest('[data-feature]');if(button)feature(button.dataset.feature)});
-  $('featured-mode').addEventListener('change',function(){feature($('featured-picks').querySelector('[aria-pressed="true"]').dataset.feature)});
-  feature('gt');
+  $('featured-picks').addEventListener('click',function(e){
+    var button=e.target.closest('[data-feature]');
+    if(!button)return;
+    if(featuredMode.value==='premiere'&&!premiereLineup.includes(button.dataset.feature))featuredMode.value='five';
+    feature(button.dataset.feature);
+  });
+  featuredMode.addEventListener('change',function(){
+    feature(featuredMode.value==='premiere'?premiereLineup[0]:$('featured-picks').querySelector('[aria-pressed="true"]').dataset.feature);
+  });
+  $('premiere-replay').addEventListener('click',function(){featuredMode.value='premiere';feature(premiereLineup[0]);});
+  feature(premiereLineup[0]);
   var players=Array.from(document.querySelectorAll('[data-tour-drive], #showcase-video, #kedg-film-video'));
   players.forEach(function(player){player.addEventListener('play',function(){
     players.forEach(function(other){if(other!==player&&!other.paused)other.pause()});

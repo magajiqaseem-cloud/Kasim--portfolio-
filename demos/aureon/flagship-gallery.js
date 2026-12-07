@@ -57,7 +57,7 @@
     var id = 'gx' + Math.random().toString(36).slice(2, 7), i = 0, timer = 0, vis = false, user = !o.auto, request = 0, destroyed = false;
     el.innerHTML =
       '<div class="gx" role="group" aria-roledescription="gallery" aria-label="' + (o.label || 'Photo gallery') + '">' +
-      '<div class="gx-stage' + (o.stageClass ? ' ' + o.stageClass : '') + '"><img class="gx-img" src="' + o.src + '"' + (o.srcset ? ' srcset="' + o.srcset + '"' : '') + (o.sizes ? ' sizes="' + o.sizes + '"' : '') +
+      '<div class="gx-stage' + (o.cinematic ? ' gx-cinematic' : '') + (o.stageClass ? ' ' + o.stageClass : '') + '"><img class="gx-img" src="' + o.src + '"' + (o.srcset ? ' srcset="' + o.srcset + '"' : '') + (o.sizes ? ' sizes="' + o.sizes + '"' : '') +
       ' width="1600" height="900" alt="' + (o.alt || '') + '" decoding="async">' +
       (views.length > 1 ? '<button type="button" class="gx-arrow gx-prev" aria-label="Previous view">&#8249;</button><button type="button" class="gx-arrow gx-next" aria-label="Next view">&#8250;</button>' : '') +
       (views.length > 1 ? '<button type="button" class="gx-play" aria-pressed="false">Pause tour</button><button type="button" class="gx-replay">Replay tour</button>' : '') +
@@ -69,23 +69,43 @@
       '</div>';
     var img = el.querySelector('.gx-img'), label = el.querySelector('.gx-label'), thumbs = [].slice.call(el.querySelectorAll('.gx-thumb')), stage = el.querySelector('.gx-stage');
     var back = img.cloneNode(); back.classList.add('gx-back'); back.alt = ''; back.setAttribute('aria-hidden','true'); stage.insertBefore(back,img);
-    var currentSource = o.src;
+    var currentSource = o.src, loading = false, movement = null;
+    function camera(v) {
+      if(movement)movement.cancel();
+      movement=null;
+      if(o.cinematic&&v.glide&&!RM.matches&&img.animate){
+        var cameraFrames=v.glide==='return'?[{scale:'1.025'},{scale:'1'}]:[{scale:'.952'},{scale:'1',offset:.56},{scale:'.975'}];
+        movement=img.animate(cameraFrames,{
+          duration:v.hold||3600,easing:'ease-in-out',fill:'both'
+        });
+      }
+    }
     function showView(v) {
-      stage.querySelectorAll('.gx-img').forEach(function(image){image.style.removeProperty('object-fit');});
-      var src = v.src || o.src, ticket = ++request;
-      if(src === currentSource){img.style.transform=place(v);return;}
-      var next = new Image();
-      next.onload = function(){
-        if(destroyed || ticket !== request)return;
-        back.srcset=img.srcset;back.sizes=img.sizes;back.src=img.src;back.style.transform=img.style.transform;
+      var src=v.src||o.src, ticket=++request;
+      loading=false;
+      if(src===currentSource){
+        img.style.objectFit=v.contain?'contain':'';
+        img.style.transform=place(v);camera(v);return;
+      }
+      clearTimeout(timer);
+      loading=true;
+      var next=new Image();
+      next.onload=function(){
+        if(destroyed||ticket!==request)return;
+        loading=false;
+        var oldFit=getComputedStyle(img).objectFit;
+        back.srcset=img.srcset;back.sizes=img.sizes;back.src=img.src;
+        back.style.transform=img.style.transform;back.style.objectFit=oldFit;
         back.style.transition='none';back.style.opacity='1';
         img.style.transition='none';img.style.opacity='0';
         img.srcset=v.srcset||(!v.src?o.srcset:'')||'';img.sizes=o.sizes||'100vw';img.src=src;img.alt=v.alt||o.alt||'';
+        img.style.objectFit=v.contain?'contain':'';
         img.style.transform=place(v);void img.offsetWidth;
-        img.style.transition=RM.matches?'none':'opacity 1s ease, transform 1.5s ease';
-        back.style.transition=RM.matches?'none':'opacity 1s ease';img.style.opacity='1';back.style.opacity='0';currentSource=src;
+        img.style.transition=RM.matches?'none':'opacity .56s ease, transform 1.35s ease';
+        back.style.transition=RM.matches?'none':'opacity .56s ease';img.style.opacity='1';back.style.opacity='0';
+        currentSource=src;camera(v);schedule();
       };
-      next.onerror=function(){if(!destroyed&&ticket===request){user=true;clearTimeout(timer);label.textContent='View unavailable — choose another detail';updatePlay();}};
+      next.onerror=function(){if(!destroyed&&ticket===request){loading=false;user=true;clearTimeout(timer);label.textContent='View unavailable — choose another detail';updatePlay();}};
       next.src=src;
     }
 
@@ -125,7 +145,7 @@
         stage.style.setProperty('--inspection-transform',place(detail));
         stage.removeAttribute('data-contain');
         showView(detail);
-        label.textContent=detail.label;
+        label.textContent=detail.label+(detail.concept?' · Concept render':'');
         thumbs.forEach(function(t){t.removeAttribute('aria-current');});
         updatePlay();
       });
@@ -144,12 +164,12 @@
       subview=part||0;
       var view=views[i], step=view.stages && view.stages[subview];
       var frame=step?Object.assign({},view,step):view;
-      stage.toggleAttribute('data-inspect',Boolean(step||o.original));
+      stage.toggleAttribute('data-inspect',Boolean(step||o.original||frame.contain));
       stage.style.setProperty('--inspection-transform',place(frame));
       stage.toggleAttribute('data-front',views[i].label==='Front detail');
       showView(frame);
       stage.toggleAttribute('data-contain',Boolean(frame.contain));
-      label.textContent = (o.details?(i+1)+' / '+views.length+' · ':'')+view.label+(step?' · '+(subview+1)+'/'+view.stages.length+' '+step.label:'');
+      label.textContent = (o.details?(i+1)+' / '+views.length+' · ':'')+view.label+(step?' · '+(subview+1)+'/'+view.stages.length+' '+step.label:'')+(frame.concept?' · Concept render':'');
       thumbs.forEach(function (t, k) { if (k === i) t.setAttribute('aria-current', 'true'); else t.removeAttribute('aria-current'); });
       if (byUser) { user = true; clearTimeout(timer); }
       else schedule();
@@ -157,7 +177,7 @@
     }
     function schedule() {
       clearTimeout(timer);
-      if (o.auto && !user && vis && !RM.matches && !d.hidden && views.length > 1) timer = setTimeout(function () { advance(1); }, views[i].hold || o.interval || 4800);
+      if (o.auto && !loading && !user && vis && !RM.matches && !d.hidden && views.length > 1) timer = setTimeout(function () { advance(1); }, views[i].hold || o.interval || 4800);
     }
     thumbs.forEach(function (t, k) { t.addEventListener('click', function () { go(k, true); }); });
     var pv = el.querySelector('.gx-prev'), nx = el.querySelector('.gx-next');
@@ -171,23 +191,27 @@
       if (thumbs[i] && el.contains(d.activeElement) && d.activeElement.classList.contains('gx-thumb')) thumbs[i].focus();
     };
     el.addEventListener('keydown', onKey);
-    var sx = 0, sy = 0, on = false;
-    stage.addEventListener('pointerdown', function (e) { if (e.pointerType === 'mouse') return; on = true; sx = e.clientX; sy = e.clientY; }, { passive: true });
+    var sx=0,sy=0,pointer=null;
+    stage.addEventListener('pointerdown',function(e){
+      if(e.pointerType==='mouse'||!e.isPrimary)return;
+      pointer=e.pointerId;sx=e.clientX;sy=e.clientY;
+      if(stage.setPointerCapture)stage.setPointerCapture(pointer);
+    },{passive:true});
     stage.addEventListener('pointerup', function (e) {
-      if (!on) return; on = false;
+      if(pointer!==e.pointerId)return;pointer=null;
       var dx = e.clientX - sx, dy = e.clientY - sy;
       if (Math.abs(dx) > 44 && Math.abs(dx) > Math.abs(dy) * 1.4) { advance(dx < 0 ? 1 : -1, true); if (o.onSwipe) o.onSwipe(); }
     }, { passive: true });
-    stage.addEventListener('pointercancel', function () { on = false; }, { passive: true });
+    ['pointercancel','lostpointercapture'].forEach(function(type){stage.addEventListener(type,function(){pointer=null;},{passive:true});});
 
     var io = 'IntersectionObserver' in w ? new w.IntersectionObserver(function (es) { vis = es[0].isIntersecting; schedule(); }, { threshold: .35 }) : null;
     if (io) io.observe(stage); else vis = true;
     var onVis = function () { schedule(); };
     d.addEventListener('visibilitychange', onVis);
-    var onMotion=function(){schedule();updatePlay();};
+    var onMotion=function(){if(RM.matches&&movement)movement.cancel();schedule();updatePlay();};
     if(RM.addEventListener)RM.addEventListener('change',onMotion);
     go(0);
-    return { go: function (n) { go(n, true); }, destroy: function () { destroyed=true;request++;el.removeEventListener('keydown', onKey); if(RM.removeEventListener)RM.removeEventListener('change',onMotion); clearTimeout(timer); if (io) io.disconnect(); d.removeEventListener('visibilitychange', onVis); } };
+    return { go: function (n) { go(n, true); }, destroy: function () { destroyed=true;request++;if(movement)movement.cancel();el.removeEventListener('keydown', onKey); if(RM.removeEventListener)RM.removeEventListener('change',onMotion); clearTimeout(timer); if (io) io.disconnect(); d.removeEventListener('visibilitychange', onVis); } };
   }
   w.DemoGallery = { mount: mount };
 })(window, document);

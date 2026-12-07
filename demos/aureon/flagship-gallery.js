@@ -31,6 +31,10 @@
     // Portrait and square shots get a taller frame on portrait phones instead
     // of being cropped to a landscape box. The stage remains width constrained.
     '@media(max-width:760px) and (orientation:portrait){.feat-gallery .gx-cinematic.gx-edge{aspect-ratio:var(--gx-ratio,1.6);max-height:72svh}.feat-gallery.gx-mobile-clear .gx-cinematic.gx-edge .gx-img{transform:var(--gx-frame-transform,none)!important}}',
+    // Match the frame to the shot on laptops too. Bound the height on short
+    // screens, and keep the overlay aligned with the centered picture.
+    '@media(min-width:761px){.feat-gallery .gx-cinematic.gx-edge,.feat-gallery .gx-cinematic.gx-edge+.gx-toolbar{--gx-fit-width:min(100%,calc(var(--gx-ratio,1.6) * min(70svh,610px)));width:var(--gx-fit-width);aspect-ratio:var(--gx-ratio,1.6)}.feat-gallery .gx-cinematic.gx-edge{margin-inline:auto}.feat-gallery .gx-cinematic.gx-edge+.gx-toolbar{left:0;right:0;margin-inline:auto;z-index:2}}',
+    '@media(min-width:761px) and (max-width:820px){.feat-gallery.gx-mobile-clear .gx-cinematic.gx-edge .gx-img{transform:var(--gx-frame-transform,none)!important}}',
     '.gx-door-reveal{position:absolute;inset:0;width:100%;height:100%;display:block;object-fit:contain;background:#07090c;opacity:0;pointer-events:none;transition:opacity .35s ease}.gx-door-reveal.is-ready{opacity:1}.gx-door-reveal[hidden]{display:none}',
     '.gx-stage .gx-img{position:absolute;animation:none!important;inset:0;width:100%;height:100%;object-fit:cover;transform-origin:50% 50%;will-change:transform;transition:transform 1.5s cubic-bezier(.65,0,.25,1),filter 1.5s}',
         '.gx-label{position:absolute;left:14px;bottom:14px;z-index:2;padding:6px 12px;border-radius:999px;font-family:inherit;font-size:12px;font-weight:600;line-height:1.2;letter-spacing:.06em;text-transform:uppercase;color:#fff;background:rgba(5,7,10,.62);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);transition:opacity .4s}',
@@ -81,7 +85,7 @@
     if(edgeFit)stage.classList.add('gx-edge');
     function setFraming(width,height,source){
       if(!edgeFit||!width||!height)return;
-      stage.style.setProperty('--gx-ratio',Math.min(2.1,Math.max(.72,width/height)).toFixed(4));
+      stage.parentElement.style.setProperty('--gx-ratio',Math.min(2.1,Math.max(.72,width/height)).toFixed(4));
       stage.style.setProperty('--gx-backplate','url('+JSON.stringify(source)+')');
     }
     img.addEventListener('load',function(){

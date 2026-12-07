@@ -11,7 +11,7 @@
     ],
     "exterior": [
       "Exterior view",
-      "4.7 s"
+      "10 s"
     ]
   },
   "gold": {
@@ -269,7 +269,7 @@
     }
   });
 
-  const sceneFile = (car, scene) => `clips/${car}-${scene}${car === 'blue' && scene === 'drive' ? '-dec07' : ''}`;
+  const sceneFile = (car, scene) => `clips/${car}-${scene}${car === 'blue' && (scene === 'drive' || scene === 'exterior') ? '-dec07' : ''}`;
 
   function playScene(scene) {
     if (scene === 'presentation') return showInterior(0, true);

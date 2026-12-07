@@ -21,6 +21,7 @@
     '.gx-toolbar{position:absolute;top:0;left:0;width:100%;aspect-ratio:16/9;pointer-events:none}.gx-toolbar button{pointer-events:auto}.gx-reset{display:none}',
     '@media(max-width:760px){.gx-mobile-clear .gx-toolbar{position:static;aspect-ratio:auto;pointer-events:auto;display:flex;flex-wrap:wrap;align-items:center;gap:6px;padding:10px 8px;background:#0c1016;border-bottom:1px solid #ffffff1a}.gx-mobile-clear .gx-toolbar button{position:static;inset:auto;transform:none;margin:0;min-height:44px;min-width:44px;border:1px solid #ffffff40;border-radius:8px;background:#151b24;color:#fff;font:500 12px system-ui;opacity:1;padding:0 10px}.gx-mobile-clear .gx-toolbar .gx-arrow{font-size:24px;width:44px;height:44px}.gx-mobile-clear .gx-reset{display:block}.gx-mobile-clear .gx-toolbar .gx-label{position:static;flex-basis:100%;margin:4px 0 0;padding:4px 0;background:none;backdrop-filter:none;text-align:center;font-size:11px}.gx-mobile-clear .gx-stage .gx-img{object-fit:contain}.gx-mobile-clear .gx-stage:after{display:none}}',
     '@media(max-width:760px){.gx-mobile-clear .gx-toolbar{display:grid;grid-template-columns:44px minmax(0,1fr) minmax(0,1fr) 44px}.gx-mobile-clear .gx-prev{grid-column:1;grid-row:1}.gx-mobile-clear .gx-play{grid-column:2;grid-row:1}.gx-mobile-clear .gx-replay{grid-column:3;grid-row:1}.gx-mobile-clear .gx-next{grid-column:4;grid-row:1}.gx-mobile-clear .gx-reset{grid-column:1/-1;grid-row:2}.gx-mobile-clear .gx-toolbar .gx-label{grid-column:1/-1;grid-row:3}}',
+    '.gx-stage[data-contain] .gx-img{object-fit:contain}',
     '.gx-play{position:absolute;top:12px;left:12px;z-index:2;min-height:44px;padding:0 14px;border:1px solid #ffffff66;border-radius:999px;background:#05070acc;color:#fff;cursor:pointer;font:500 13px inherit}',
     '.gx-stage{position:relative;aspect-ratio:16/9;overflow:hidden;background:#07090C;border-radius:inherit;touch-action:pan-y}',
     '.gx-stage .gx-img{position:absolute;animation:none!important;inset:0;width:100%;height:100%;object-fit:cover;transform-origin:50% 50%;will-change:transform;transition:transform 1.5s cubic-bezier(.65,0,.25,1),filter 1.5s}',
@@ -70,6 +71,7 @@
     var back = img.cloneNode(); back.classList.add('gx-back'); back.alt = ''; back.setAttribute('aria-hidden','true'); stage.insertBefore(back,img);
     var currentSource = o.src;
     function showView(v) {
+      stage.querySelectorAll('.gx-img').forEach(function(image){image.style.removeProperty('object-fit');});
       var src = v.src || o.src, ticket = ++request;
       if(src === currentSource){img.style.transform=place(v);return;}
       var next = new Image();
@@ -121,6 +123,7 @@
         user=true;clearTimeout(timer);
         stage.setAttribute('data-inspect','');
         stage.style.setProperty('--inspection-transform',place(detail));
+        stage.removeAttribute('data-contain');
         showView(detail);
         label.textContent=detail.label;
         thumbs.forEach(function(t){t.removeAttribute('aria-current');});
@@ -145,6 +148,7 @@
       stage.style.setProperty('--inspection-transform',place(frame));
       stage.toggleAttribute('data-front',views[i].label==='Front detail');
       showView(frame);
+      stage.toggleAttribute('data-contain',Boolean(frame.contain));
       label.textContent = (o.details?(i+1)+' / '+views.length+' · ':'')+view.label+(step?' · '+(subview+1)+'/'+view.stages.length+' '+step.label:'');
       thumbs.forEach(function (t, k) { if (k === i) t.setAttribute('aria-current', 'true'); else t.removeAttribute('aria-current'); });
       if (byUser) { user = true; clearTimeout(timer); }
@@ -153,7 +157,7 @@
     }
     function schedule() {
       clearTimeout(timer);
-      if (o.auto && !user && vis && !RM.matches && !d.hidden && views.length > 1) timer = setTimeout(function () { advance(1); }, o.interval || 4800);
+      if (o.auto && !user && vis && !RM.matches && !d.hidden && views.length > 1) timer = setTimeout(function () { advance(1); }, views[i].hold || o.interval || 4800);
     }
     thumbs.forEach(function (t, k) { t.addEventListener('click', function () { go(k, true); }); });
     var pv = el.querySelector('.gx-prev'), nx = el.querySelector('.gx-next');

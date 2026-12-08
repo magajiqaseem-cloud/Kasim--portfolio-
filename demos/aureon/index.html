@@ -374,6 +374,7 @@ main section[id]{scroll-margin-top:80px}
 </style>
 <script>if(!(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches))document.documentElement.classList.add('m-on')</script>
 <link rel="stylesheet" href="../polish.css">
+<link rel="stylesheet" href="signature/pavilion.css?v=2">
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -386,19 +387,31 @@ main section[id]{scroll-margin-top:80px}
 </div></header>
 
 <main id="main">
-<section class="hero" id="top">
-  <div class="hero-in">
-    <picture class="hero-img sweep-host" data-live>
-      <source type="image/webp" srcset="showroom-720.webp 720w, showroom-1100.webp 1100w, showroom-1672.webp 1672w" sizes="(min-width:1672px) 1672px, 100vw">
-      <img src="showroom-1100.webp" width="1672" height="941" alt="Five cars lined up outside a glass-fronted showroom at night: a white saloon, a silver SUV, a black saloon, a dark blue coupé and a white SUV" fetchpriority="high" decoding="async">
-    </picture>
-    <div class="hero-copy">
-      <p class="eyebrow">Riyadh &middot; Performance &amp; luxury</p>
-      <h1>Drive the one you <em>kept thinking about.</em></h1>
-      <p class="lede">Step inside the coupé, take the SUV into the dunes, or explore the Riyadh collection by model and price.</p>
+<section class="pavilion" id="top" aria-labelledby="pavilion-title">
+  <div class="pavilion-shell">
+    <div class="pavilion-stage" role="img" aria-label="The Aureon Pavilion, a concept exhibition with bronze lighting, a reflective floor and cars viewed from the hall and mezzanine">
+      <picture class="pavilion-shot is-current">
+        <img src="signature/arrival-1500.webp" srcset="signature/arrival-750.webp 750w, signature/arrival-1500.webp 1500w" sizes="(max-width:1672px) 100vw, 1672px" width="1500" height="1000" alt="" fetchpriority="high" decoding="async">
+      </picture>
+      <picture class="pavilion-shot">
+        <img src="signature/above-1500.webp" srcset="signature/above-750.webp 750w, signature/above-1500.webp 1500w" sizes="(max-width:1672px) 100vw, 1672px" width="1500" height="1000" alt="" fetchpriority="low" decoding="async">
+      </picture>
+    </div>
+    <div class="pavilion-copy">
+      <p class="eyebrow">Aureon Motors · The Pavilion</p>
+      <h1 class="pavilion-title" id="pavilion-title">Beyond <em>Automotive.</em></h1>
+      <p class="pavilion-lede">Step into the showroom, then see the five flagship models from the driver’s seat to the finest details.</p>
       <div class="actions"><a class="btn btn-a" href="#featured">Take a Tour</a><a class="btn btn-l" href="#inventory">Browse inventory</a></div>
     </div>
-    <p class="img-note">Concept imagery. The cars pictured are illustrative and are not the sample inventory below.</p>
+    <div class="pavilion-tools" hidden role="group" aria-label="Cinematic entrance controls">
+      <p class="pavilion-caption"><span>Showroom concept</span> · 01&ndash;02</p>
+      <div class="pavilion-scenes">
+        <button type="button" data-pavilion-pick="0" aria-current="true">01 Arrival</button>
+        <button type="button" data-pavilion-pick="1">02 Overlook</button>
+        <button type="button" data-pavilion-play>Pause</button>
+        <button type="button" data-pavilion-replay>Replay</button>
+      </div>
+    </div>
   </div>
   <div class="facts wrap" role="list">
     <div role="listitem" data-reveal><b><span data-count="180">180</span>-point</b><span>inspection on every car</span></div>
@@ -630,7 +643,7 @@ main section[id]{scroll-margin-top:80px}
   <div class="lineup-wrap"><p class="lineup-h">The showroom</p><div class="lineup" id="d-line" role="group" aria-label="All cars in this search"></div></div>
 </dialog>
 
-<script src="flagship-gallery.js?v=laptop-frame-2"></script>
+<script src="flagship-gallery.js?v=signature-tour-1"></script>
 <script>
 (function(){
   var CARS=[
@@ -812,6 +825,14 @@ main section[id]{scroll-margin-top:80px}
       return Object.assign({label:label,src:src,alt:car.name+' · '+label,s:1,contain:true,hold:3600},options);
     }
     function plain(view){return Object.assign({},view,{stages:null,contain:true});}
+    // Keep thumbnail positions and use the approved, same-model exterior close-ups.
+    function angle(view,fallback){
+      var detail=view.stages&&view.stages[1]||Object.assign({src:car.photoLarge,srcset:car.srcset},fallback);
+      return Object.assign(plain(view),{s:1,stages:[
+        {label:'Full angle',s:1,hold:2800},
+        Object.assign({},detail,{hold:3600})
+      ]});
+    }
     var doors=shot(s.doorLabel||(s.motion?'Door-opening reveal':'Doors open · cabin reveal'),'premiere/'+s.door+'.webp',{
       media:s.motion?'premiere/'+s.door+'.mp4':null,concept:!s.motion,hold:s.motion?4100:3650,glide:s.motion?null:'focus'
     });
@@ -820,7 +841,7 @@ main section[id]{scroll-margin-top:80px}
       concept:true,glide:'power',hold:5400,closeHold:4500
     });
     var interior=extras.slice(0,3).map(function(v){return Object.assign({},v,{glide:'focus',hold:4500});});
-    return [plain(base[0]),plain(base[1]),plain(base[2]),plain(base[3]),shot('Rear exterior','premiere/'+s.rear+'.webp',{concept:!!s.rearConcept}),doors,
+    return [plain(base[0]),angle(base[1],car.views[1]),angle(base[2],car.views[2]),angle(base[3],car.views[3]),shot('Rear exterior','premiere/'+s.rear+'.webp',{concept:!!s.rearConcept}),doors,
       shot('Dashboard and steering',s.dash,{concept:true,glide:'focus',hold:4500,focus:'30% 47%'}),
       shot('Front passenger interior',s.passenger,{concept:car.id!=='tr',glide:'focus',hold:4500,focus:car.id==='gt'?'72% 67%':'50% 60%'})]
       .concat(interior,[bay,close,{label:'Pull back to full vehicle',contain:true,s:1,glide:'return',hold:2400},
@@ -955,6 +976,7 @@ main section[id]{scroll-margin-top:80px}
   render();
 })();
 </script>
+<script src="signature/pavilion.js?v=1" defer></script>
 <script src="../motion.js"></script>
 <script type="module" src="../viewer360/viewer360.js"></script>
 

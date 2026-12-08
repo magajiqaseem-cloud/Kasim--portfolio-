@@ -254,7 +254,8 @@
     }
     function schedule() {
       clearTimeout(timer);
-      if (o.auto && !loading && !user && vis && !RM.matches && !d.hidden && views.length > 1) timer = setTimeout(function () { advance(1); }, Math.max(holdOverride,views[i].hold||o.interval||4800));
+      var step=views[i].stages&&views[i].stages[subview];
+      if (o.auto && !loading && !user && vis && !RM.matches && !d.hidden && views.length > 1) timer = setTimeout(function () { advance(1); }, Math.max(holdOverride,(step&&step.hold)||views[i].hold||o.interval||4800));
     }
     thumbs.forEach(function (t, k) { t.addEventListener('click', function () { go(k, true); }); });
     var pv = el.querySelector('.gx-prev'), nx = el.querySelector('.gx-next');

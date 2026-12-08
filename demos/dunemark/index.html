@@ -218,6 +218,28 @@ footer a{color:var(--signal)}
   @keyframes pulse{0%{opacity:.9;transform:scale(1)}100%{opacity:0;transform:scale(2.8)}}
   @keyframes pop{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
 }
+
+/* Dunemark cinematic chapters: same original film, no duplicate media downloads. */
+.dm-scenes{background:#0e2a33;color:#fff}
+.dm-scene-head{display:flex;justify-content:space-between;align-items:end;gap:24px;flex-wrap:wrap;margin-bottom:22px}
+.dm-scene-head .head{margin:0;max-width:700px}.dm-scene-head .head h2{color:#fff}.dm-scene-head .head p{color:#d8e3e6}.dm-scene-head .head .eyebrow{color:#F2C230}
+.dm-scene-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(14px,3vw,32px);align-items:start}
+.dm-scene-stage{border:1px solid rgba(242,194,48,.45);background:#091e25;border-radius:14px;overflow:hidden;min-width:0}
+.dm-scene-label{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;padding:12px 16px;color:#F2C230}.dm-scene-label span{font-size:11px;letter-spacing:.14em}.dm-scene-label strong{font-size:16px;color:white}
+.dm-film-frame{background:linear-gradient(130deg,rgba(9,30,37,.88),rgba(9,30,37,.92)),url("assets/photo-1.webp") center/cover;display:flex;justify-content:center;border-block:1px solid rgba(255,255,255,.12)}
+.dm-film-frame video{display:block;width:min(100%,330px);height:auto;aspect-ratio:9/16;object-fit:contain;background:#07151b}
+.dm-scene-actions{display:flex;gap:8px;padding:12px;flex-wrap:wrap}.dm-scene-actions .btn{min-height:44px}
+#dm-scene-status{padding:0 12px 14px;color:#d8e3e6;font-size:13px;margin:0}
+.dm-chapter-list{display:grid;gap:9px}
+.dm-chapter{display:grid;grid-template-columns:clamp(75px,25%,130px) minmax(0,1fr) auto;align-items:center;gap:12px;text-align:left;border:1px solid rgba(255,255,255,.18);border-radius:10px;padding:8px;background:#153640;color:#fff;cursor:pointer;font:inherit;min-width:0}
+.dm-chapter[aria-pressed=true]{border-color:#F2C230;box-shadow:inset 3px 0 #F2C230;background:#1c4149}
+.dm-chapter:focus-visible{outline:3px solid #F2C230;outline-offset:3px}
+.dm-chapter img{display:block;width:100%;aspect-ratio:16/10;height:auto;object-fit:cover;border-radius:5px}
+.dm-chapter small{display:block;font-size:10px;letter-spacing:.1em;color:#F2C230}.dm-chapter strong{display:block;font-size:clamp(15px,1.6vw,19px);line-height:1.25}.dm-chapter span span{display:block;color:#d8e3e6;font-size:12px;line-height:1.35;margin-top:4px}
+.dm-chapter-play{color:#F2C230;padding:0 5px}
+.dm-full-film{display:flex;gap:14px 24px;flex-wrap:wrap;margin-top:18px}.dm-full-film a{color:#F2C230;min-height:44px;display:inline-flex;align-items:center}
+@media(max-width:760px){.dm-scene-grid{grid-template-columns:1fr}.dm-film-frame video{width:min(100%,290px)}.dm-scene-head{align-items:start}.dm-chapter{gap:8px}}
+
 </style>
 <script>if(!(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches))document.documentElement.classList.add('m-on')</script>
 <link rel="stylesheet" href="../polish.css">
@@ -238,7 +260,7 @@ footer a{color:var(--signal)}
       <ul>
         <li><a href="#services">Services</a></li>
         <li><a href="#network">Global routes</a></li><li><a href="#tracking">Tracking demo</a></li>
-        <li><a href="#film">Concept film</a></li>
+        <li><a href="#cinematic-scenes">Cinematic scenes</a></li><li><a href="#film">Concept film</a></li>
         <li><a href="#industries">Industries</a></li>
         <li><a href="#quote">Contact</a></li>
       </ul>
@@ -264,7 +286,7 @@ footer a{color:var(--signal)}
       <p class="lead">An integrated journey for your cargo. Ocean, air and road freight connected through Dubai to the world.</p>
       <div class="actions">
         <a class="btn btn-signal" href="#quote">Explore a freight quote</a>
-        <a class="btn btn-ghost" href="#tracking">Try demo tracking</a>
+        <a class="btn btn-ghost" href="#tracking">Try demo tracking</a><a class="btn btn-ghost" href="#cinematic-scenes">Explore cinematic scenes</a>
       </div>
       <dl class="facts" aria-label="At a glance">
         <div><dt>Based in</dt><dd>Deira, Dubai</dd></div>
@@ -304,6 +326,23 @@ footer a{color:var(--signal)}
       <ol class="status" id="statusList" aria-live="polite"></ol>
       <div class="tracker-foot"><span id="trkSummary"><strong>DMK-48219</strong> · 2 × 40ft containers</span><span class="eta" id="trkEta">ETA 28 Oct</span></div>
     </div></div></section>
+<section class="band dm-scenes" id="cinematic-scenes" aria-labelledby="dm-scene-heading">
+<div class="wrap">
+<div class="dm-scene-head"><div class="head"><p class="eyebrow">DUNEMARK / THE CARGO JOURNEY</p><h2 id="dm-scene-heading">See logistics in motion.</h2><p>Explore six cinematic chapters from the original Dunemark concept film, from freight movement to automated fulfillment.</p></div><a class="btn btn-signal" href="#quote">Explore a freight quote</a></div>
+<div class="dm-scene-grid">
+<div class="dm-scene-stage"><div class="dm-scene-label"><span>CONCEPT FILM / CHAPTERS</span><strong id="dm-scene-name">Air freight</strong></div>
+<div class="dm-film-frame"><video id="dm-chapter-video" controls playsinline preload="none" width="1080" height="1920" poster="assets/photo-3-card.webp" aria-label="Dunemark cinematic chapter player"><source src="assets/concept-film.mp4" type="video/mp4"><a href="assets/concept-film.mp4">Open the original full film</a></video></div>
+<div class="dm-scene-actions"><button type="button" class="btn btn-signal" id="dm-play-all">Play all six scenes</button><button type="button" class="btn btn-ghost" id="dm-replay">Replay scene</button></div><p id="dm-scene-status" role="status">Select a chapter to start. Concept footage, not live operations.</p></div>
+<div class="dm-chapter-list" role="group" aria-label="Choose a cinematic logistics scene"><button class="dm-chapter" type="button" data-start="20" data-end="31" data-title="Air freight" data-poster="assets/photo-3-card.webp" aria-pressed="true"><img src="assets/photo-3-card.webp" alt="" width="640" height="420" loading="lazy" decoding="async"><span><small>01 / SCENE</small><strong>Air freight</strong><span>Aircraft loading and takeoff</span></span><span class="dm-chapter-play" aria-hidden="true">▶</span></button>
+<button class="dm-chapter" type="button" data-start="31" data-end="35" data-title="Ocean freight" data-poster="assets/ocean-card.webp" aria-pressed="false"><img src="assets/ocean-card.webp" alt="" width="640" height="420" loading="lazy" decoding="async"><span><small>02 / SCENE</small><strong>Ocean freight</strong><span>Container vessel at sea</span></span><span class="dm-chapter-play" aria-hidden="true">▶</span></button>
+<button class="dm-chapter" type="button" data-start="35" data-end="42" data-title="Port operations" data-poster="assets/photo-0-card.webp" aria-pressed="false"><img src="assets/photo-0-card.webp" alt="" width="640" height="420" loading="lazy" decoding="async"><span><small>03 / SCENE</small><strong>Port operations</strong><span>Crane handling and container transfer</span></span><span class="dm-chapter-play" aria-hidden="true">▶</span></button>
+<button class="dm-chapter" type="button" data-start="42" data-end="54" data-title="Road transportation" data-poster="assets/photo-4-card.webp" aria-pressed="false"><img src="assets/photo-4-card.webp" alt="" width="640" height="420" loading="lazy" decoding="async"><span><small>04 / SCENE</small><strong>Road transportation</strong><span>Container trucking and terminal arrival</span></span><span class="dm-chapter-play" aria-hidden="true">▶</span></button>
+<button class="dm-chapter" type="button" data-start="54" data-end="91" data-title="Warehousing & fulfillment" data-poster="assets/photo-5-card.webp" aria-pressed="false"><img src="assets/photo-5-card.webp" alt="" width="640" height="420" loading="lazy" decoding="async"><span><small>05 / SCENE</small><strong>Warehousing & fulfillment</strong><span>Cargo receiving, robotic handling and storage</span></span><span class="dm-chapter-play" aria-hidden="true">▶</span></button>
+<button class="dm-chapter" type="button" data-start="91" data-end="101" data-title="Smart logistics" data-poster="assets/photo-1-card.webp" aria-pressed="false"><img src="assets/photo-1-card.webp" alt="" width="640" height="420" loading="lazy" decoding="async"><span><small>06 / SCENE</small><strong>Smart logistics</strong><span>Digital coordination and automated supply chains</span></span><span class="dm-chapter-play" aria-hidden="true">▶</span></button></div>
+</div>
+<div class="dm-full-film"><a href="#film">Website walkthrough</a><a href="assets/concept-film.mp4">Original full film · 1:59</a><a href="#tracking">Try shipment tracking</a></div>
+</div></section>
+
 <section class="band" id="film" aria-labelledby="film-title">
   <div class="wrap film-layout">
     <div class="head">
@@ -481,5 +520,28 @@ footer a{color:var(--signal)}
 })();
 </script>
 <script src="../motion.js"></script>
+
+<script>
+(function(){
+var v=document.getElementById('dm-chapter-video'),list=Array.from(document.querySelectorAll('.dm-chapter')),status=document.getElementById('dm-scene-status'),name=document.getElementById('dm-scene-name');
+if(!v||!list.length)return;
+var selected=0,all=false,armed=false,pending=null,changing=false;
+function label(i){selected=i;list.forEach(function(b,n){b.setAttribute('aria-pressed',String(n===i))});name.textContent=list[i].dataset.title;}
+function go(i,autoplay){label(i);armed=true;pending=Number(list[i].dataset.start);changing=true;status.textContent=(all?'Playing journey · ':'Selected · ')+list[i].dataset.title;v.poster=list[i].dataset.poster;
+if(v.readyState>=1){try{v.currentTime=pending;pending=null;}catch(e){}}
+if(autoplay)v.play().catch(function(){status.textContent='Press play to start '+list[selected].dataset.title+'.';});
+}
+v.addEventListener('loadedmetadata',function(){if(pending!==null){try{v.currentTime=pending;pending=null;}catch(e){}}});
+v.addEventListener('play',function(){if(!armed)go(selected,false)});
+v.addEventListener('seeked',function(){changing=false;});
+v.addEventListener('timeupdate',function(){if(!armed||changing||v.seeking||pending!==null||v.paused)return;if(v.currentTime>=Number(list[selected].dataset.end)){if(all&&selected<list.length-1){go(selected+1,true)}else{v.pause();all=false;status.textContent=list[selected].dataset.title+' complete. Choose another scene or replay.'}}});
+v.addEventListener('error',function(){status.textContent='Playback unavailable. Use the original full film link below.'});
+list.forEach(function(b,i){b.addEventListener('click',function(){all=false;go(i,true)})});
+document.getElementById('dm-play-all').addEventListener('click',function(){all=true;go(0,true)});
+document.getElementById('dm-replay').addEventListener('click',function(){all=false;go(selected,true)});
+document.addEventListener('visibilitychange',function(){if(document.hidden)v.pause()});
+})();
+</script>
+
 </body>
 </html>

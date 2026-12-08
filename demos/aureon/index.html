@@ -388,6 +388,30 @@ main section[id]{scroll-margin-top:80px}
 .hero-in .hero-copy{position:relative;inset:auto;order:1;width:100%;max-width:none;padding:clamp(24px,4vw,48px) clamp(20px,4vw,60px);background:radial-gradient(70% 90% at 0 0,rgba(63,123,255,.14),transparent 60%)}
 .hero-in .hero-copy h1{max-width:none}
 .hero-in .img-note{position:static;order:3;border-radius:0;padding:10px 20px 14px;background:none}
+
+/* Signature exhibition: a single cinematic film framed by real Aureon demo assets. */
+.aureon-exhibition-stage{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,3.4fr) minmax(0,1fr);grid-template-areas:"left film right";gap:clamp(6px,.75vw,12px);padding:clamp(6px,.75vw,12px);align-items:stretch;background:linear-gradient(145deg,#1b1c22,#08090b 65%);border-block:1px solid var(--line-2)}
+.exhibition-center{grid-area:film;min-width:0;align-self:center;overflow:hidden;border:1px solid var(--line-2);border-radius:8px;background:#08090b}
+.hero-in .exhibition-center video{width:100%;height:auto;aspect-ratio:16/9;object-fit:contain;display:block;border:0;border-radius:0}
+.exhibition-wing{display:grid;grid-template-rows:repeat(2,minmax(0,1fr));gap:clamp(6px,.75vw,12px);min-width:0;min-height:0}
+.exhibition-left{grid-area:left}.exhibition-right{grid-area:right}
+.exhibition-car{display:flex;flex-direction:column;min-width:0;min-height:0;overflow:hidden;border:1px solid var(--line-2);border-radius:8px;background:#10141b}
+.exhibition-car img{display:block;width:100%;height:0;flex:1 1 0;min-height:0;object-fit:contain;background:radial-gradient(ellipse at 50% 75%,#222731,#10141b 75%)}
+.exhibition-car-label{padding:5px 8px 7px;line-height:1.15;border-top:1px solid var(--line);text-align:center}
+.exhibition-car-label strong{display:block;font-size:clamp(12px,1.05vw,17px);font-weight:500;color:var(--amber-hi)}
+.exhibition-car-label span{display:block;margin-top:3px;font-size:clamp(10px,.8vw,13px);color:var(--muted)}
+@media(max-width:900px){
+ .aureon-exhibition-stage{grid-template-columns:repeat(2,minmax(0,1fr));grid-template-areas:"film film" "left right";gap:8px;padding:0 0 8px}
+ .exhibition-center{border-inline:0;border-radius:0}
+ .exhibition-wing{grid-template-rows:repeat(2,auto);gap:8px}
+ .exhibition-left{margin-left:8px}.exhibition-right{margin-right:8px}
+ .exhibition-car img{height:auto;flex:none;aspect-ratio:16/9;object-fit:contain}
+ .exhibition-car-label{padding:7px 6px}
+}
+@media(min-width:641px) and (max-width:900px){
+ .exhibition-wing{grid-template-columns:repeat(2,minmax(0,1fr));grid-template-rows:auto}
+}
+
 </style>
 <script>if(!(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches))document.documentElement.classList.add('m-on')</script>
 <link rel="stylesheet" href="../polish.css">
@@ -407,10 +431,22 @@ main section[id]{scroll-margin-top:80px}
   <div class="hero-in">
   <div class="grand-tour-film">
     <figure>
+      <div class="aureon-exhibition-stage" aria-label="Aureon signature showroom">
+        <div class="exhibition-wing exhibition-left" role="group" aria-label="Blue Coupé and Golden SUV">
+          <div class="exhibition-car"><img src="featured-gt-card.webp" width="1600" height="900" alt="Blue Coupé concept vehicle" decoding="async"><div class="exhibition-car-label"><strong>Blue Coupé</strong><span>Aureon GT</span></div></div>
+          <div class="exhibition-car"><img src="inventory/tr.webp" width="1600" height="900" alt="Golden SUV concept vehicle" decoding="async"><div class="exhibition-car-label"><strong>Golden SUV</strong><span>Dune TR-8</span></div></div>
+        </div>
+        <div class="exhibition-center">
       <video id="grand-showroom-video" controls muted playsinline preload="metadata" width="1920" height="1080" poster="showroom-1100.webp" aria-label="Aureon Motors cinematic showroom film">
         <source src="../../aureon-grand-showroom-web.mp4" type="video/mp4">
         Your browser does not support video playback.
       </video>
+        </div>
+        <div class="exhibition-wing exhibition-right" role="group" aria-label="Red Coupé and Lumen">
+          <div class="exhibition-car"><img src="inventory/rs.webp" width="1600" height="900" alt="Red Coupé concept vehicle" decoding="async"><div class="exhibition-car-label"><strong>Red Coupé</strong><span>Corsa RS</span></div></div>
+          <div class="exhibition-car"><img src="inventory/ex.webp" width="1600" height="900" alt="Lumen concept vehicle" decoding="async"><div class="exhibition-car-label"><strong>Lumen</strong><span>Lumen EX</span></div></div>
+        </div>
+      </div>
       <figcaption><span>Aureon Motors · Cinematic showroom premiere</span><a class="btn btn-l btn-s" href="../../aureon-grand-showroom-hd.mp4" target="_blank" rel="noopener">Watch Full HD</a></figcaption>
     </figure>
   </div>

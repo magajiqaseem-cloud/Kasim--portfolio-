@@ -374,6 +374,29 @@ main section[id]{scroll-margin-top:80px}
 </style>
 <script>if(!(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches))document.documentElement.classList.add('m-on')</script>
 <link rel="stylesheet" href="../polish.css">
+<style>
+/* KEDG signature detail gallery: independent of existing tour controls */
+#signature-details{background:#090a0c;color:#f4f2ed}
+#signature-details .sig-filters{display:flex;flex-wrap:wrap;gap:.65rem;margin:1.4rem 0}
+#signature-details .sig-filters button{border:1px solid #615742;background:#141416;color:#f4f2ed;padding:.65rem 1rem;border-radius:3px;cursor:pointer;font:inherit}
+#signature-details .sig-filters button[aria-pressed=true]{background:#d4af37;color:#090a0c;border-color:#d4af37}
+#signature-details .sig-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+#signature-details .sig-tile{display:block;position:relative;overflow:hidden;text-align:left;padding:0;border:1px solid #35302a;background:#111;color:#fff;cursor:zoom-in}
+#signature-details .sig-tile:first-child{grid-column:span 2}
+#signature-details .sig-tile img{display:block;width:100%;height:clamp(145px,24vw,280px);object-fit:contain;background:#111;transition:transform .8s cubic-bezier(.2,.7,.2,1)}
+#signature-details .sig-tile:hover img{transform:scale(1.035)}
+#signature-details .sig-tile span{display:block;padding:.7rem .8rem;font-size:.9rem;letter-spacing:.025em}
+#signature-details button:focus-visible,#signature-details a:focus-visible{outline:2px solid #d4af37;outline-offset:3px}
+#signature-details .sig-credit{margin:2rem 0 0;border-top:1px solid #54452b;padding:1.2rem 0 0;color:#d4af37;letter-spacing:.13em;text-transform:uppercase;font-size:.8rem}
+#signature-details .sig-credit a{color:inherit}
+#sig-viewer{width:min(94vw,1100px);max-height:94vh;border:1px solid #8b7446;background:#0b0c0e;color:#fff;padding:1rem;box-sizing:border-box}
+#sig-viewer::backdrop{background:rgba(0,0,0,.9)}
+#sig-viewer img{display:block;width:100%;height:min(65vh,650px);object-fit:contain}
+#sig-viewer .sig-nav{display:flex;justify-content:space-between;align-items:center;gap:.5rem;flex-wrap:wrap}
+#sig-viewer button{padding:.55rem .8rem;border:1px solid #8b7446;background:#181818;color:white;cursor:pointer}
+@media(max-width:700px){#signature-details .sig-grid{grid-template-columns:repeat(2,minmax(0,1fr))}#signature-details .sig-tile img{height:clamp(115px,34vw,210px)}#signature-details .sig-tile:first-child img{height:clamp(180px,55vw,320px)}}
+@media(prefers-reduced-motion:reduce){#signature-details .sig-tile img{transition:none;transform:none!important}}
+</style>
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -520,6 +543,44 @@ main section[id]{scroll-margin-top:80px}
     </div>
   </div>
 </section>
+
+<section class="sec" id="signature-details" aria-labelledby="signature-heading">
+<div class="wrap">
+<div class="cinema-heading"><p class="eyebrow">Aureon Motors · Beyond automotive</p><h2 id="signature-heading">Signature Details</h2><p>Explore the collection, from sculpted bodywork to the cockpit and cabin. Select a model and tap a photograph to see the full view.</p></div>
+<div class="sig-filters" role="group" aria-label="Choose a vehicle for the detail gallery"></div>
+<div class="sig-grid" aria-live="polite"></div>
+<p class="sig-credit">An Automotive Digital Concept Created by <a href="/">KEDG</a> · Illustrative vehicle imagery</p>
+</div>
+<dialog id="sig-viewer" aria-labelledby="sig-caption">
+<div class="sig-nav"><button type="button" data-sig-prev aria-label="Previous photograph">‹ Previous</button><button type="button" data-sig-close>Close ×</button><button type="button" data-sig-next aria-label="Next photograph">Next ›</button></div>
+<img id="sig-photo" alt=""><p id="sig-caption" aria-live="polite"></p>
+</dialog>
+</section>
+<script>
+(function(){
+'use strict';
+var root=document.getElementById('signature-details');if(!root)return;
+var models=[
+['Blue coupé',[['Exterior','featured-gt-1100.webp'],['Cockpit','gt-interior-1600.webp'],['Rear quarter','premiere/blue-rear.webp'],['Door reveal','premiere/blue-door.webp'],['Engine detail','cabins/blue-engine.webp'],['Rear angle','cabins/blue-rear-left.webp']]],
+['Gold SUV',[['Exterior','inventory/tr.webp'],['Dashboard','cabins/gold-dash.webp'],['Front seats','cabins/gold-seats.webp'],['Passenger side','cabins/gold-passenger.webp'],['Rear cabin','cabins/gold-rear-wide.webp'],['Engine detail','cabins/gold-engine.webp'],['Luggage compartment','cabins/gold-boot.webp']]],
+['Red sports car',[['Exterior','inventory/rs.webp'],['Dashboard','cabins/red-dash.webp'],['Seats','cabins/red-seats.webp'],['Passenger side','cabins/red-passenger.webp'],['Centre console','inventory/rs-cabin.webp'],['Rear angle','premiere/red-rear.webp'],['Engine detail','cabins/red-engine.webp']]],
+['Green SUV',[['Exterior overview','cabins/green-overview.webp'],['Dashboard','cabins/green-dash.webp'],['Seats','cabins/green-seats.webp'],['Passenger side','cabins/green-passenger.webp'],['Rear cabin','cabins/green-rear-wide.webp'],['Luggage compartment','cabins/green-boot.webp'],['Engine detail','cabins/green-engine.webp']]],
+['Vanta SX',[['Exterior','inventory/sx-front.webp'],['Left side','inventory/sx-left.webp'],['Right side','inventory/sx-right.webp'],['Dashboard','cabins/sx-dash.webp'],['Passenger side','cabins/sx-passenger.webp'],['Seats','cabins/sx-seats.webp']]],
+['Lumen EX',[['Exterior','inventory/ex.webp'],['Dashboard','cabins/ex-dash.webp'],['Seats','cabins/ex-seats.webp'],['Rear cabin','cabins/ex-rear-wide.webp'],['Passenger side','cabins/ex-passenger.webp'],['Charging detail','premiere/ex-charge-close.webp']]]
+];
+var filters=root.querySelector('.sig-filters'),grid=root.querySelector('.sig-grid'),dialog=document.getElementById('sig-viewer'),photo=document.getElementById('sig-photo'),caption=document.getElementById('sig-caption'),model=0,index=0,opener=null;
+function show(){var item=models[model][1][index];photo.src=item[1];photo.alt=models[model][0]+' — '+item[0];caption.textContent=photo.alt+' · '+(index+1)+' / '+models[model][1].length;}
+function step(n){var count=models[model][1].length;index=(index+n+count)%count;show();}
+function render(n){model=n;filters.querySelectorAll('button').forEach(function(b,i){b.setAttribute('aria-pressed',String(i===n));});grid.replaceChildren();models[n][1].forEach(function(item,i){var b=document.createElement('button'),img=document.createElement('img'),label=document.createElement('span');b.type='button';b.className='sig-tile';img.src=item[1];img.alt=models[n][0]+' — '+item[0];img.loading='lazy';img.decoding='async';label.textContent=item[0];b.append(img,label);b.addEventListener('click',function(){index=i;opener=b;show();if(typeof dialog.showModal==='function')dialog.showModal();else window.open(item[1],'_blank','noopener');});grid.append(b);});}
+models.forEach(function(m,i){var b=document.createElement('button');b.type='button';b.textContent=m[0];b.addEventListener('click',function(){render(i);});filters.append(b);});
+dialog.querySelector('[data-sig-prev]').addEventListener('click',function(){step(-1);});
+dialog.querySelector('[data-sig-next]').addEventListener('click',function(){step(1);});
+dialog.querySelector('[data-sig-close]').addEventListener('click',function(){dialog.close();});
+dialog.addEventListener('close',function(){if(opener)opener.focus();});
+dialog.addEventListener('keydown',function(e){if(e.key==='ArrowLeft'){e.preventDefault();step(-1);}if(e.key==='ArrowRight'){e.preventDefault();step(1);}});
+render(0);
+})();
+</script>
 
 <section class="sec kedg-film" id="cinematic-showcase" aria-labelledby="film-heading">
   <div class="wrap">

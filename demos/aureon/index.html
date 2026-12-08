@@ -378,6 +378,16 @@ main section[id]{scroll-margin-top:80px}
 .cabin-nav [aria-pressed=true]{border-color:var(--amber-hi)}
 @media(min-width:901px){.showcase-grid:has(#cabin-player:not([hidden])){grid-template-columns:minmax(0,2fr) minmax(275px,1fr)}}
 @media(prefers-reduced-motion:reduce){.cabin-frame img,.cabin-layer{animation:none}.cabin-outgoing{display:none}}
+
+/* First impression: the original showroom still becomes the opening film. */
+.hero-in{display:flex;flex-direction:column}
+.hero-in::before{display:none}
+.hero-in .grand-tour-film{order:0;margin:0;width:100%;min-width:0}
+.hero-in .grand-tour-film video{border:0;border-radius:0}
+.hero-in .grand-tour-film figcaption{padding:0 clamp(16px,3vw,36px);margin:8px 0}
+.hero-in .hero-copy{position:relative;inset:auto;order:1;width:100%;max-width:none;padding:clamp(24px,4vw,48px) clamp(20px,4vw,60px);background:radial-gradient(70% 90% at 0 0,rgba(63,123,255,.14),transparent 60%)}
+.hero-in .hero-copy h1{max-width:none}
+.hero-in .img-note{position:static;order:3;border-radius:0;padding:10px 20px 14px;background:none}
 </style>
 <script>if(!(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches))document.documentElement.classList.add('m-on')</script>
 <link rel="stylesheet" href="../polish.css">
@@ -395,10 +405,15 @@ main section[id]{scroll-margin-top:80px}
 <main id="main">
 <section class="hero" id="top">
   <div class="hero-in">
-    <picture class="hero-img sweep-host" data-live>
-      <source type="image/webp" srcset="showroom-720.webp 720w, showroom-1100.webp 1100w, showroom-1672.webp 1672w" sizes="(min-width:1672px) 1672px, 100vw">
-      <img src="showroom-1100.webp" width="1672" height="941" alt="Five cars lined up outside a glass-fronted showroom at night: a white saloon, a silver SUV, a black saloon, a dark blue coupé and a white SUV" fetchpriority="high" decoding="async">
-    </picture>
+  <div class="grand-tour-film">
+    <figure>
+      <video id="grand-showroom-video" controls muted playsinline preload="metadata" width="1920" height="1080" poster="showroom-1100.webp" aria-label="Aureon Motors cinematic showroom film">
+        <source src="../../aureon-grand-showroom-web.mp4" type="video/mp4">
+        Your browser does not support video playback.
+      </video>
+      <figcaption><span>Aureon Motors · Cinematic showroom premiere</span><a class="btn btn-l btn-s" href="../../aureon-grand-showroom-hd.mp4" target="_blank" rel="noopener">Watch Full HD</a></figcaption>
+    </figure>
+  </div>
     <div class="hero-copy">
       <p class="eyebrow">Riyadh &middot; Performance &amp; luxury</p>
       <h1>Drive the one you <em>kept thinking about.</em></h1>
@@ -421,15 +436,6 @@ main section[id]{scroll-margin-top:80px}
     <p class="eyebrow">Automotive concept</p>
     <h2 id="showroom-title">Take a Tour</h2>
   </header>
-  <div class="wrap grand-tour-film">
-    <figure>
-      <video id="grand-showroom-video" controls muted playsinline preload="none" width="1920" height="1080" poster="featured-gt-1100.webp" aria-label="Aureon Motors cinematic showroom film">
-        <source src="../../aureon-grand-showroom-web.mp4" type="video/mp4">
-        Your browser does not support video playback.
-      </video>
-      <figcaption><span>Grand showroom film · Explore the interactive vehicle galleries below.</span><a class="btn btn-l btn-s" href="../../aureon-grand-showroom-hd.mp4" target="_blank" rel="noopener">Watch Full HD</a></figcaption>
-    </figure>
-  </div>
   <div class="wrap feat-grid">
     <figure class="feat-media">
       <div class="chips" id="featured-picks" role="group" aria-label="Choose a showroom model">
@@ -967,14 +973,14 @@ main section[id]{scroll-margin-top:80px}
     var grandTimer=0,grandStarted=false,grandVisible=false;
     grandFilm.addEventListener('play',function(){grandStarted=true;clearTimeout(grandTimer)});
     new IntersectionObserver(function(entries){
-      grandVisible=entries[0].intersectionRatio>=.55;
+      grandVisible=entries[0].intersectionRatio>=.25;
       clearTimeout(grandTimer);
       if(grandVisible&&!grandStarted){
         grandTimer=setTimeout(function(){
           if(grandVisible&&!grandStarted&&!document.hidden){grandStarted=true;grandFilm.play().catch(function(){/* Native play controls remain available. */});}
         },2500);
       }else if(!grandVisible&&!grandFilm.paused){grandFilm.pause();}
-    },{threshold:[0,.55]}).observe(grandFilm);
+    },{threshold:[0,.25]}).observe(grandFilm);
     document.addEventListener('visibilitychange',function(){if(document.hidden){clearTimeout(grandTimer);grandFilm.pause();}});
   }
   var players=Array.from(document.querySelectorAll('#grand-showroom-video, [data-tour-drive], #showcase-video, #kedg-film-video'));

@@ -412,6 +412,23 @@ main section[id]{scroll-margin-top:80px}
  .exhibition-wing{grid-template-columns:repeat(2,minmax(0,1fr));grid-template-rows:auto}
 }
 
+
+/* Replace only the baked-in portrait side blur; original widescreen shots and central film stay intact. */
+.aureon-film-frame{position:relative;width:100%;aspect-ratio:16/9;overflow:hidden;background:#08090b;--aureon-side-photo:url("showroom-1100.webp");--aureon-credit-safe:0%;--aureon-side-opacity:1}
+.hero-in .aureon-film-frame video{position:absolute;inset:0;width:100%;height:100%;object-fit:contain}
+.aureon-portrait-fill{position:absolute;inset:0;pointer-events:none;opacity:0;visibility:hidden}
+.aureon-film-frame.is-portrait .aureon-portrait-fill{visibility:visible;opacity:var(--aureon-side-opacity)}
+.aureon-portrait-fill::before,.aureon-portrait-fill::after{content:"";position:absolute;inset:0;background-image:var(--aureon-side-photo);background-size:100% 100%;background-position:center;background-repeat:no-repeat}
+.aureon-portrait-fill::before{clip-path:inset(0 65.86% var(--aureon-credit-safe) 0)}
+.aureon-portrait-fill::after{clip-path:inset(0 0 var(--aureon-credit-safe) 65.86%)}
+.aureon-film-controls{display:flex;align-items:center;gap:5px;padding:4px 8px;background:#11141a;border-top:1px solid var(--line);flex-wrap:wrap}
+.aureon-film-controls button{min-height:44px;padding:0 9px;color:var(--amber-hi);background:none;border:0;border-radius:5px;font:500 12px var(--f);cursor:pointer;white-space:nowrap}
+.aureon-film-controls button:hover{background:#242832}
+.aureon-film-controls input[type=range]{width:auto;min-width:55px;flex:1;height:36px;margin:0}
+#aureon-cinema:fullscreen{display:flex;flex-direction:column;align-items:center;justify-content:center;width:100%;height:100%;background:#08090b;border:0;border-radius:0}
+#aureon-cinema:fullscreen .aureon-film-frame,#aureon-cinema:fullscreen .aureon-film-controls{width:min(100%,calc((100dvh - 62px) * 16 / 9))}
+@media(max-width:480px){.aureon-film-controls{padding-inline:4px;gap:1px}.aureon-film-controls button{padding-inline:6px;font-size:11px}}
+
 </style>
 <script>if(!(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches))document.documentElement.classList.add('m-on')</script>
 <link rel="stylesheet" href="../polish.css">
@@ -436,11 +453,21 @@ main section[id]{scroll-margin-top:80px}
           <div class="exhibition-car"><img src="featured-gt-card.webp" width="1600" height="900" alt="Blue Coupé concept vehicle" decoding="async"><div class="exhibition-car-label"><strong>Blue Coupé</strong><span>Aureon GT</span></div></div>
           <div class="exhibition-car"><img src="inventory/tr.webp" width="1600" height="900" alt="Golden SUV concept vehicle" decoding="async"><div class="exhibition-car-label"><strong>Golden SUV</strong><span>Dune TR-8</span></div></div>
         </div>
-        <div class="exhibition-center">
-      <video id="grand-showroom-video" controls muted playsinline preload="metadata" width="1920" height="1080" poster="showroom-1100.webp" aria-label="Aureon Motors cinematic showroom film">
+        <div class="exhibition-center" id="aureon-cinema">
+          <div class="aureon-film-frame" id="aureon-film-frame">
+            <video id="grand-showroom-video" controls muted playsinline preload="metadata" width="1920" height="1080" poster="showroom-1100.webp" aria-label="Aureon Motors cinematic showroom film">
         <source src="../../aureon-grand-showroom-web.mp4" type="video/mp4">
         Your browser does not support video playback.
       </video>
+            <div class="aureon-portrait-fill" aria-hidden="true"></div>
+          </div>
+          <div class="aureon-film-controls" id="aureon-film-controls" hidden role="group" aria-label="Cinematic film controls">
+            <button type="button" id="aureon-film-play" aria-label="Play film">Play</button>
+            <input id="aureon-film-seek" type="range" min="0" max="35.3" step="0.1" value="0" aria-label="Film position">
+            <button type="button" id="aureon-film-replay" aria-label="Replay film">Replay</button>
+            <button type="button" id="aureon-film-mute" aria-label="Unmute film" hidden>Sound</button>
+            <button type="button" id="aureon-film-full" aria-label="Full screen" hidden>Full screen</button>
+          </div>
         </div>
         <div class="exhibition-wing exhibition-right" role="group" aria-label="Red Coupé and Lumen">
           <div class="exhibition-car"><img src="inventory/rs.webp" width="1600" height="900" alt="Red Coupé concept vehicle" decoding="async"><div class="exhibition-car-label"><strong>Red Coupé</strong><span>Corsa RS</span></div></div>
@@ -1032,5 +1059,52 @@ main section[id]{scroll-margin-top:80px}
 <script type="module" src="../viewer360/viewer360.js"></script>
 
 <script src="showcase.js?v=blue-clips-dec07"></script>
+
+<script>
+(function(){
+  var video=document.getElementById('grand-showroom-video'),frame=document.getElementById('aureon-film-frame'),cinema=document.getElementById('aureon-cinema'),controls=document.getElementById('aureon-film-controls');
+  if(!video||!frame||!controls)return;
+  var play=document.getElementById('aureon-film-play'),seek=document.getElementById('aureon-film-seek'),replay=document.getElementById('aureon-film-replay'),mute=document.getElementById('aureon-film-mute'),full=document.getElementById('aureon-film-full');
+  var stillCaptured=false,stillAttempted=false,portrait=false,seeking=false;
+  function capture(t){
+    if(stillCaptured||stillAttempted||t<7.2||t>9.65||video.readyState<2)return;
+    stillAttempted=true;
+    try{
+      var canvas=document.createElement('canvas');canvas.width=Math.min(1280,video.videoWidth);canvas.height=Math.round(canvas.width*video.videoHeight/video.videoWidth);
+      var ctx=canvas.getContext('2d');if(!ctx||!canvas.width||!canvas.height)return;
+      ctx.drawImage(video,0,0,canvas.width,canvas.height);
+      frame.style.setProperty('--aureon-side-photo','url("'+canvas.toDataURL('image/jpeg',.88)+'")');
+      stillCaptured=true;
+    }catch(e){/* Existing Aureon lineup poster remains as a safe fallback. */}
+  }
+  function sync(t){
+    if(!Number.isFinite(t))return;
+    capture(t);
+    var next=t>=9.8;
+    if(next!==portrait){portrait=next;frame.classList.toggle('is-portrait',next);}
+    if(next){
+      frame.style.setProperty('--aureon-credit-safe',t>=33.966?'15%':'0%');
+      frame.style.setProperty('--aureon-side-opacity',String(Math.max(0,Math.min(1,(35.25-t)/.5))));
+    }
+    if(!seeking)seek.value=String(t);
+  }
+  function update(){sync(video.currentTime);play.textContent=video.paused||video.ended?'Play':'Pause';play.setAttribute('aria-label',video.paused||video.ended?'Play film':'Pause film');mute.textContent=video.muted?'Sound':'Mute';mute.setAttribute('aria-label',video.muted?'Unmute film':'Mute film');}
+  function start(){video.play().catch(function(){update()});}
+  play.addEventListener('click',function(){if(video.paused||video.ended){if(video.ended)video.currentTime=0;start()}else video.pause()});
+  replay.addEventListener('click',function(){video.currentTime=0;sync(0);start()});
+  seek.addEventListener('input',function(){seeking=true;if(Number.isFinite(video.duration))video.currentTime=Number(seek.value);sync(video.currentTime);seeking=false});
+  mute.addEventListener('click',function(){video.muted=!video.muted;update()});
+  video.addEventListener('loadedmetadata',function(){if(Number.isFinite(video.duration))seek.max=String(video.duration);update()});
+  ['play','pause','ended','seeked','timeupdate','volumechange'].forEach(function(event){video.addEventListener(event,update)});
+  if(typeof video.requestVideoFrameCallback==='function'){
+    var onFrame=function(now,metadata){sync(metadata.mediaTime);video.requestVideoFrameCallback(onFrame)};
+    video.requestVideoFrameCallback(onFrame);
+  }
+  if(cinema.requestFullscreen&&document.fullscreenEnabled){full.hidden=false;full.addEventListener('click',function(){if(document.fullscreenElement===cinema)document.exitFullscreen().catch(function(){});else cinema.requestFullscreen().catch(function(){})});document.addEventListener('fullscreenchange',function(){full.textContent=document.fullscreenElement===cinema?'Exit full':'Full screen'});}
+  video.addEventListener('error',function(){controls.hidden=true;video.controls=true;frame.classList.remove('is-portrait')});
+  controls.hidden=false;video.controls=false;mute.hidden=false;update();
+})();
+</script>
+
 </body>
 </html>

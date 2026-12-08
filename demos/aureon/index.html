@@ -397,6 +397,17 @@ main section[id]{scroll-margin-top:80px}
 @media(max-width:700px){#signature-details .sig-grid{grid-template-columns:repeat(2,minmax(0,1fr))}#signature-details .sig-tile img{height:clamp(115px,34vw,210px)}#signature-details .sig-tile:first-child img{height:clamp(180px,55vw,320px)}}
 @media(prefers-reduced-motion:reduce){#signature-details .sig-tile img{transition:none;transform:none!important}}
 </style>
+<style>
+#grand-showroom .grand-showroom-screen{margin:1.5rem 0 0;border:1px solid #7b6740;background:#080808;overflow:hidden}
+#grand-showroom video,#grand-showroom img{width:100%;height:auto;aspect-ratio:16/9;object-fit:contain}
+#grand-showroom video:not([hidden]),#grand-showroom img:not([hidden]){display:block}
+#grand-showroom [hidden]{display:none!important}
+#grand-showroom figcaption{padding:.8rem;color:#ddd}
+#grand-showroom .grand-showroom-credit{margin:1rem 0;color:#d4af37;letter-spacing:.1em;text-transform:uppercase;font-size:.8rem}
+#grand-showroom .grand-showroom-credit a{color:inherit}
+#kedg-signature{text-align:center;border-top:1px solid #5d4e30;background:#090a0c}
+#kedg-signature .cinema-heading{margin-inline:auto}
+</style>
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -404,7 +415,7 @@ main section[id]{scroll-margin-top:80px}
 
 <header class="top"><div class="wrap">
   <a class="logo" href="#top" aria-label="Aureon Motors, back to top"><svg viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="7" fill="#161B24"/><path d="M16 6l9 20h-4.4l-1.7-4h-5.8l-1.7 4H7z" fill="#E3A93C"/></svg>AUREON</a>
-  <nav aria-label="Main"><ul class="nav"><li><a href="#inventory">Inventory</a></li><li><a href="#interactive-showroom">Showroom</a></li><li><a href="#cinematic-showcase">Full film</a></li></ul></nav>
+  <nav aria-label="Main"><ul class="nav"><li><a href="#inventory">Inventory</a></li><li><a href="#grand-showroom">Showroom</a></li><li><a href="#interactive-showroom">360°</a></li><li><a href="#cinematic-showcase">Full film</a></li></ul></nav>
   <a class="btn btn-a btn-s" href="#testdrive">Book a test drive</a>
 </div></header>
 
@@ -432,6 +443,15 @@ main section[id]{scroll-margin-top:80px}
 </section>
 
 
+<section class="sec" id="grand-showroom" aria-labelledby="grand-showroom-title">
+<div class="wrap">
+<div class="cinema-heading"><p class="eyebrow">Aureon Motors · Beyond Automotive</p><h2 id="grand-showroom-title">Enter the Grand Showroom</h2><p>A cinematic introduction to the Aureon collection.</p></div>
+<figure class="grand-showroom-screen"><video id="grand-showroom-video" controls playsinline preload="none" width="1920" height="1080" poster="showroom-1672.webp" hidden aria-label="Grand showroom cinematic film"></video><img id="grand-showroom-poster" src="showroom-1672.webp" width="1672" height="941" alt="Aureon luxury showroom at night" loading="lazy"><figcaption id="grand-showroom-pending">Preview: new showroom film is pending upload.</figcaption></figure>
+<p class="grand-showroom-credit">An Automotive Digital Concept Created by <a href="/">KEDG</a></p>
+</div></section>
+<script>
+(function(){var video=document.getElementById('grand-showroom-video'),poster=document.getElementById('grand-showroom-poster'),pending=document.getElementById('grand-showroom-pending');var src='clips/grand-showroom-dec08.mp4';fetch(src,{method:'HEAD'}).then(function(r){if(!r.ok||!(r.headers.get('content-type')||'').includes('video/'))return;video.src=src;video.hidden=false;poster.hidden=true;pending.hidden=true;}).catch(function(){});})();
+</script>
 <section class="sec feat" id="featured" aria-labelledby="showroom-title">
   <header class="wrap feat-heading">
     <p class="eyebrow">Automotive concept</p>
@@ -468,78 +488,6 @@ main section[id]{scroll-margin-top:80px}
       <p class="blurb">A long-bonnet grand tourer with a twin-turbo V8 and a hand-stitched tan leather cabin.</p>
       <ul class="specs" aria-label="Key specifications"><li>4,200 km</li><li>540 hp</li><li>Rear-wheel drive</li></ul>
       <div class="actions"><button class="btn btn-a" type="button" data-open="gt">View details</button><a class="btn btn-l" href="#testdrive" data-book="gt">Book a test drive</a><button class="btn btn-l" type="button" data-v360="aureon-gt" hidden>Explore in 360&deg;</button></div>
-    </div>
-  </div>
-</section>
-
-<section class="sec tour-drives" id="tour-drives" aria-labelledby="tour-drive-heading">
-  <div class="wrap">
-    <header class="cinema-heading">
-      <p class="eyebrow">Aureon Motors · KEDG concept</p>
-      <h2 id="tour-drive-heading">Take it on the road</h2>
-    </header>
-    <div class="tour-drive-grid">
-      <article class="tour-drive" id="blue-coupe-test-drive">
-        <div class="tour-drive-copy"><h3>Blue Coupé test drive</h3><span>10 sec</span></div>
-        <video data-tour-drive controls playsinline preload="none" width="360" height="640" poster="clips/blue-drive-dec07.webp" aria-label="Blue Coupé test-drive video">
-          <source src="clips/blue-drive-dec07.mp4" type="video/mp4">
-          Your browser does not support video playback.
-        </video>
-      </article>
-      <article class="tour-drive" id="golden-suv-test-drive">
-        <div class="tour-drive-copy"><h3>Golden SUV test drive</h3><span>10.5 sec</span></div>
-        <video data-tour-drive controls playsinline preload="none" width="360" height="640" poster="clips/gold-drive.webp" aria-label="Golden SUV test-drive video">
-          <source src="clips/gold-drive.mp4" type="video/mp4">
-          Your browser does not support video playback.
-        </video>
-      </article>
-    </div>
-  </div>
-</section>
-
-<section class="sec aureon-showcase" id="interactive-showroom" aria-labelledby="showcase-heading">
-  <div class="wrap">
-    <div class="cinema-heading">
-      <p class="eyebrow">Aureon Motors · KEDG concept</p>
-      <h2 id="showcase-heading">Interactive showroom</h2>
-    </div>
-    <div class="showcase-grid">
-      <div class="showcase-stage">
-        <video id="showcase-video" width="360" height="640" controls muted playsinline preload="none"
-          poster="clips/blue-tour.webp" src="clips/blue-tour.mp4" aria-label="Blue coupé — Exterior, door opening and dashboard">
-          Your browser does not support video playback.
-        </video>
-        <section id="cabin-player" aria-label="Interior presentation" hidden>
-          <div class="cabin-frame" id="cabin-frame" tabindex="0" role="group" aria-label="Showroom photos. Swipe or use the left and right arrow keys."></div>
-          <p id="cabin-caption" aria-live="polite"></p>
-          <div class="cabin-nav" role="group" aria-label="Interior views"></div>
-          <button id="cabin-replay" class="btn btn-l btn-s" type="button">Replay interior</button>
-        </section>
-        <div class="cinema-toolbar">
-          <button class="btn btn-l btn-s" type="button" data-fullscreen="showcase-video" hidden>Full screen</button>
-        </div>
-      </div>
-      <div class="showcase-panel">
-        <div class="showcase-controls" id="showcase-cars" role="group" aria-label="Choose a car">
-          <button class="btn btn-l btn-s" type="button" data-car="blue" aria-pressed="true">Blue coupé</button>
-          <button class="btn btn-l btn-s" type="button" data-car="gold" aria-pressed="false">Gold SUV</button>
-          <button class="btn btn-l btn-s" type="button" data-car="red" aria-pressed="false">Red sports car</button>
-          <button class="btn btn-l btn-s" type="button" data-car="green" aria-pressed="false">Green SUV</button>
-          <button class="btn btn-l btn-s" type="button" data-car="sx" aria-pressed="false">Vanta SX · steel</button>
-          <button class="btn btn-l btn-s" type="button" data-car="ex" aria-pressed="false">Lumen EX</button>
-        </div>
-        <div class="showcase-scenes">
-          <h3 class="showcase-title" id="showcase-car-name">Blue coupé</h3>
-          <div class="showcase-controls" id="showcase-clips" role="group" aria-label="Choose a scene">
-
-          </div>
-          <p id="showcase-status" class="showcase-error" role="status"></p>
-        </div>
-        <div class="showcase-actions">
-          <a class="btn btn-a" href="/contact">Hire KEDG</a>
-          <a class="btn btn-l" href="#cinematic-showcase">Full film</a>
-        </div>
-      </div>
     </div>
   </div>
 </section>
@@ -582,26 +530,31 @@ render(0);
 })();
 </script>
 
-<section class="sec kedg-film" id="cinematic-showcase" aria-labelledby="film-heading">
+<section class="sec tour-drives" id="tour-drives" aria-labelledby="tour-drive-heading">
   <div class="wrap">
-    <div class="cinema-heading">
-      <p class="eyebrow">The full film · 1 min 58 sec</p>
-      <h2 id="film-heading">Aureon Motors by KEDG</h2>
-      <p>Step inside the gold SUV, explore the blue coupé’s cockpit, then follow the collection from the open road to the desert.</p>
-      <a class="btn btn-a film-contact" href="/contact">Discuss a dealership website with KEDG</a>
-    </div>
-    <div class="showcase-stage">
-      <video id="kedg-film-video" width="360" height="640" controls playsinline preload="none"
-        poster="clips/film.webp" aria-label="Full Aureon Motors promotional film">
-        <source src="../../VID-20261203-WA0037.mp4?v=aureon-dec07" type="video/mp4">
-        Your browser does not support video playback.
-      </video>
-      <div class="cinema-toolbar">
-        <button class="btn btn-l btn-s" type="button" data-fullscreen="kedg-film-video" hidden>Full screen</button>
-      </div>
+    <header class="cinema-heading">
+      <p class="eyebrow">Aureon Motors · KEDG concept</p>
+      <h2 id="tour-drive-heading">Take it on the road</h2>
+    </header>
+    <div class="tour-drive-grid">
+      <article class="tour-drive" id="blue-coupe-test-drive">
+        <div class="tour-drive-copy"><h3>Blue Coupé test drive</h3><span>10 sec</span></div>
+        <video data-tour-drive controls playsinline preload="none" width="360" height="640" poster="clips/blue-drive-dec07.webp" aria-label="Blue Coupé test-drive video">
+          <source src="clips/blue-drive-dec07.mp4" type="video/mp4">
+          Your browser does not support video playback.
+        </video>
+      </article>
+      <article class="tour-drive" id="golden-suv-test-drive">
+        <div class="tour-drive-copy"><h3>Golden SUV test drive</h3><span>10.5 sec</span></div>
+        <video data-tour-drive controls playsinline preload="none" width="360" height="640" poster="clips/gold-drive.webp" aria-label="Golden SUV test-drive video">
+          <source src="clips/gold-drive.mp4" type="video/mp4">
+          Your browser does not support video playback.
+        </video>
+      </article>
     </div>
   </div>
 </section>
+
 <section class="sec" id="inventory" aria-labelledby="inv-title">
   <div class="wrap">
     <div class="sec-head"><h2 id="inv-title">In the showroom now</h2><p>Filter by body style and budget. Open any car for full specifications and a finance estimate.</p></div>
@@ -659,6 +612,74 @@ render(0);
     </div>
   </div>
 </section>
+<section class="sec kedg-film" id="cinematic-showcase" aria-labelledby="film-heading">
+  <div class="wrap">
+    <div class="cinema-heading">
+      <p class="eyebrow">The full film · 1 min 58 sec</p>
+      <h2 id="film-heading">Aureon Motors by KEDG</h2>
+      <p>Step inside the gold SUV, explore the blue coupé’s cockpit, then follow the collection from the open road to the desert.</p>
+      <a class="btn btn-a film-contact" href="/contact">Discuss a dealership website with KEDG</a>
+    </div>
+    <div class="showcase-stage">
+      <video id="kedg-film-video" width="360" height="640" controls playsinline preload="none"
+        poster="clips/film.webp" aria-label="Full Aureon Motors promotional film">
+        <source src="../../VID-20261203-WA0037.mp4?v=aureon-dec07" type="video/mp4">
+        Your browser does not support video playback.
+      </video>
+      <div class="cinema-toolbar">
+        <button class="btn btn-l btn-s" type="button" data-fullscreen="kedg-film-video" hidden>Full screen</button>
+      </div>
+    </div>
+  </div>
+</section>
+<section class="sec aureon-showcase" id="interactive-showroom" aria-labelledby="showcase-heading">
+  <div class="wrap">
+    <div class="cinema-heading">
+      <p class="eyebrow">Aureon Motors · KEDG concept</p>
+      <h2 id="showcase-heading">Interactive showroom</h2>
+    </div>
+    <div class="showcase-grid">
+      <div class="showcase-stage">
+        <video id="showcase-video" width="360" height="640" controls muted playsinline preload="none"
+          poster="clips/blue-tour.webp" src="clips/blue-tour.mp4" aria-label="Blue coupé — Exterior, door opening and dashboard">
+          Your browser does not support video playback.
+        </video>
+        <section id="cabin-player" aria-label="Interior presentation" hidden>
+          <div class="cabin-frame" id="cabin-frame" tabindex="0" role="group" aria-label="Showroom photos. Swipe or use the left and right arrow keys."></div>
+          <p id="cabin-caption" aria-live="polite"></p>
+          <div class="cabin-nav" role="group" aria-label="Interior views"></div>
+          <button id="cabin-replay" class="btn btn-l btn-s" type="button">Replay interior</button>
+        </section>
+        <div class="cinema-toolbar">
+          <button class="btn btn-l btn-s" type="button" data-fullscreen="showcase-video" hidden>Full screen</button>
+        </div>
+      </div>
+      <div class="showcase-panel">
+        <div class="showcase-controls" id="showcase-cars" role="group" aria-label="Choose a car">
+          <button class="btn btn-l btn-s" type="button" data-car="blue" aria-pressed="true">Blue coupé</button>
+          <button class="btn btn-l btn-s" type="button" data-car="gold" aria-pressed="false">Gold SUV</button>
+          <button class="btn btn-l btn-s" type="button" data-car="red" aria-pressed="false">Red sports car</button>
+          <button class="btn btn-l btn-s" type="button" data-car="green" aria-pressed="false">Green SUV</button>
+          <button class="btn btn-l btn-s" type="button" data-car="sx" aria-pressed="false">Vanta SX · steel</button>
+          <button class="btn btn-l btn-s" type="button" data-car="ex" aria-pressed="false">Lumen EX</button>
+        </div>
+        <div class="showcase-scenes">
+          <h3 class="showcase-title" id="showcase-car-name">Blue coupé</h3>
+          <div class="showcase-controls" id="showcase-clips" role="group" aria-label="Choose a scene">
+
+          </div>
+          <p id="showcase-status" class="showcase-error" role="status"></p>
+        </div>
+        <div class="showcase-actions">
+          <a class="btn btn-a" href="/contact">Hire KEDG</a>
+          <a class="btn btn-l" href="#cinematic-showcase">Full film</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="sec" id="kedg-signature" aria-labelledby="kedg-signature-title"><div class="wrap"><div class="cinema-heading"><p class="eyebrow">An Automotive Digital Concept Created by KEDG</p><h2 id="kedg-signature-title">Beyond Automotive.</h2><p>Imagine what Kasim Elite Digital Global could create for your business.</p><a class="btn btn-a" href="/contact">Hire KEDG</a></div></div></section>
 </main>
 
 <footer><div class="wrap"><span>© 2026 Aureon Motors (fictional). Concept demo.</span><span>Designed and built by <a href="https://www.kasimempire.com/portfolio">Kasim Elite Digital Global</a></span></div></footer>
@@ -1007,7 +1028,7 @@ render(0);
   });
   $('premiere-replay').addEventListener('click',function(){featuredMode.value='premiere';feature(premiereLineup[0]);});
   feature(premiereLineup[0]);
-  var players=Array.from(document.querySelectorAll('[data-tour-drive], #showcase-video, #kedg-film-video'));
+  var players=Array.from(document.querySelectorAll('[data-tour-drive], #showcase-video, #kedg-film-video, #grand-showroom-video'));
   players.forEach(function(player){player.addEventListener('play',function(){
     players.forEach(function(other){if(other!==player&&!other.paused)other.pause()});
   })});

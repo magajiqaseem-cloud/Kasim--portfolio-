@@ -330,10 +330,10 @@ footer a{color:var(--signal)}
 <div class="wrap">
 <div class="dm-scene-head"><div class="head"><p class="eyebrow">DUNEMARK / THE CARGO JOURNEY</p><h2 id="dm-scene-heading">See logistics in motion.</h2><p>Explore six cinematic chapters from the original Dunemark concept film, from freight movement to automated fulfillment.</p></div><a class="btn btn-signal" href="#quote">Explore a freight quote</a></div>
 <div class="dm-scene-grid">
-<div class="dm-scene-stage"><div class="dm-scene-label"><span>CONCEPT FILM / CHAPTERS</span><strong id="dm-scene-name">Air freight</strong></div>
-<div class="dm-film-frame"><video id="dm-chapter-video" controls playsinline preload="none" width="1080" height="1920" poster="assets/photo-3-card.webp" aria-label="Dunemark cinematic chapter player"><source src="assets/concept-film.mp4" type="video/mp4"><a href="assets/concept-film.mp4">Open the original full film</a></video></div>
-<div class="dm-scene-actions"><button type="button" class="btn btn-signal" id="dm-play-all">Play all six scenes</button><button type="button" class="btn btn-ghost" id="dm-replay">Replay scene</button></div><p id="dm-scene-status" role="status">Select a chapter to start. Concept footage, not live operations.</p></div>
-<div class="dm-chapter-list" role="group" aria-label="Choose a cinematic logistics scene"><button class="dm-chapter" type="button" data-start="20" data-end="31" data-title="Air freight" data-poster="assets/photo-3-card.webp" aria-pressed="true"><img src="assets/photo-3-card.webp" alt="" width="640" height="420" loading="lazy" decoding="async"><span><small>01 / SCENE</small><strong>Air freight</strong><span>Aircraft loading and takeoff</span></span><span class="dm-chapter-play" aria-hidden="true">▶</span></button>
+<div class="dm-scene-stage"><div class="dm-scene-label"><span>CONCEPT FILM / CHAPTERS</span><strong id="dm-scene-name">Full concept film</strong></div>
+<div class="dm-film-frame"><video id="dm-chapter-video" controls playsinline preload="none" width="1080" height="1920" poster="assets/photo-3-card.webp" aria-label="Dunemark full concept film and chapter player"><source src="assets/concept-film.mp4" type="video/mp4"><a href="assets/concept-film.mp4">Open the original full film</a></video></div>
+<div class="dm-scene-actions"><button type="button" class="btn btn-signal" id="dm-play-all">Play full film</button><button type="button" class="btn btn-ghost" id="dm-replay">Replay full film</button></div><p id="dm-scene-status" role="status">Play the full film from beginning to end, or select a chapter. Concept footage, not live operations.</p></div>
+<div class="dm-chapter-list" role="group" aria-label="Choose a cinematic logistics scene"><button class="dm-chapter" type="button" data-start="20" data-end="31" data-title="Air freight" data-poster="assets/photo-3-card.webp" aria-pressed="false"><img src="assets/photo-3-card.webp" alt="" width="640" height="420" loading="lazy" decoding="async"><span><small>01 / SCENE</small><strong>Air freight</strong><span>Aircraft loading and takeoff</span></span><span class="dm-chapter-play" aria-hidden="true">▶</span></button>
 <button class="dm-chapter" type="button" data-start="31" data-end="35" data-title="Ocean freight" data-poster="assets/ocean-card.webp" aria-pressed="false"><img src="assets/ocean-card.webp" alt="" width="640" height="420" loading="lazy" decoding="async"><span><small>02 / SCENE</small><strong>Ocean freight</strong><span>Container vessel at sea</span></span><span class="dm-chapter-play" aria-hidden="true">▶</span></button>
 <button class="dm-chapter" type="button" data-start="35" data-end="42" data-title="Port operations" data-poster="assets/photo-0-card.webp" aria-pressed="false"><img src="assets/photo-0-card.webp" alt="" width="640" height="420" loading="lazy" decoding="async"><span><small>03 / SCENE</small><strong>Port operations</strong><span>Crane handling and container transfer</span></span><span class="dm-chapter-play" aria-hidden="true">▶</span></button>
 <button class="dm-chapter" type="button" data-start="42" data-end="54" data-title="Road transportation" data-poster="assets/photo-4-card.webp" aria-pressed="false"><img src="assets/photo-4-card.webp" alt="" width="640" height="420" loading="lazy" decoding="async"><span><small>04 / SCENE</small><strong>Road transportation</strong><span>Container trucking and terminal arrival</span></span><span class="dm-chapter-play" aria-hidden="true">▶</span></button>
@@ -523,23 +523,63 @@ footer a{color:var(--signal)}
 
 <script>
 (function(){
-var v=document.getElementById('dm-chapter-video'),list=Array.from(document.querySelectorAll('.dm-chapter')),status=document.getElementById('dm-scene-status'),name=document.getElementById('dm-scene-name');
-if(!v||!list.length)return;
-var selected=0,all=false,armed=false,pending=null,changing=false;
-function label(i){selected=i;list.forEach(function(b,n){b.setAttribute('aria-pressed',String(n===i))});name.textContent=list[i].dataset.title;}
-function go(i,autoplay){label(i);armed=true;pending=Number(list[i].dataset.start);changing=true;status.textContent=(all?'Playing journey · ':'Selected · ')+list[i].dataset.title;v.poster=list[i].dataset.poster;
-if(v.readyState>=1){try{v.currentTime=pending;pending=null;}catch(e){}}
-if(autoplay)v.play().catch(function(){status.textContent='Press play to start '+list[selected].dataset.title+'.';});
+var v=document.getElementById('dm-chapter-video'),list=Array.from(document.querySelectorAll('.dm-chapter')),status=document.getElementById('dm-scene-status'),name=document.getElementById('dm-scene-name'),replay=document.getElementById('dm-replay');
+if(!v||!list.length||!status||!name||!replay)return;
+var selected=-1,pending=null,chapterComplete=false;
+function label(i){
+selected=i;chapterComplete=false;
+list.forEach(function(b,n){b.setAttribute('aria-pressed',String(n===i))});
+name.textContent=i<0?'Full concept film':list[i].dataset.title;
+replay.textContent=i<0?'Replay full film':'Replay scene';
 }
-v.addEventListener('loadedmetadata',function(){if(pending!==null){try{v.currentTime=pending;pending=null;}catch(e){}}});
-v.addEventListener('play',function(){if(!armed)go(selected,false)});
-v.addEventListener('seeked',function(){changing=false;});
-v.addEventListener('timeupdate',function(){if(!armed||changing||v.seeking||pending!==null||v.paused)return;if(v.currentTime>=Number(list[selected].dataset.end)){if(all&&selected<list.length-1){go(selected+1,true)}else{v.pause();all=false;status.textContent=list[selected].dataset.title+' complete. Choose another scene or replay.'}}});
+function seek(t){
+pending=t;
+if(v.readyState>=1){try{v.currentTime=t;pending=null;}catch(e){}}
+}
+function play(){
+v.play().catch(function(){status.textContent='Press play to continue.';});
+}
+function full(){
+label(-1);
+status.textContent='Playing the original full film, without chapter cuts.';
+v.playbackRate=1;
+seek(0);
+play();
+}
+function chapter(i){
+label(i);
+status.textContent='Selected · '+list[i].dataset.title;
+v.poster=list[i].dataset.poster;
+seek(Number(list[i].dataset.start));
+play();
+}
+v.addEventListener('loadedmetadata',function(){if(pending!==null)seek(pending)});
+v.addEventListener('play',function(){
+if(selected<0){status.textContent='Playing the original full film, without chapter cuts.';return;}
+if(chapterComplete){chapterComplete=false;seek(Number(list[selected].dataset.start));status.textContent='Replaying · '+list[selected].dataset.title;}
+});
+v.addEventListener('seeked',function(){
+if(selected<0||pending!==null)return;
+var b=list[selected];
+if(v.currentTime<Number(b.dataset.start)-0.25||v.currentTime>Number(b.dataset.end)+0.25){
+label(-1);status.textContent='Full film · manual seek.';
+}
+});
+v.addEventListener('timeupdate',function(){
+if(selected<0||pending!==null||v.seeking||v.paused)return;
+if(v.currentTime>=Number(list[selected].dataset.end)){
+v.pause();chapterComplete=true;
+status.textContent=list[selected].dataset.title+' complete. Choose another scene, replay or play the full film.';
+}
+});
+v.addEventListener('ended',function(){
+if(selected<0)status.textContent='Full film complete. Replay or choose a chapter.';
+});
 v.addEventListener('error',function(){status.textContent='Playback unavailable. Use the original full film link below.'});
-list.forEach(function(b,i){b.addEventListener('click',function(){all=false;go(i,true)})});
-document.getElementById('dm-play-all').addEventListener('click',function(){all=true;go(0,true)});
-document.getElementById('dm-replay').addEventListener('click',function(){all=false;go(selected,true)});
-document.addEventListener('visibilitychange',function(){if(document.hidden)v.pause()});
+list.forEach(function(b,i){b.addEventListener('click',function(){chapter(i)})});
+document.getElementById('dm-play-all').addEventListener('click',full);
+replay.addEventListener('click',function(){if(selected<0)full();else chapter(selected)});
+label(-1);
 })();
 </script>
 

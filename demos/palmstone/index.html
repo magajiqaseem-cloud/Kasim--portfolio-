@@ -221,6 +221,7 @@ footer a{color:var(--brass);font-weight:600}
 </style>
 <script>if(!(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches))document.documentElement.classList.add('m-on')</script>
 <link rel="stylesheet" href="../polish.css">
+<link rel="stylesheet" href="property-tour.css">
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -328,11 +329,36 @@ footer a{color:var(--brass);font-weight:600}
     <button class="x" type="button" id="d-close" aria-label="Close details">&times;</button>
   </div>
   <div class="dswap">
+  <section class="ps-intro" aria-labelledby="ps-heading">
+    <div>
+      <p class="ps-kicker">Palmstone Estates &middot; Portfolio concept</p>
+      <h2 id="ps-heading">Exceptional Homes. Extraordinary Living.</h2>
+      <p class="ps-copy">Step inside a world of architectural elegance, refined interiors and extraordinary living spaces through an immersive digital property experience.</p>
+    </div>
+    <button id="ps-start" class="ps-start" type="button">Take a Tour</button>
+  </section>
+  <section class="ps-tour" aria-label="Cinematic property tour" hidden>
+    <div class="ps-top"><strong id="ps-name"></strong><button id="ps-full" type="button" aria-pressed="false">Fullscreen</button><button id="ps-back" type="button">Close tour</button></div>
+    <div class="ps-stage" role="img" aria-labelledby="ps-caption ps-note"></div>
+    <div class="ps-caption" role="status"><div><strong id="ps-caption"></strong><p id="ps-note"></p></div><span id="ps-count"></span></div>
+    <progress class="ps-progress" id="ps-progress" value="1" max="1" aria-label="Tour progress"></progress>
+    <div class="ps-bottom">
+      <button id="ps-prev" type="button" aria-label="Previous view">Previous</button>
+      <button id="ps-play" type="button" aria-pressed="false">Play</button>
+      <button id="ps-next" type="button" aria-label="Next view">Next</button>
+      <label class="ps-room">Room or view <select id="ps-room"></select></label>
+    </div>
+    <div class="ps-links">
+      <button id="ps-viewing" type="button">Request a Private Viewing</button>
+      <button id="ps-details" type="button">Explore Property Details</button>
+      <a id="ps-contact" href="#contact">Contact Our Team</a>
+    </div>
+  </section>
   <div class="dlg-art" id="d-art" aria-hidden="true"></div>
   <div class="dlg">
     <div>
       <p class="home-area" id="d-area"></p>
-      <h2 id="d-title"></h2>
+      <h2 id="d-title" tabindex="-1"></h2>
       <p class="dlg-price" id="d-price"></p>
       <ul class="meta" id="d-meta"></ul>
       <p id="d-blurb" style="margin-top:14px;color:var(--muted)"></p>
@@ -346,7 +372,7 @@ footer a{color:var(--brass);font-weight:600}
     </div>
     <div>
       <form class="box" id="vForm" novalidate>
-        <h3>Request a viewing</h3>
+        <h3>Request a Private Viewing</h3>
         <div class="fld"><label for="v-name">Full name</label><input type="text" id="v-name" name="name" autocomplete="name" required></div>
         <div class="fld"><label for="v-email">Email</label><input type="email" id="v-email" name="email" autocomplete="email" inputmode="email" required></div>
         <div class="row2"><div class="fld"><label for="v-date">Date</label><input type="date" id="v-date" name="date" required></div><div class="fld"><label for="v-time">Time</label><select id="v-time" name="time"><option>Morning</option><option>Afternoon</option><option>Evening</option></select></div></div>
@@ -361,6 +387,7 @@ footer a{color:var(--brass);font-weight:600}
 </dialog>
 
 <script src="../aureon/cinematic-gallery.js"></script>
+<script src="property-tour.js"></script>
 <script>
 (function(){
   var H=[
@@ -423,10 +450,21 @@ footer a{color:var(--brass);font-weight:600}
     return null;
   }
   function gal(h,el,auto,extra){var m=imgOf(h);return DemoGallery.mount(el,Object.assign({src:m.src,srcset:m.srcset,sizes:'(min-width:1000px) 1000px, 100vw',thumb:m.thumb,alt:h.title,views:h.views,auto:auto,label:h.title+' photo gallery'},extra||{}))}
-  function fill(h){
+  function propertyGallery(on,h){
     if(gx){gx.destroy();gx=null}
-    var pane=$('d-art');
+    var pane=$('d-art');pane.hidden=!on;
+    if(!on){pane.replaceChildren();return}
     if(imgOf(h)&&h.views&&window.DemoGallery){pane.classList.add('has-gx');pane.removeAttribute('aria-hidden');gx=gal(h,pane,true)}else{pane.classList.remove('has-gx');pane.setAttribute('aria-hidden','true');pane.innerHTML=scene(h,1)}
+  }
+  var tour=window.PalmstoneTour&&window.PalmstoneTour.mount(dlg,{
+    gallery:function(on){if(cur)propertyGallery(on,cur)},
+    details:function(){$('d-title').focus({preventScroll:true});$('d-title').scrollIntoView({block:'start'})},
+    viewing:function(){$('v-name').focus({preventScroll:true});$('vForm').scrollIntoView({block:'start'})},
+    contact:function(){opener=null;close();requestAnimationFrame(function(){$('c-name').focus({preventScroll:true});$('contact').scrollIntoView({block:'start'})})}
+  });
+  function fill(h){
+    if(tour)tour.prepare(h);
+    propertyGallery(true,h);
     $('d-area').textContent=h.area+' · '+h.type+' · '+(h.mode==='sale'?'For sale':'For rent');$('d-title').textContent=h.title;$('d-price').textContent=price(h);
     $('d-meta').innerHTML='<li><b>'+h.beds+'</b> beds</li><li><b>'+h.baths+'</b> baths</li><li><b>'+h.sqft.toLocaleString('en-US')+'</b> sq ft</li>';
     $('d-blurb').textContent=h.blurb;$('d-feats').innerHTML=h.feats.map(function(f){return '<li>'+f+'</li>'}).join('');
@@ -455,8 +493,9 @@ footer a{color:var(--brass);font-weight:600}
   if(window.DemoGallery)gal(H.filter(function(h){return h.id==='p5'})[0],$('estGallery'),true,{stageClass:'feat-frame sweep-host',sizes:'(min-width:1240px) 700px, (min-width:900px) 58vw, 100vw',badge:''});
   var ff=document.querySelector('.feat-frame');
   if(ff&&'IntersectionObserver' in window)new IntersectionObserver(function(es){ff.classList.toggle('is-on',es[0].isIntersecting)}).observe(ff);
-  function close(){if(dlg.close)dlg.close();else dlg.removeAttribute('open')}
-  dlg.addEventListener('close',function(){if(gx){gx.destroy();gx=null}if(opener&&document.contains(opener))opener.focus()});
+  function close(){if(dlg.close)dlg.close();else{dlg.removeAttribute('open');closed()}}
+  function closed(){clearTimeout(swapT);dlg.querySelector('.dswap').classList.remove('is-in','is-out');if(tour)tour.reset();if(gx){gx.destroy();gx=null}if(opener&&document.contains(opener))opener.focus()}
+  dlg.addEventListener('close',closed);
   $('d-close').addEventListener('click',close);dlg.addEventListener('click',function(e){if(e.target===dlg)close()});
   $('d-down').addEventListener('change',pay);$('d-years').addEventListener('change',pay);
   /* demo forms */
@@ -517,3 +556,4 @@ footer a{color:var(--brass);font-weight:600}
 <script type="module" src="../viewer360/viewer360.js"></script>
 </body>
 </html>
+

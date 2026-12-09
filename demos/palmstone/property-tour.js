@@ -45,7 +45,7 @@
     var frame=still('tour/interiors/'+id+'-'+key+'.webp')(title,note,1,1.028);
     frame.render=true;frame.room=key;return frame;
   }
-  var availableInteriors=["p1-bathroom","p1-bedroom","p1-kitchen","p1-living","p2-bathroom","p2-bedroom","p3-bathroom","p3-bedroom"]; // Matched renders committed with this preview.
+  var availableInteriors=["p1-bathroom","p1-bedroom","p1-kitchen","p1-living","p2-bathroom","p2-bedroom","p2-kitchen","p2-living","p3-bathroom","p3-bedroom","p3-kitchen","p3-living","p4-bathroom","p4-bedroom","p5-foyer","p5-guest","p6-kitchen","p6-living","r2-kitchen","r2-living"]; // Matched renders committed with this preview.
   var roomKeys=['living','kitchen','bedroom','bathroom'];
   var roomTitles=['Living room','Kitchen','Primary bedroom','Bathroom & toilet'];
   Object.keys(interiors).forEach(function(id){

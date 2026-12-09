@@ -439,6 +439,12 @@ main section[id]{scroll-margin-top:80px}
 </style>
 <script>if(!(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches))document.documentElement.classList.add('m-on')</script>
 <link rel="stylesheet" href="../polish.css">
+<style>
+.aureon-anthem{display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px;margin:10px 0;padding:8px 12px;border:1px solid var(--line);border-radius:10px;font-size:13px;color:inherit}
+.aureon-anthem button{min-height:44px;border:1px solid currentColor;border-radius:999px;background:transparent;color:inherit;padding:0 14px;font:inherit;cursor:pointer}
+.aureon-anthem input{width:96px;max-width:100%;accent-color:currentColor}
+.aureon-anthem [role=status]{font-size:12px;color:var(--muted)}
+</style>
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -468,7 +474,14 @@ main section[id]{scroll-margin-top:80px}
       </video>
             <div class="aureon-portrait-fill" aria-hidden="true"></div>
           </div>
-          <div class="aureon-film-controls" id="aureon-film-controls" hidden role="group" aria-label="Cinematic film controls">
+          <div class="aureon-anthem" role="group" aria-label="Aureon signature soundtrack">
+  <button type="button" id="aureon-anthem-toggle" aria-pressed="false">Play Aureon anthem</button>
+  <label for="aureon-anthem-volume">Volume</label>
+  <input id="aureon-anthem-volume" type="range" min="0" max="100" value="50" aria-label="Soundtrack volume">
+  <span id="aureon-anthem-status" role="status" aria-live="polite">Sound off</span>
+  <audio id="aureon-anthem-audio" src="aureon-signature-soundtrack.mp3" preload="none" loop></audio>
+</div>
+<div class="aureon-film-controls" id="aureon-film-controls" hidden role="group" aria-label="Cinematic film controls">
             <button type="button" id="aureon-film-play" aria-label="Play film">Play</button>
             <input id="aureon-film-seek" type="range" min="0" max="35.3" step="0.1" value="0" aria-label="Film position">
             <button type="button" id="aureon-film-replay" aria-label="Replay film">Replay</button>
@@ -1117,5 +1130,42 @@ main section[id]{scroll-margin-top:80px}
 })();
 </script>
 
+<script>
+(function(){
+  'use strict';
+  var audio=document.getElementById('aureon-anthem-audio');
+  var toggle=document.getElementById('aureon-anthem-toggle');
+  var volume=document.getElementById('aureon-anthem-volume');
+  var status=document.getElementById('aureon-anthem-status');
+  var grand=document.getElementById('grand-showroom-video');
+  if(!audio||!toggle||!volume||!status)return;
+  audio.volume=.5;
+  function update(){
+    var playing=!audio.paused&&!audio.ended;
+    toggle.textContent=playing?'Pause Aureon anthem':'Play Aureon anthem';
+    toggle.setAttribute('aria-pressed',String(playing));
+    status.textContent=playing?'Sound on':'Sound off';
+  }
+  toggle.addEventListener('click',function(){
+    if(!audio.paused){audio.pause();return;}
+    if(grand)grand.muted=true;
+    document.querySelectorAll('video').forEach(function(v){if(v!==grand&&!v.paused&&!v.muted&&v.volume>0)v.pause();});
+    audio.play().catch(function(){update();status.textContent='Sound unavailable — try again';});
+  });
+  volume.addEventListener('input',function(){
+    audio.volume=Number(volume.value)/100;
+  });
+  ['play','pause','ended'].forEach(function(event){audio.addEventListener(event,update);});
+  audio.addEventListener('error',function(){update();status.textContent='Soundtrack unavailable';});
+  function avoidOverlap(event){
+    var v=event.target;
+    if(v.tagName==='VIDEO'&&!v.paused&&!v.muted&&v.volume>0&&!audio.paused)audio.pause();
+  }
+  document.addEventListener('play',avoidOverlap,true);
+  document.addEventListener('volumechange',avoidOverlap,true);
+  document.addEventListener('visibilitychange',function(){if(document.hidden)audio.pause();});
+  update();
+})();
+</script>
 </body>
 </html>

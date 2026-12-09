@@ -337,6 +337,10 @@ footer a{color:var(--brass);font-weight:600}
     </div>
     <button id="ps-start" class="ps-start" type="button">Take a Tour</button>
   </section>
+  <section class="ps-room-guide" id="ps-room-guide" aria-labelledby="ps-room-title" hidden>
+    <div><p class="ps-kicker">Property interiors</p><h3 id="ps-room-title">Step inside</h3><p>Pick a room to view it now, or take the full cinematic tour. These are concept renders, not photos of a real listing.</p></div>
+    <div id="ps-room-cards" class="ps-room-cards"></div>
+  </section>
   <section class="ps-tour" aria-label="Cinematic property tour" hidden>
     <div class="ps-top"><strong id="ps-name"></strong><button id="ps-full" type="button" aria-pressed="false">Fullscreen</button><button id="ps-back" type="button">Close tour</button></div>
     <div class="ps-stage" role="img" aria-labelledby="ps-caption ps-note"></div>
@@ -512,6 +516,8 @@ footer a{color:var(--brass);font-weight:600}
     f.style.display='none';$('cDone').style.display='block';$('cDone').focus()});
   $('cAgain').addEventListener('click',function(){var f=$('cForm');f.reset();$('cDone').style.display='none';f.style.display='block';$('c-name').focus()});
   setCap();render();
+  var linked=new URLSearchParams(location.search).get('home');
+  if(linked&&H.some(function(h){return h.id===linked})){openHome(linked,document.querySelector('[data-open="'+linked+'"]')||$('featView'))}
 })();
 </script>
 

@@ -30,10 +30,43 @@
     scenes[id][0].to=1.075;
     scenes[id].push(home(id)('Exterior finale',finale[id],1,1.012));
   });
+
+  var interiors={
+    p1:['Warm seating beside the wraparound glazing.','Bronze and walnut finishes in the corner residence.','A quiet suite above the Brickell waterfront.','Warm stone fixtures and a walk-in shower.'],
+    p2:['A limestone-framed lounge overlooking the palms.','A warm chef’s kitchen with a generous prep island.','Soft neutral finishes and a tree-lined outlook.','A calm, pale-stone primary bathroom.'],
+    p3:['Shaded garden views from the main living area.','A townhouse kitchen with natural oak finishes.','A calm upper-floor bedroom with leafy views.','An understated bathroom with warm stone finishes.'],
+    p4:['A relaxed oceanfront lounge with a sand-toned palette.','Driftwood tones and compact coastal kitchen details.','A coastal bedroom with gentle daylight.','An oceanfront home’s refined, sand-toned bathroom.'],
+    p6:['Understated furnishings against the waterfront backdrop.','Warm cabinetry and streamlined surfaces for apartment living.','A quiet bedroom within the modern waterfront tower.','A tailored bathroom with clean lines and soft lighting.'],
+    r1:['A furnished lounge overlooking the city at night.','A modern kitchen finished in warm walnut and gray.','A furnished bedroom in the Brickell apartment.','A contemporary bathroom in a charcoal and stone palette.'],
+    r2:['An arched, garden-facing Mediterranean lounge.','Ivory plaster and warm oak in the family kitchen.','A restful bedroom with classic, softly arched details.','A garden-villa bathroom in warm neutral finishes.'],
+    r3:['A townhouse lounge with warm wood and pale linen.','A contemporary kitchen in a compact townhouse footprint.','A quiet bedroom framed by leafy views.','A modern bathroom in taupe, wood and pale stone.']
+  };
+  function interior(id,key,title,note) {
+    var frame=still('tour/interiors/'+id+'-'+key+'.webp')(title,note,1,1.028);
+    frame.render=true;frame.room=key;return frame;
+  }
+  var availableInteriors=["p1-bathroom","p1-bedroom","p1-kitchen","p1-living","p2-bathroom","p2-bedroom","p3-bathroom","p3-bedroom"]; // Matched renders committed with this preview.
+  var roomKeys=['living','kitchen','bedroom','bathroom'];
+  var roomTitles=['Living room','Kitchen','Primary bedroom','Bathroom & toilet'];
+  Object.keys(interiors).forEach(function(id){
+    var views=roomKeys.flatMap(function(k,i){return availableInteriors.includes(id+'-'+k)?[interior(id,k,roomTitles[i],interiors[id][i])]:[]});
+    if(id==='r1'){
+      scenes[id][0].room='living';scenes[id][0].render=true;
+      scenes[id].splice(1,0,...views.filter(function(v){return v.room!=='living'}));
+    }else{
+      scenes[id].splice(id==='p2'?2:1,0,...views);
+    }
+  });
+  if(availableInteriors.includes('p5-foyer'))scenes.p5.splice(1,0,interior('p5','foyer','Entrance & reception','The entrance opens onto honed limestone and vertical walnut finishes.'));
+  if(availableInteriors.includes('p5-guest'))scenes.p5.splice(availableInteriors.includes('p5-foyer')?6:5,0,interior('p5','guest','Guest bathroom & toilet','A separate powder room with a sculptural vanity and warm lighting.'));
+  scenes.p5.forEach(function(s){
+    var m={'Living room':'living','Dining room and kitchen':'kitchen','Primary bedroom':'bedroom','Primary bathroom':'bathroom'};
+    if(m[s.title])s.room=m[s.title];
+  });
   window.PalmstoneTour={mount:function(dlg,actions){
-    var intro=dlg.querySelector('.ps-intro'), root=dlg.querySelector('.ps-tour'), stage=root.querySelector('.ps-stage');
+    var guide=document.getElementById('ps-room-guide'), intro=dlg.querySelector('.ps-intro'), root=dlg.querySelector('.ps-tour'), stage=root.querySelector('.ps-stage');
     function el(id){return document.getElementById('ps-'+id)}
-    var start=el('start'), play=el('play'), prev=el('prev'), next=el('next'), sel=el('room'), fs=el('full'), bar=el('progress');
+    var cards=el('room-cards'), start=el('start'), play=el('play'), prev=el('prev'), next=el('next'), sel=el('room'), fs=el('full'), bar=el('progress');
     var list=[], cache={}, index=-1, ticket=0, timer=0, remaining=4650, started=0, playing=false, done=false, open=false, current=null, point=null;
     var motion=matchMedia('(prefers-reduced-motion: reduce)');
     function controls(){
@@ -70,7 +103,7 @@
         if(!base){
           playing=false;sel.value=String(Math.max(index,0));el('note').textContent='This image could not load. Select another view or try again.';controls();return;
         }
-        var img=base.cloneNode();img.alt='';img.setAttribute('aria-hidden','true');
+        var img=base.cloneNode();stage.style.aspectRatio=base.naturalWidth+' / '+base.naturalHeight;stage.style.setProperty('--ps-ratio',base.naturalWidth/base.naturalHeight);img.alt='';img.setAttribute('aria-hidden','true');
         img.style.setProperty('--from',s.from);img.style.setProperty('--to',s.to);img.style.setProperty('--px',s.x+'%');img.style.setProperty('--py',s.y+'%');
         var old=current;
         while(stage.children.length>1)stage.firstElementChild.remove();
@@ -89,16 +122,19 @@
     }
     function reset(){
       open=false;playing=false;done=false;index=-1;current=null;++ticket;halt(false);exitFullscreen();
-      root.hidden=true;intro.hidden=false;stage.replaceChildren();el('caption').textContent='';el('count').textContent='';el('note').textContent='';cache={};
+      root.hidden=true;intro.hidden=false;guide.hidden=!cards.childElementCount;stage.replaceChildren();el('caption').textContent='';el('count').textContent='';el('note').textContent='';cache={};
     }
     function stop(restoreFocus){
       reset();actions.gallery(true);if(restoreFocus){start.focus({preventScroll:true});intro.scrollIntoView({block:'nearest'})}
     }
-    function startTour(){
-      actions.gallery(false);open=true;root.hidden=false;intro.hidden=true;
-      playing=!motion.matches;el('caption').textContent='Loading tour…';show(0,false);play.focus({preventScroll:true});dlg.scrollTop=0;
+    function startTour(pos,auto){
+      actions.gallery(false);open=true;root.hidden=false;intro.hidden=true;guide.hidden=true;
+      playing=auto&&!motion.matches;el('caption').textContent='Loading tour…';show(pos,false);play.focus({preventScroll:true});dlg.scrollTop=0;
     }
-    start.addEventListener('click',startTour);el('back').addEventListener('click',function(){stop(true)});
+    start.addEventListener('click',function(){startTour(0,true)});
+    cards.addEventListener('click',function(e){
+      var button=e.target.closest('[data-ps-room]');if(button)startTour(Number(button.dataset.psRoom),false)
+    });el('back').addEventListener('click',function(){stop(true)});
     play.addEventListener('click',function(){
       if(playing){playing=false;halt(true);controls();return}
       playing=true;if(done||index<0)show(0,false);else{controls();arm()}
@@ -136,6 +172,15 @@
     return {reset:reset,prepare:function(h){
       reset();list=scenes[h.id]||[];el('name').textContent=h.title;
       sel.replaceChildren();list.forEach(function(s,i){sel.append(new Option((i+1)+'. '+s.title,String(i)))});
+      cards.replaceChildren();
+      list.forEach(function(s,i){
+        if(!s.room||i===0&&s.room!=='living')return;
+        var button=document.createElement('button'), img=document.createElement('img'), label=document.createElement('span');
+        button.type='button';button.dataset.psRoom=i;img.alt='';img.loading='lazy';img.decoding='async';img.src=s.src;
+        label.textContent=s.title==='Dining room and kitchen'?'Kitchen & dining':s.title;
+        button.append(img,label);cards.append(button);
+      });
+      guide.hidden=!cards.childElementCount;
       start.hidden=!list.length;start.textContent='Take a Tour';start.setAttribute('aria-label','Take a Tour: '+h.title);
     }};
   }};

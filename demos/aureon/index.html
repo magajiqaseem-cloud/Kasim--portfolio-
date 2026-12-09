@@ -429,11 +429,38 @@ main section[id]{scroll-margin-top:80px}
 #aureon-cinema:fullscreen .aureon-film-frame,#aureon-cinema:fullscreen .aureon-film-controls{width:min(100%,calc((100dvh - 62px) * 16 / 9))}
 @media(max-width:480px){.aureon-film-controls{padding-inline:4px;gap:1px}.aureon-film-controls button{padding-inline:6px;font-size:11px}}
 
+/* Targeted flagship photo retouch; the original gallery assets and motion stay intact. */
+#gtGallery[data-premiere] .gx-img[src*="featured-gt-"],
+#gtGallery[data-premiere] .gx-img[src*="inventory/gt-"]{filter:brightness(1.06) contrast(1.05) saturate(1.12)}
+#gtGallery[data-premiere] .gx-img[src*="inventory/tr-"]{filter:brightness(1.09) contrast(1.03) saturate(1.08)}
+#gtGallery[data-premiere] .gx-img[src$="premiere/blue-rear.webp"]{filter:brightness(1.13) saturate(1.15);filter:url(#aureon-blue-rear-grade)}
+#gtGallery[data-premiere] .gx-img[src$="premiere/gold-rear.webp"]{filter:brightness(1.19) saturate(1.12);filter:url(#aureon-gold-rear-grade)}
+#gtGallery[data-premiere] .gx-img[src$="premiere/gold-passenger.webp"]{filter:brightness(1.15) saturate(1.05);filter:url(#aureon-gold-cabin-grade)}
+#gtGallery[data-premiere] .gx-stage{border-color:rgba(227,169,60,.55)}
+#gtGallery[data-premiere] .gx-thumb[aria-current="true"]{box-shadow:0 0 0 1px rgba(246,207,122,.35)}
+
 </style>
 <script>if(!(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches))document.documentElement.classList.add('m-on')</script>
 <link rel="stylesheet" href="../polish.css">
 </head>
 <body>
+<svg aria-hidden="true" focusable="false" width="0" height="0" style="position:absolute;pointer-events:none" xmlns="http://www.w3.org/2000/svg"><defs>
+  <filter id="aureon-blue-rear-grade" color-interpolation-filters="sRGB">
+    <feComponentTransfer><feFuncR type="gamma" amplitude="1" exponent=".84" offset="0"/><feFuncG type="gamma" amplitude="1" exponent=".84" offset="0"/><feFuncB type="gamma" amplitude="1" exponent=".81" offset="0"/></feComponentTransfer>
+    <feColorMatrix type="saturate" values="1.13"/>
+    <feConvolveMatrix order="3" kernelMatrix="0 -.10 0 -.10 1.40 -.10 0 -.10 0" edgeMode="duplicate" preserveAlpha="true"/>
+  </filter>
+  <filter id="aureon-gold-rear-grade" color-interpolation-filters="sRGB">
+    <feComponentTransfer><feFuncR type="gamma" amplitude="1" exponent=".78" offset="0"/><feFuncG type="gamma" amplitude="1" exponent=".79" offset="0"/><feFuncB type="gamma" amplitude="1" exponent=".81" offset="0"/></feComponentTransfer>
+    <feColorMatrix type="saturate" values="1.11"/>
+    <feConvolveMatrix order="3" kernelMatrix="0 -.13 0 -.13 1.52 -.13 0 -.13 0" edgeMode="duplicate" preserveAlpha="true"/>
+  </filter>
+  <filter id="aureon-gold-cabin-grade" color-interpolation-filters="sRGB">
+    <feComponentTransfer><feFuncR type="gamma" amplitude="1" exponent=".84" offset="0"/><feFuncG type="gamma" amplitude="1" exponent=".84" offset="0"/><feFuncB type="gamma" amplitude="1" exponent=".84" offset="0"/></feComponentTransfer>
+    <feColorMatrix type="saturate" values="1.04"/>
+    <feConvolveMatrix order="3" kernelMatrix="0 -.09 0 -.09 1.36 -.09 0 -.09 0" edgeMode="duplicate" preserveAlpha="true"/>
+  </filter>
+</defs></svg>
 <a class="skip" href="#main">Skip to content</a>
 <div class="concept">An automotive concept by <a href="/">Kasim Elite Digital Global</a>. Fictional dealership with sample inventory and pricing.</div>
 
@@ -905,9 +932,9 @@ main section[id]{scroll-margin-top:80px}
       concept:true,glide:'power',hold:5400,closeHold:4500
     });
     var interior=extras.slice(0,3).map(function(v){return Object.assign({},v,{glide:'focus',hold:4500});});
-    return [plain(base[0]),plain(base[1]),plain(base[2]),plain(base[3]),shot('Rear exterior','premiere/'+s.rear+'.webp',{concept:!!s.rearConcept}),doors,
+    return [plain(base[0]),plain(base[1]),plain(base[2]),plain(base[3]),shot('Rear exterior','premiere/'+s.rear+'.webp',Object.assign({concept:!!s.rearConcept},car.id==='tr'?{s:1.12,x:.56,y:.61}:{})),doors,
       shot('Dashboard and steering',s.dash,{concept:true,glide:'focus',hold:4500,focus:'30% 47%'}),
-      shot('Front passenger interior',s.passenger,{concept:car.id!=='tr',glide:'focus',hold:4500,focus:car.id==='gt'?'72% 67%':'50% 60%'})]
+      shot('Front passenger interior',s.passenger,{concept:car.id!=='tr',glide:car.id==='tr'?null:'focus',hold:4500,focus:car.id==='gt'?'72% 67%':'50% 60%'})]
       .concat(interior,[bay,close,{label:'Pull back to full vehicle',contain:true,s:1,glide:'return',hold:2400},
         Object.assign({},extras[4],{glide:'focus',hold:4500}),{label:'Final full vehicle view',contain:true,s:1,glide:'return',hold:3600}]);
   }

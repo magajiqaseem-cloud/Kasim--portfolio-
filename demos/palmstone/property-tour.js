@@ -96,7 +96,7 @@
     }
     function startTour(){
       actions.gallery(false);open=true;root.hidden=false;intro.hidden=true;
-      playing=!motion.matches;el('caption').textContent='Loading tour…';show(0,false);play.focus({preventScroll:true});root.scrollIntoView({block:'nearest'});
+      playing=!motion.matches;el('caption').textContent='Loading tour…';show(0,false);play.focus({preventScroll:true});dlg.scrollTop=0;
     }
     start.addEventListener('click',startTour);el('back').addEventListener('click',function(){stop(true)});
     play.addEventListener('click',function(){

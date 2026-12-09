@@ -37,3 +37,8 @@
 .ps-tour:fullscreen .ps-links,#dlg.ps-expanded .ps-links{display:none}
 @media (max-width:560px){.ps-intro{grid-template-columns:1fr;align-items:start}.ps-start{justify-self:start}.ps-room{flex:1 1 100%;margin:0}.ps-room select{flex:1;width:auto}.ps-bottom{gap:6px}.ps-tour:fullscreen .ps-stage,#dlg.ps-expanded .ps-stage{width:min(100%,calc((100dvh - 220px)*16/9))}}
 @media (prefers-reduced-motion:reduce){.ps-stage img{transition:none}.ps-stage img.is-current{animation:none;transform:scale(var(--from,1))}}
+/* Keep the sticky property navigation clear of keyboard and tour jump targets. */
+#dlg:has(.ps-tour:not([hidden])){scroll-padding-top:68px}
+.ps-room{color:#e8d9be}
+@media(min-width:561px){.ps-room select{width:225px}}
+@media(max-width:560px){.ps-top strong{flex-basis:100%}}

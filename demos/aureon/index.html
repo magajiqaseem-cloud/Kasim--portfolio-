@@ -442,6 +442,26 @@ main section[id]{scroll-margin-top:80px}
 #gtGallery[data-premiere] .gx-stage{border-color:rgba(227,169,60,.55)}
 #gtGallery[data-premiere] .gx-thumb[aria-current="true"]{box-shadow:0 0 0 1px rgba(246,207,122,.35)}
 
+
+.wing-ending{position:absolute;inset:0;width:100%;height:100%;z-index:2;background:inherit;pointer-events:none}
+.wing,.wing-tour{display:none}
+@media(min-width:900px){
+ #aureon-film-frame{--stage-height:clamp(300px,min(72svh,44vw),740px);height:var(--stage-height);display:grid;grid-template-columns:minmax(0,1fr) calc(var(--stage-height) * var(--aureon-film-ratio)) minmax(0,1fr)}
+ #aureon-cinema:fullscreen #aureon-film-frame{--stage-height:min(calc(100dvh - 64px),85vw)}
+ #aureon-film-frame::after,#aureon-film-ambience{display:none}
+ #grand-showroom-video,#aureon-showroom-opening{grid-area:1/2;position:relative;inset:auto;width:100%;height:100%;min-height:0;transform:none}
+ #aureon-showroom-opening::before{display:none}
+ .wing{grid-area:1/1;position:relative;display:grid;grid-template-rows:auto minmax(0,1fr) auto;overflow:hidden;min-height:0;padding:clamp(12px,1.7vw,30px) 0;background:linear-gradient(160deg,#152435,#080c12 65%);border-right:1px solid #ffffff29}
+ .wing[data-car="gold"]{grid-column:3;background:linear-gradient(200deg,#30291d,#100e0b 65%);border:0;border-left:1px solid #ffffff29}
+ .wing strong,.wing small{display:block;padding:0 clamp(16px,2vw,36px)}
+ .wing strong{font-size:clamp(18px,2.1vw,36px);font-weight:500;letter-spacing:-.03em;margin-bottom:12px;color:#fff}
+ .wing small{margin-top:12px;color:#edca88;text-transform:uppercase;letter-spacing:.15em;font-size:clamp(10px,.85vw,14px)}
+ .wing-scene{position:relative;overflow:hidden;min-height:0}
+ #aureon-film-frame .wing-scene :is(img,video,canvas){display:block;position:absolute;inset:0;width:100%;height:100%;max-width:none;aspect-ratio:auto;object-fit:contain;transform:none;box-shadow:none;background:transparent;opacity:0;transition:opacity .45s ease}
+ #aureon-film-frame .wing-scene .visible{opacity:1}
+ .wing-tour{display:inline-flex;margin:0 4px;padding:8px 16px;min-height:38px;align-items:center;background:var(--amber-hi);color:#111;border-radius:5px;font-size:12px;font-weight:700;letter-spacing:.08em;text-decoration:none}
+}
+@media(prefers-reduced-motion:reduce){#aureon-film-frame .wing-scene img{transition:none}}
 </style>
 <script>if(!(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches))document.documentElement.classList.add('m-on')</script>
 <link rel="stylesheet" href="../polish.css">
@@ -464,6 +484,8 @@ main section[id]{scroll-margin-top:80px}
       <div class="aureon-exhibition-stage" aria-label="Aureon signature showroom">
         <div class="exhibition-center" id="aureon-cinema">
           <div class="aureon-film-frame" id="aureon-film-frame">
+            <div class="wing" data-car="blue" aria-label="Blue Coupé miniature showroom tour"><strong>Blue Coupé</strong><div class="wing-scene"></div><small>Front exterior</small></div>
+            <div class="wing" data-car="gold" aria-label="Golden SUV miniature showroom tour"><strong>Golden SUV</strong><div class="wing-scene"></div><small>Front exterior</small></div>
             <canvas class="aureon-film-ambience" id="aureon-film-ambience" width="288" height="162" aria-hidden="true"></canvas>
             <video id="grand-showroom-video" src="../../aureon-showroom-cinematic.mp4" controls muted playsinline preload="metadata" width="1080" height="1920" poster="showroom-lineup.webp" aria-label="Aureon Motors cinematic showroom film">
               Your browser does not support video playback.
@@ -473,6 +495,7 @@ main section[id]{scroll-margin-top:80px}
             </div>
           </div>
           <div class="aureon-film-controls" id="aureon-film-controls" hidden role="group" aria-label="Cinematic film controls">
+            <a class="wing-tour" href="#featured">TAKE A TOUR</a>
             <button type="button" id="aureon-film-play" aria-label="Play film">Play</button>
             <input id="aureon-film-seek" type="range" min="0" max="50.84" step="0.1" value="0" aria-label="Film position" disabled>
             <button type="button" id="aureon-film-replay" aria-label="Replay film">Replay</button>
@@ -576,7 +599,7 @@ main section[id]{scroll-margin-top:80px}
   }
   var ambient=document.getElementById('aureon-film-ambience');
   if(ambient){
-    var ctx=ambient.getContext('2d',{alpha:false}), wide=matchMedia('(min-width:640px),(orientation:landscape)');
+    var ctx=ambient.getContext('2d',{alpha:false}), wide=matchMedia('(min-width:640px) and (max-width:899px),(orientation:landscape) and (max-width:899px)');
     var reduce=matchMedia('(prefers-reduced-motion:reduce)'), last=-Infinity, pending=null;
     function draw(now){
       if(!ctx||!wide.matches||reduce.matches||document.hidden||video.readyState<2||!video.videoWidth)return;
@@ -1181,6 +1204,184 @@ main section[id]{scroll-margin-top:80px}
   });
   $('premiere-replay').addEventListener('click',function(){featuredMode.value='premiere';feature(premiereLineup[0]);});
   feature(premiereLineup[0]);
+
+  const featureFilm = $('grand-showroom-video');
+  const desktop = matchMedia('(min-width:900px)');
+  const stillOnly = matchMedia('(prefers-reduced-motion:reduce)');
+  document.querySelectorAll('.wing').forEach(panel => {
+    const blue = panel.dataset.car === 'blue';
+    const key = panel.dataset.car;
+    const car = CARS.find(car => car.id === (blue ? 'gt' : 'tr'));
+    const shots = premiereShots[car.id];
+    const stage = panel.querySelector('.wing-scene');
+    const caption = panel.querySelector('small');
+    const scenes = [
+      ['Front exterior', 'premiere/opening/' + key + '.webp'],
+      ['Left profile', blue ? 'premiere/refined/blue-left.webp' : 'inventory/tr-left.webp'],
+      ['Right profile', blue ? 'premiere/refined/blue-right.webp' : 'inventory/tr-right.webp'],
+      ['Rear exterior', 'premiere/' + shots.rear + '.webp'],
+      ['Exterior in motion', 'clips/' + (blue ? 'blue-exterior-dec07' : 'gold-exterior') + '.mp4'],
+      ['Door opening', 'premiere/' + shots.door + '.mp4'],
+      ['Dashboard and steering', shots.dash],
+      ['Passenger cabin', blue ? 'gt-interior-720.webp' : 'premiere/refined/gold-passenger.webp'],
+      ['Rear seats', 'cabins/' + key + '-rear-wide.webp'],
+      ['Engine compartment', 'premiere/' + shots.power + '.webp'],
+      ['Bonnet closing', 'premiere/opening/' + key + '.webp']
+    ];
+    const starts = [0,4,8,12,16,26,30,34,37.5,40.5,44];
+    // The shorter SUV orbit fades to black. Return to its showroom rear view first.
+    if (!blue){
+      starts.splice(5,0,21);
+      scenes.splice(5,0,['Rear exterior','premiere/' + shots.rear + '.webp']);
+    }
+    // All coordinates are measured on the approved exterior at 600 x 338.
+    const bonnet = blue ? {
+      outline:'M253 140 Q318 136 375 134 Q459 135 503 154 Q526 168 535 182 Q484 183 440 194 Q410 162 253 140Z',
+      hinge:[253,140,375,134], tip:[440,194], raised:[404,85], focus:[427,161]
+    } : {
+      outline:'M189 103 Q280 102 399 103 Q378 122 312 136 L240 144 Q169 131 94 141 L80 139 Q99 113 189 103Z',
+      hinge:[189,103,399,103], tip:[174,138], raised:[200,48], focus:[218,120]
+    };
+    let ending;
+    function buildEnding(media){
+      const ns='http://www.w3.org/2000/svg';
+      const svg=document.createElementNS(ns,'svg');
+      svg.setAttribute('viewBox','0 0 600 338');
+      svg.setAttribute('class','wing-ending');
+      svg.setAttribute('aria-hidden','true');
+      const maskId='bonnet-'+key;
+      const exterior=media.getAttribute('src');
+      svg.innerHTML='<defs><clipPath id="'+maskId+'"><path d="'+bonnet.outline+'"/></clipPath></defs>'+
+        '<g class="camera"><image href="'+exterior+'" width="600" height="338" preserveAspectRatio="none"/>'+
+        '<g clip-path="url(#'+maskId+')"><image href="premiere/'+shots.power+'.webp" x="'+(blue?250:76)+'" y="'+(blue?129:98)+'" width="'+(blue?290:328)+'" height="'+(blue?69:51)+'" preserveAspectRatio="none"/></g>'+
+        '<g class="lid"><g clip-path="url(#'+maskId+')"><image href="'+exterior+'" width="600" height="338" preserveAspectRatio="none"/>'+
+        '<path class="shade" d="'+bonnet.outline+'" fill="#111419"/></g></g></g>';
+      stage.append(svg);
+      ending={svg, camera:svg.querySelector('.camera'), lid:svg.querySelector('.lid'), shade:svg.querySelector('.shade')};
+    }
+    function animateEnding(time){
+      const ease=x=>{x=Math.max(0,Math.min(1,x));return x*x*(3-2*x)};
+      const raised=1-ease((time-44.45)/1.65);
+      const [x,y,endX,endY]=bonnet.hinge;
+      const slope=(endY-y)/(endX-x);
+      const [tx,ty]=bonnet.tip;
+      const depth=ty-y-slope*(tx-x);
+      const dx=(bonnet.raised[0]-tx)*raised/depth;
+      const dy=(bonnet.raised[1]-ty)*raised/depth;
+      const offset=slope*x-y;
+      ending.lid.setAttribute('transform','matrix('+[1-dx*slope,-dy*slope,dx,1+dy,dx*offset,dy*offset].join(' ')+')');
+      ending.shade.setAttribute('opacity',String(.93*raised));
+      const zoom=1+.78*(1-ease((time-46.25)/2.45));
+      const [fx,fy]=bonnet.focus;
+      ending.camera.setAttribute('transform','translate('+fx+' '+fy+') scale('+zoom+') translate('+(-fx)+' '+(-fy)+')');
+      caption.textContent=time<46.25?'Bonnet closing':'Full vehicle';
+    }
+    function dashboardDisplay(photo, exterior){
+      const canvas=document.createElement('canvas');
+      canvas.width=photo.naturalWidth;
+      canvas.height=photo.naturalHeight;
+      canvas.setAttribute('aria-hidden','true');
+      const ctx=canvas.getContext('2d');
+      ctx.drawImage(photo,0,0);
+      // Coordinates follow the active pixels inside each dashboard's original bezel.
+      ctx.scale(canvas.width/700,canvas.width/700);
+      const [x,y,w,h]=blue ? [301,136,111,37] : [303,143,104,47];
+      const width=exterior.naturalWidth;
+      const cropHeight=width*h/w;
+      ctx.drawImage(exterior,0,(exterior.naturalHeight-cropHeight)/2,width,cropHeight,x,y,w,h);
+      const reflection=ctx.createLinearGradient(x,y,x+w,y+h);
+      reflection.addColorStop(0,'rgba(215,232,255,.12)');
+      reflection.addColorStop(1,'rgba(8,14,22,.12)');
+      ctx.fillStyle=reflection;
+      ctx.fillRect(x,y,w,h);
+      canvas.style.transformOrigin='51% 41%';
+      canvas.className='visible';
+      return canvas;
+    }
+    let selected = -1;
+    function refresh(){
+      if (!desktop.matches){
+        selected = -1;
+        ending=null;
+        stage.replaceChildren();
+        return;
+      }
+      const time = featureFilm.currentTime;
+      let index = 0;
+      if (!stillOnly.matches && !navigator.connection?.saveData){
+        starts.forEach((start,i) => { if(time >= start) index = i; });
+      }
+      if(index !== selected){
+        if(ending){ending.svg.remove();ending=null;}
+        selected = index;
+        const [label,src] = scenes[index];
+        const clip = src.endsWith('.mp4');
+        const media = document.createElement(clip ? 'video' : 'img');
+        if(clip){
+          media.muted = true;
+          media.playsInline = true;
+          media.preload = 'auto';
+          media.poster = src.replace('.mp4','.webp');
+        } else media.alt = '';
+
+        media.setAttribute('aria-hidden','true');
+        const reveal = async () => {
+          if(stage.lastElementChild !== media) return;
+          media.classList.add('visible');
+          caption.textContent = label;
+          if(label==='Bonnet closing'){buildEnding(media);animateEnding(featureFilm.currentTime);}
+          const previous = media.previousElementSibling;
+          if(label==='Dashboard and steering'){
+            const exterior=new Image();
+            exterior.src=scenes[0][1];
+            try{
+              await exterior.decode();
+              if(stage.lastElementChild===media){
+                media.replaceWith(dashboardDisplay(media,exterior));
+                refresh();
+              }
+            }catch{/* Keep the original cockpit when the exterior is unavailable. */}
+          }
+          if(previous) setTimeout(() => previous.remove(),480);
+        };
+        media.addEventListener(clip ? 'loadeddata' : 'load',reveal,{once:true});
+        for(const old of [...stage.children]){
+          if(!old.classList.contains('visible')) old.remove();
+          else if(old.tagName === 'VIDEO') old.pause();
+        }
+        stage.append(media);
+        media.src = src;
+      }
+      if(ending){animateEnding(time);return;}
+      const clip = stage.lastElementChild;
+      if(clip?.tagName==='CANVAS'){
+        const progress=Math.min(1,Math.max(0,(time-starts[index])/3.2));
+        clip.style.transform='scale('+(1.1+.8*progress*progress*(3-2*progress))+')';
+        clip.style.transition='transform .23s linear';
+      }
+      if(clip?.tagName !== 'VIDEO') return;
+      if(featureFilm.paused || document.hidden) clip.pause();
+      if(Number.isFinite(clip.duration)){
+        const position = Math.min(time-starts[index],clip.duration-.04);
+        if(Math.abs(clip.currentTime-position)>.65) clip.currentTime=Math.max(0,position);
+        if(position >= clip.duration-.05) return;
+      }
+      if(!featureFilm.paused && !document.hidden && clip.paused) clip.play().catch(()=>{});
+    }
+    let animationFrame=0;
+    function drawEnding(){
+      animationFrame=0;
+      if(!ending || featureFilm.paused || featureFilm.currentTime>=48.8 || document.hidden) return;
+      animateEnding(featureFilm.currentTime);
+      animationFrame=requestAnimationFrame(drawEnding);
+    }
+    function smoothEnding(){if(!animationFrame && ending) drawEnding();}
+    featureFilm.addEventListener('timeupdate',smoothEnding);
+    ['playing','timeupdate','pause','seeked','ended'].forEach(event=>featureFilm.addEventListener(event,refresh));
+    [desktop,stillOnly].forEach(query=>query.addEventListener('change',refresh));
+    document.addEventListener('visibilitychange',refresh);
+    refresh();
+  });
   var players=Array.from(document.querySelectorAll('#grand-showroom-video, [data-tour-drive], #showcase-video, #kedg-film-video'));
   players.forEach(function(player){player.addEventListener('play',function(){
     players.forEach(function(other){if(other!==player&&!other.paused)other.pause()});

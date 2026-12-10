@@ -443,6 +443,7 @@ main section[id]{scroll-margin-top:80px}
 #gtGallery[data-premiere] .gx-thumb[aria-current="true"]{box-shadow:0 0 0 1px rgba(246,207,122,.35)}
 
 
+.wing-ending{position:absolute;inset:0;width:100%;height:100%;z-index:2;background:inherit;pointer-events:none}
 .wing,.wing-tour{display:none}
 @media(min-width:900px){
  #aureon-film-frame{--stage-height:clamp(300px,min(72svh,44vw),740px);height:var(--stage-height);display:grid;grid-template-columns:minmax(0,1fr) calc(var(--stage-height) * var(--aureon-film-ratio)) minmax(0,1fr)}
@@ -1224,18 +1225,62 @@ main section[id]{scroll-margin-top:80px}
       ['Dashboard and steering', shots.dash],
       ['Passenger cabin', blue ? 'gt-interior-720.webp' : 'premiere/refined/gold-passenger.webp'],
       ['Rear seats', 'cabins/' + key + '-rear-wide.webp'],
-      ['Engine compartment', 'premiere/' + shots.power + '.webp']
+      ['Engine compartment', 'premiere/' + shots.power + '.webp'],
+      ['Bonnet closing', 'premiere/opening/' + key + '.webp']
     ];
-    const starts = [0,4,8,12,16,26,31,35,39,43];
+    const starts = [0,4,8,12,16,26,30,34,37.5,40.5,44];
     // The shorter SUV orbit fades to black. Return to its showroom rear view first.
     if (!blue){
       starts.splice(5,0,21);
       scenes.splice(5,0,['Rear exterior','premiere/' + shots.rear + '.webp']);
     }
+    // All coordinates are measured on the approved exterior at 600 x 338.
+    const bonnet = blue ? {
+      outline:'M253 140 Q318 136 375 134 Q459 135 503 154 Q526 168 535 182 Q484 183 440 194 Q410 162 253 140Z',
+      hinge:[253,140,375,134], tip:[440,194], raised:[404,85], focus:[427,161]
+    } : {
+      outline:'M189 103 Q280 102 399 103 Q378 122 312 136 L240 144 Q169 131 94 141 L80 139 Q99 113 189 103Z',
+      hinge:[189,103,399,103], tip:[174,138], raised:[200,48], focus:[218,120]
+    };
+    let ending;
+    function buildEnding(media){
+      const ns='http://www.w3.org/2000/svg';
+      const svg=document.createElementNS(ns,'svg');
+      svg.setAttribute('viewBox','0 0 600 338');
+      svg.setAttribute('class','wing-ending');
+      svg.setAttribute('aria-hidden','true');
+      const maskId='bonnet-'+key;
+      const exterior=media.getAttribute('src');
+      svg.innerHTML='<defs><clipPath id="'+maskId+'"><path d="'+bonnet.outline+'"/></clipPath></defs>'+
+        '<g class="camera"><image href="'+exterior+'" width="600" height="338" preserveAspectRatio="none"/>'+
+        '<g clip-path="url(#'+maskId+')"><image href="premiere/'+shots.power+'.webp" x="'+(blue?250:76)+'" y="'+(blue?129:98)+'" width="'+(blue?290:328)+'" height="'+(blue?69:51)+'" preserveAspectRatio="none"/></g>'+
+        '<g class="lid"><g clip-path="url(#'+maskId+')"><image href="'+exterior+'" width="600" height="338" preserveAspectRatio="none"/>'+
+        '<path class="shade" d="'+bonnet.outline+'" fill="#111419"/></g></g></g>';
+      stage.append(svg);
+      ending={svg, camera:svg.querySelector('.camera'), lid:svg.querySelector('.lid'), shade:svg.querySelector('.shade')};
+    }
+    function animateEnding(time){
+      const ease=x=>{x=Math.max(0,Math.min(1,x));return x*x*(3-2*x)};
+      const raised=1-ease((time-44.45)/1.65);
+      const [x,y,endX,endY]=bonnet.hinge;
+      const slope=(endY-y)/(endX-x);
+      const [tx,ty]=bonnet.tip;
+      const depth=ty-y-slope*(tx-x);
+      const dx=(bonnet.raised[0]-tx)*raised/depth;
+      const dy=(bonnet.raised[1]-ty)*raised/depth;
+      const offset=slope*x-y;
+      ending.lid.setAttribute('transform','matrix('+[1-dx*slope,-dy*slope,dx,1+dy,dx*offset,dy*offset].join(' ')+')');
+      ending.shade.setAttribute('opacity',String(.93*raised));
+      const zoom=1+.78*(1-ease((time-46.25)/2.45));
+      const [fx,fy]=bonnet.focus;
+      ending.camera.setAttribute('transform','translate('+fx+' '+fy+') scale('+zoom+') translate('+(-fx)+' '+(-fy)+')');
+      caption.textContent=time<46.25?'Bonnet closing':'Full vehicle';
+    }
     let selected = -1;
     function refresh(){
       if (!desktop.matches){
         selected = -1;
+        ending=null;
         stage.replaceChildren();
         return;
       }
@@ -1245,6 +1290,7 @@ main section[id]{scroll-margin-top:80px}
         starts.forEach((start,i) => { if(time >= start) index = i; });
       }
       if(index !== selected){
+        if(ending){ending.svg.remove();ending=null;}
         selected = index;
         const [label,src] = scenes[index];
         const clip = src.endsWith('.mp4');
@@ -1264,6 +1310,7 @@ main section[id]{scroll-margin-top:80px}
           if(stage.lastElementChild !== media) return;
           media.classList.add('visible');
           caption.textContent = label;
+          if(label==='Bonnet closing'){buildEnding(media);animateEnding(featureFilm.currentTime);}
           const previous = media.previousElementSibling;
           if(previous) setTimeout(() => previous.remove(),480);
         };
@@ -1275,6 +1322,7 @@ main section[id]{scroll-margin-top:80px}
         stage.append(media);
         media.src = src;
       }
+      if(ending){animateEnding(time);return;}
       const clip = stage.lastElementChild;
       if(clip?.tagName !== 'VIDEO') return;
       if(featureFilm.paused || document.hidden) clip.pause();
@@ -1285,6 +1333,15 @@ main section[id]{scroll-margin-top:80px}
       }
       if(!featureFilm.paused && !document.hidden && clip.paused) clip.play().catch(()=>{});
     }
+    let animationFrame=0;
+    function drawEnding(){
+      animationFrame=0;
+      if(!ending || featureFilm.paused || featureFilm.currentTime>=48.8 || document.hidden) return;
+      animateEnding(featureFilm.currentTime);
+      animationFrame=requestAnimationFrame(drawEnding);
+    }
+    function smoothEnding(){if(!animationFrame && ending) drawEnding();}
+    featureFilm.addEventListener('timeupdate',smoothEnding);
     ['playing','timeupdate','pause','seeked','ended'].forEach(event=>featureFilm.addEventListener(event,refresh));
     [desktop,stillOnly].forEach(query=>query.addEventListener('change',refresh));
     document.addEventListener('visibilitychange',refresh);

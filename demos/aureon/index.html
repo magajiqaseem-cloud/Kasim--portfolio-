@@ -360,7 +360,7 @@ main section[id]{scroll-margin-top:80px}
 .premiere-controls{display:flex;align-items:center;justify-content:space-between;gap:10px 16px;padding:9px 0 13px;flex-wrap:wrap}
 .premiere-controls p{margin:0;color:#ead7ab;font-weight:600}
 .premiere-controls button{min-height:44px}
-.feat-gallery[data-premiere]>.gx{animation:premiere-entrance .65s ease both}
+.feat-gallery[data-premiere]>.gx:not(:has(.gx-stage[data-opening])){animation:premiere-entrance .65s ease both}
 @keyframes premiere-entrance{from{opacity:.57}to{opacity:1}}
 @media(prefers-reduced-motion:reduce){.feat-gallery[data-premiere]>.gx{animation:none}}
 .gx-stage.gx-cinematic .gx-img{height:100%;aspect-ratio:auto;object-fit:contain}
@@ -722,7 +722,7 @@ main section[id]{scroll-margin-top:80px}
   <div class="lineup-wrap"><p class="lineup-h">The showroom</p><div class="lineup" id="d-line" role="group" aria-label="All cars in this search"></div></div>
 </dialog>
 
-<script src="flagship-gallery.js?v=laptop-frame-2"></script>
+<script src="flagship-gallery.js?v=opening-reveal-1"></script>
 <script>
 (function(){
   var CARS=[
@@ -891,6 +891,9 @@ main section[id]{scroll-margin-top:80px}
   // assets used in the interactive showroom are replaced or edited by this tour.
   var premiereLineup=['gt','tr','rs','ex','lx'];
   var premiereName={gt:'Blue Coupé',tr:'Golden SUV',rs:'Red Coupé',ex:'Lumen EX',lx:'Meridia LX'};
+  // Use the exact first frame of each motion study, made from the approved
+  // inventory exterior to avoid mismatched models or letterboxed social footage.
+  var premiereOpening={gt:['blue','Blue Coupé'],tr:['gold','Golden SUV'],rs:['red','Red Coupé'],ex:['ex','Lumen'],lx:['lx','Meridor']};
   var premiereShots={
     gt:{rear:'refined/blue-rear',rearConcept:true,door:'blue-door',motion:true,dash:'gt-interior-1600.webp',passenger:'gt-interior-1600.webp',power:'gt-engine-close'},
     tr:{rear:'refined/gold-rear',rearConcept:true,door:'gold-door',motion:true,doorLabel:'Open driver door · cabin reveal',dash:'inventory/tr-cabin.webp',passenger:'premiere/refined/gold-passenger.webp',power:'tr-engine-close'},
@@ -916,7 +919,11 @@ main section[id]{scroll-margin-top:80px}
       concept:true,glide:'power',hold:5400,closeHold:4500
     });
     var interior=extras.slice(0,3).map(function(v){return Object.assign({},v,{glide:'focus',hold:4500});});
-    return [plain(base[0]),plain(base[1]),plain(base[2],'left'),plain(base[3],'right'),shot('Rear exterior','premiere/'+s.rear+'.webp',{concept:!!s.rearConcept}),doors,
+    var opening=premiereOpening[car.id], lead='premiere/opening/'+opening[0];
+    var hero=shot('Full view',lead+'.webp',{
+      opening:opening[1],media:lead+'.mp4',concept:true,hold:2500
+    });
+    return [hero,plain(base[1]),plain(base[2],'left'),plain(base[3],'right'),shot('Rear exterior','premiere/'+s.rear+'.webp',{concept:!!s.rearConcept}),doors,
       shot('Dashboard and steering',s.dash,{concept:true,glide:'focus',hold:4500,focus:'30% 47%'}),
       shot('Front passenger interior',s.passenger,{concept:true,glide:car.id==='tr'?null:'focus',hold:4500,focus:car.id==='gt'?'72% 67%':'50% 60%'})]
       .concat(interior,[bay,close,{label:'Pull back to full vehicle',contain:true,s:1,glide:'return',hold:2400},

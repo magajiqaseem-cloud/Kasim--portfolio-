@@ -389,44 +389,44 @@ main section[id]{scroll-margin-top:80px}
 .hero-in .hero-copy h1{max-width:none}
 .hero-in .img-note{position:static;order:3;border-radius:0;padding:10px 20px 14px;background:none}
 
-/* Signature exhibition: a single cinematic film framed by real Aureon demo assets. */
-.aureon-exhibition-stage{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,3.4fr) minmax(0,1fr);grid-template-areas:"left film right";gap:clamp(6px,.75vw,12px);padding:clamp(6px,.75vw,12px);align-items:stretch;background:linear-gradient(145deg,#1b1c22,#08090b 65%);border-block:1px solid var(--line-2)}
-.exhibition-center{grid-area:film;min-width:0;align-self:center;overflow:hidden;border:1px solid var(--line-2);border-radius:8px;background:#08090b}
-.hero-in .exhibition-center video{width:100%;height:auto;aspect-ratio:16/9;object-fit:contain;display:block;border:0;border-radius:0}
-.exhibition-wing{display:grid;grid-template-rows:repeat(2,minmax(0,1fr));gap:clamp(6px,.75vw,12px);min-width:0;min-height:0}
-.exhibition-left{grid-area:left}.exhibition-right{grid-area:right}
-.exhibition-car{display:flex;flex-direction:column;min-width:0;min-height:0;overflow:hidden;border:1px solid var(--line-2);border-radius:8px;background:#10141b}
-.exhibition-car img{display:block;width:100%;height:0;flex:1 1 0;min-height:0;object-fit:contain;background:radial-gradient(ellipse at 50% 75%,#222731,#10141b 75%)}
-.exhibition-car-label{padding:5px 8px 7px;line-height:1.15;border-top:1px solid var(--line);text-align:center}
-.exhibition-car-label strong{display:block;font-size:clamp(12px,1.05vw,17px);font-weight:500;color:var(--amber-hi)}
-.exhibition-car-label span{display:block;margin-top:3px;font-size:clamp(10px,.8vw,13px);color:var(--muted)}
-@media(max-width:900px){
- .aureon-exhibition-stage{grid-template-columns:repeat(2,minmax(0,1fr));grid-template-areas:"film film" "left right";gap:8px;padding:0 0 8px}
- .exhibition-center{border-inline:0;border-radius:0}
- .exhibition-wing{grid-template-rows:repeat(2,auto);gap:8px}
- .exhibition-left{margin-left:8px}.exhibition-right{margin-right:8px}
- .exhibition-car img{height:auto;flex:none;aspect-ratio:16/9;object-fit:contain}
- .exhibition-car-label{padding:7px 6px}
+/* Full-width premiere: native framing, without side overlays. */
+.hero-in{max-width:none}
+.hero-in .hero-copy{max-width:1672px;margin-inline:auto}
+.aureon-exhibition-stage{width:100%;min-width:0;background:#08090b;border-block:1px solid var(--line-2)}
+.exhibition-center{width:100%;min-width:0;overflow:hidden;background:#08090b;--aureon-film-ratio:0.5625}
+.aureon-film-frame{position:relative;width:100%;aspect-ratio:var(--aureon-film-ratio);overflow:hidden;background:#08090b}
+.hero-in .aureon-film-frame video{position:absolute;inset:0;display:block;width:100%;height:100%;aspect-ratio:auto;object-fit:contain;border:0;border-radius:0}
+.aureon-film-controls[hidden]{display:none}
+.aureon-lineup{max-width:1672px;margin:0 auto;padding:clamp(10px,2vw,24px) clamp(14px,3vw,36px) clamp(14px,2.5vw,32px);border-bottom:1px solid var(--line)}
+.aureon-lineup-title{margin:0 0 10px;color:var(--amber-hi);font-size:clamp(12px,1.15vw,16px);font-weight:600;letter-spacing:.12em;text-transform:uppercase}
+.aureon-lineup-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(8px,1.25vw,18px);list-style:none;padding:0;margin:0}
+.aureon-lineup-card{margin:0;min-width:0;overflow:hidden;border:1px solid var(--line-2);border-radius:10px;background:#10141b}
+.aureon-lineup-card img{display:block;width:100%;height:auto;aspect-ratio:16/9;object-fit:contain;background:#10141b}
+.aureon-lineup-caption{padding:8px clamp(8px,1vw,15px) 10px;line-height:1.25;border-top:1px solid var(--line)}
+.aureon-lineup-caption strong{display:block;color:var(--amber-hi);font-size:clamp(13px,1.2vw,18px);font-weight:600}
+.aureon-lineup-caption span{display:block;margin-top:3px;color:var(--muted);font-size:clamp(11px,.92vw,14px)}
+@media(max-width:640px){.aureon-lineup-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+/* Use the current frame as soft peripheral light on wide screens. */
+.aureon-film-ambience{display:none;position:absolute;inset:0;width:100%;height:100%;transform:scale(1.16);filter:blur(38px) saturate(.95);opacity:.72;pointer-events:none}
+.aureon-film-frame::after{content:"";position:absolute;inset:0;background:radial-gradient(ellipse at 50% 55%,transparent 20%,#08090b66 80%,#08090bb0),linear-gradient(90deg,#08090b38,transparent 25% 75%,#08090b38);pointer-events:none}
+.hero-in .aureon-film-frame video{z-index:1}
+@media(min-width:640px),(orientation:landscape){
+ .aureon-film-frame{height:clamp(320px,84svh,845px);aspect-ratio:auto;background:radial-gradient(ellipse at 50% 35%,#233044,#0e131b 62%,#08090b)}
+ .aureon-film-ambience{display:block}
+ .hero-in .aureon-film-frame video{inset:0 auto 0 50%;width:auto;max-width:100%;height:100%;aspect-ratio:var(--aureon-film-ratio);transform:translateX(-50%);box-shadow:0 0 60px #05060980}
 }
-@media(min-width:641px) and (max-width:900px){
- .exhibition-wing{grid-template-columns:repeat(2,minmax(0,1fr));grid-template-rows:auto}
-}
-
-
-/* Replace only the baked-in portrait side blur; original widescreen shots and central film stay intact. */
-.aureon-film-frame{position:relative;width:100%;aspect-ratio:16/9;overflow:hidden;background:#08090b;--aureon-side-photo:url("showroom-1100.webp");--aureon-credit-safe:0%;--aureon-side-opacity:1}
-.hero-in .aureon-film-frame video{position:absolute;inset:0;width:100%;height:100%;object-fit:contain}
-.aureon-portrait-fill{position:absolute;inset:0;pointer-events:none;opacity:0;visibility:hidden}
-.aureon-film-frame.is-portrait .aureon-portrait-fill{visibility:visible;opacity:var(--aureon-side-opacity)}
-.aureon-portrait-fill::before,.aureon-portrait-fill::after{content:"";position:absolute;inset:0;background-image:var(--aureon-side-photo);background-size:100% 100%;background-position:center;background-repeat:no-repeat}
-.aureon-portrait-fill::before{clip-path:inset(0 65.86% var(--aureon-credit-safe) 0)}
-.aureon-portrait-fill::after{clip-path:inset(0 0 var(--aureon-credit-safe) 65.86%)}
+@media(prefers-reduced-motion:reduce){.aureon-film-ambience{display:none}}
+@media(max-width:639px) and (orientation:portrait){.aureon-film-frame::after{display:none}}
 .aureon-film-controls{display:flex;align-items:center;gap:5px;padding:4px 8px;background:#11141a;border-top:1px solid var(--line);flex-wrap:wrap}
 .aureon-film-controls button{min-height:44px;padding:0 9px;color:var(--amber-hi);background:none;border:0;border-radius:5px;font:500 12px var(--f);cursor:pointer;white-space:nowrap}
 .aureon-film-controls button:hover{background:#242832}
 .aureon-film-controls input[type=range]{width:auto;min-width:55px;flex:1;height:36px;margin:0}
 #aureon-cinema:fullscreen{display:flex;flex-direction:column;align-items:center;justify-content:center;width:100%;height:100%;background:#08090b;border:0;border-radius:0}
-#aureon-cinema:fullscreen .aureon-film-frame,#aureon-cinema:fullscreen .aureon-film-controls{width:min(100%,calc((100dvh - 62px) * 16 / 9))}
+#aureon-cinema:fullscreen .aureon-film-frame{width:100%;height:calc(100dvh - 62px);flex:0 1 auto;aspect-ratio:auto}
+#aureon-cinema:fullscreen .aureon-film-controls{width:min(100%,850px)}
+@media(max-width:639px) and (orientation:portrait){
+ #aureon-cinema:fullscreen .aureon-film-frame{width:min(100%,calc((100dvh - 85px) * var(--aureon-film-ratio)));height:auto;aspect-ratio:var(--aureon-film-ratio)}
+}
 @media(max-width:480px){.aureon-film-controls{padding-inline:4px;gap:1px}.aureon-film-controls button{padding-inline:6px;font-size:11px}}
 
 /* Targeted flagship photo retouch; the original gallery assets and motion stay intact. */
@@ -456,33 +456,33 @@ main section[id]{scroll-margin-top:80px}
   <div class="grand-tour-film">
     <figure>
       <div class="aureon-exhibition-stage" aria-label="Aureon signature showroom">
-        <div class="exhibition-wing exhibition-left" role="group" aria-label="Blue Coupé and Golden SUV">
-          <div class="exhibition-car"><img src="featured-gt-card.webp" width="1600" height="900" alt="Blue Coupé concept vehicle" decoding="async"><div class="exhibition-car-label"><strong>Blue Coupé</strong><span>Aureon GT</span></div></div>
-          <div class="exhibition-car"><img src="inventory/tr.webp" width="1600" height="900" alt="Golden SUV concept vehicle" decoding="async"><div class="exhibition-car-label"><strong>Golden SUV</strong><span>Dune TR-8</span></div></div>
-        </div>
         <div class="exhibition-center" id="aureon-cinema">
           <div class="aureon-film-frame" id="aureon-film-frame">
-            <video id="grand-showroom-video" controls muted playsinline preload="metadata" width="1920" height="1080" poster="showroom-1100.webp" aria-label="Aureon Motors cinematic showroom film">
-        <source src="../../aureon-grand-showroom-web.mp4" type="video/mp4">
-        Your browser does not support video playback.
-      </video>
-            <div class="aureon-portrait-fill" aria-hidden="true"></div>
+            <canvas class="aureon-film-ambience" id="aureon-film-ambience" width="288" height="162" aria-hidden="true"></canvas>
+            <video id="grand-showroom-video" src="../../aureon-showroom-cinematic.mp4" controls muted playsinline preload="metadata" width="1080" height="1920" poster="cinematic-showroom-poster.webp" aria-label="Aureon Motors cinematic showroom film">
+              Your browser does not support video playback.
+            </video>
           </div>
           <div class="aureon-film-controls" id="aureon-film-controls" hidden role="group" aria-label="Cinematic film controls">
             <button type="button" id="aureon-film-play" aria-label="Play film">Play</button>
-            <input id="aureon-film-seek" type="range" min="0" max="35.3" step="0.1" value="0" aria-label="Film position">
+            <input id="aureon-film-seek" type="range" min="0" max="50.84" step="0.1" value="0" aria-label="Film position" disabled>
             <button type="button" id="aureon-film-replay" aria-label="Replay film">Replay</button>
             <button type="button" id="aureon-film-mute" aria-label="Unmute film" hidden>Sound</button>
             <button type="button" id="aureon-film-full" aria-label="Full screen" hidden>Full screen</button>
           </div>
         </div>
-        <div class="exhibition-wing exhibition-right" role="group" aria-label="Red Coupé and Lumen">
-          <div class="exhibition-car"><img src="inventory/rs.webp" width="1600" height="900" alt="Red Coupé concept vehicle" decoding="async"><div class="exhibition-car-label"><strong>Red Coupé</strong><span>Corsa RS</span></div></div>
-          <div class="exhibition-car"><img src="inventory/ex.webp" width="1600" height="900" alt="Lumen concept vehicle" decoding="async"><div class="exhibition-car-label"><strong>Lumen</strong><span>Lumen EX</span></div></div>
-        </div>
       </div>
-      <figcaption><span>Aureon Motors · Cinematic showroom premiere</span><a class="btn btn-l btn-s" href="../../aureon-grand-showroom-hd.mp4" target="_blank" rel="noopener">Watch Full HD</a></figcaption>
+      <figcaption><span>Aureon Motors · Cinematic showroom premiere</span><a class="btn btn-l btn-s" href="../../aureon-showroom-cinematic.mp4" target="_blank" rel="noopener">Watch Full HD</a></figcaption>
     </figure>
+    <section class="aureon-lineup" aria-labelledby="aureon-lineup-title">
+      <h2 class="aureon-lineup-title" id="aureon-lineup-title">Featured vehicles</h2>
+      <ul class="aureon-lineup-grid">
+        <li class="aureon-lineup-card"><img src="featured-gt-card.webp" width="1600" height="900" alt="Blue Coupé concept vehicle" loading="lazy" decoding="async"><div class="aureon-lineup-caption"><strong>Blue Coupé</strong><span>Aureon GT</span></div></li>
+        <li class="aureon-lineup-card"><img src="inventory/tr.webp" width="1600" height="900" alt="Golden SUV concept vehicle" loading="lazy" decoding="async"><div class="aureon-lineup-caption"><strong>Golden SUV</strong><span>Dune TR-8</span></div></li>
+        <li class="aureon-lineup-card"><img src="inventory/rs.webp" width="1600" height="900" alt="Red Coupé concept vehicle" loading="lazy" decoding="async"><div class="aureon-lineup-caption"><strong>Red Coupé</strong><span>Corsa RS</span></div></li>
+        <li class="aureon-lineup-card"><img src="inventory/ex.webp" width="1600" height="900" alt="Lumen concept vehicle" loading="lazy" decoding="async"><div class="aureon-lineup-caption"><strong>Lumen</strong><span>Lumen EX</span></div></li>
+      </ul>
+    </section>
   </div>
     <div class="hero-copy">
       <p class="eyebrow">Riyadh &middot; Performance &amp; luxury</p>
@@ -1074,48 +1074,75 @@ main section[id]{scroll-margin-top:80px}
 <script>
 (function(){
   var video=document.getElementById('grand-showroom-video'),frame=document.getElementById('aureon-film-frame'),cinema=document.getElementById('aureon-cinema'),controls=document.getElementById('aureon-film-controls');
-  if(!video||!frame||!controls)return;
+  if(!video||!frame||!cinema||!controls)return;
   var play=document.getElementById('aureon-film-play'),seek=document.getElementById('aureon-film-seek'),replay=document.getElementById('aureon-film-replay'),mute=document.getElementById('aureon-film-mute'),full=document.getElementById('aureon-film-full');
-  var stillCaptured=false,stillAttempted=false,portrait=false,seeking=false;
-  function capture(t){
-    if(stillCaptured||stillAttempted||t<7.2||t>9.65||video.readyState<2)return;
-    stillAttempted=true;
-    try{
-      var canvas=document.createElement('canvas');canvas.width=Math.min(1280,video.videoWidth);canvas.height=Math.round(canvas.width*video.videoHeight/video.videoWidth);
-      var ctx=canvas.getContext('2d');if(!ctx||!canvas.width||!canvas.height)return;
-      ctx.drawImage(video,0,0,canvas.width,canvas.height);
-      frame.style.setProperty('--aureon-side-photo','url("'+canvas.toDataURL('image/jpeg',.88)+'")');
-      stillCaptured=true;
-    }catch(e){/* Existing Aureon lineup poster remains as a safe fallback. */}
+  var seeking=false;
+  function sync(){
+    if(!seeking&&Number.isFinite(video.currentTime))seek.value=String(video.currentTime);
+    var stopped=video.paused||video.ended;
+    play.textContent=stopped?'Play':'Pause';
+    play.setAttribute('aria-label',stopped?'Play film':'Pause film');
+    mute.textContent=video.muted?'Sound':'Mute';
+    mute.setAttribute('aria-label',video.muted?'Unmute film':'Mute film');
   }
-  function sync(t){
-    if(!Number.isFinite(t))return;
-    capture(t);
-    var next=t>=9.8;
-    if(next!==portrait){portrait=next;frame.classList.toggle('is-portrait',next);}
-    if(next){
-      frame.style.setProperty('--aureon-credit-safe',t>=33.966?'15%':'0%');
-      frame.style.setProperty('--aureon-side-opacity',String(Math.max(0,Math.min(1,(35.25-t)/.5))));
-    }
-    if(!seeking)seek.value=String(t);
+  function metadata(){
+    if(video.videoWidth&&video.videoHeight)cinema.style.setProperty('--aureon-film-ratio',String(video.videoWidth/video.videoHeight));
+    seek.disabled=!Number.isFinite(video.duration);
+    if(!seek.disabled)seek.max=String(video.duration);
+    sync();
   }
-  function update(){sync(video.currentTime);play.textContent=video.paused||video.ended?'Play':'Pause';play.setAttribute('aria-label',video.paused||video.ended?'Play film':'Pause film');mute.textContent=video.muted?'Sound':'Mute';mute.setAttribute('aria-label',video.muted?'Unmute film':'Mute film');}
-  function start(){video.play().catch(function(){update()});}
+  function start(){video.play().catch(function(){sync()})}
   play.addEventListener('click',function(){if(video.paused||video.ended){if(video.ended)video.currentTime=0;start()}else video.pause()});
-  replay.addEventListener('click',function(){video.currentTime=0;sync(0);start()});
-  seek.addEventListener('input',function(){seeking=true;if(Number.isFinite(video.duration))video.currentTime=Number(seek.value);sync(video.currentTime);seeking=false});
-  mute.addEventListener('click',function(){video.muted=!video.muted;update()});
-  video.addEventListener('loadedmetadata',function(){if(Number.isFinite(video.duration))seek.max=String(video.duration);update()});
-  ['play','pause','ended','seeked','timeupdate','volumechange'].forEach(function(event){video.addEventListener(event,update)});
-  if(typeof video.requestVideoFrameCallback==='function'){
-    var onFrame=function(now,metadata){sync(metadata.mediaTime);video.requestVideoFrameCallback(onFrame)};
-    video.requestVideoFrameCallback(onFrame);
+  replay.addEventListener('click',function(){video.currentTime=0;start()});
+  seek.addEventListener('input',function(){if(Number.isFinite(video.duration)){seeking=true;video.currentTime=Number(seek.value);seeking=false}});
+  mute.addEventListener('click',function(){video.muted=!video.muted;sync()});
+  video.addEventListener('loadedmetadata',metadata);
+  ['play','pause','ended','seeked','timeupdate','volumechange'].forEach(function(event){video.addEventListener(event,sync)});
+  var nativeFull=typeof video.webkitEnterFullscreen==='function';
+  if((cinema.requestFullscreen&&document.fullscreenEnabled)||nativeFull){
+    full.hidden=false;
+    full.addEventListener('click',function(){
+      if(document.fullscreenElement===cinema){document.exitFullscreen().catch(function(){});return}
+      if(cinema.requestFullscreen&&document.fullscreenEnabled){cinema.requestFullscreen().catch(function(){if(nativeFull)video.webkitEnterFullscreen()});return}
+      if(nativeFull)try{video.webkitEnterFullscreen()}catch(e){start()}
+    });
+    document.addEventListener('fullscreenchange',function(){
+      var active=document.fullscreenElement===cinema;
+      full.textContent=active?'Exit full':'Full screen';
+      full.setAttribute('aria-label',active?'Exit full screen':'Full screen');
+    });
   }
-  if(cinema.requestFullscreen&&document.fullscreenEnabled){full.hidden=false;full.addEventListener('click',function(){if(document.fullscreenElement===cinema)document.exitFullscreen().catch(function(){});else cinema.requestFullscreen().catch(function(){})});document.addEventListener('fullscreenchange',function(){full.textContent=document.fullscreenElement===cinema?'Exit full':'Full screen'});}
-  video.addEventListener('error',function(){controls.hidden=true;video.controls=true;frame.classList.remove('is-portrait')});
-  controls.hidden=false;video.controls=false;mute.hidden=false;update();
+  var ambient=document.getElementById('aureon-film-ambience');
+  if(ambient){
+    var ctx=ambient.getContext('2d',{alpha:false}), wide=matchMedia('(min-width:640px),(orientation:landscape)');
+    var reduce=matchMedia('(prefers-reduced-motion:reduce)'), last=-Infinity, pending=null;
+    function draw(now){
+      if(!ctx||!wide.matches||reduce.matches||document.hidden||video.readyState<2||!video.videoWidth)return;
+      if(typeof now==='number'&&now-last<80)return;
+      last=typeof now==='number'?now:-Infinity;
+      var w=video.videoWidth,h=video.videoHeight,cw=ambient.width,ch=ambient.height;
+      var sw=Math.min(w,h*cw/ch),sh=Math.min(h,w*ch/cw);
+      try{ctx.drawImage(video,(w-sw)/2,(h-sh)/2,sw,sh,0,0,cw,ch)}catch(e){/* The surrounding gradient is the fallback. */}
+    }
+    function run(){
+      if(pending!==null||video.paused||video.ended||!wide.matches||reduce.matches||document.hidden||typeof video.requestVideoFrameCallback!=='function')return;
+      pending=video.requestVideoFrameCallback(function(now){pending=null;draw(now);run()});
+    }
+    function stop(){
+      if(pending!==null&&typeof video.cancelVideoFrameCallback==='function')video.cancelVideoFrameCallback(pending);
+      pending=null;
+    }
+    function refresh(){stop();draw();run()}
+    ['loadeddata','seeked','play','pause','ended'].forEach(function(event){video.addEventListener(event,refresh)});
+    if(typeof video.requestVideoFrameCallback!=='function')video.addEventListener('timeupdate',draw);
+    document.addEventListener('visibilitychange',refresh);
+    if(wide.addEventListener){wide.addEventListener('change',refresh);reduce.addEventListener('change',refresh)}
+  }
+  video.addEventListener('error',function(){controls.hidden=true;video.controls=true});
+  controls.hidden=false;video.controls=false;mute.hidden=false;metadata();
 })();
 </script>
 
 </body>
 </html>
+

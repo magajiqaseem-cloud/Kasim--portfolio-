@@ -442,6 +442,25 @@ main section[id]{scroll-margin-top:80px}
 #gtGallery[data-premiere] .gx-stage{border-color:rgba(227,169,60,.55)}
 #gtGallery[data-premiere] .gx-thumb[aria-current="true"]{box-shadow:0 0 0 1px rgba(246,207,122,.35)}
 
+
+.wing,.wing-tour{display:none}
+@media(min-width:900px){
+ #aureon-film-frame{--stage-height:clamp(300px,min(72svh,44vw),740px);height:var(--stage-height);display:grid;grid-template-columns:minmax(0,1fr) calc(var(--stage-height) * var(--aureon-film-ratio)) minmax(0,1fr)}
+ #aureon-cinema:fullscreen #aureon-film-frame{--stage-height:min(calc(100dvh - 64px),85vw)}
+ #aureon-film-frame::after,#aureon-film-ambience{display:none}
+ #grand-showroom-video,#aureon-showroom-opening{grid-area:1/2;position:relative;inset:auto;width:100%;height:100%;min-height:0;transform:none}
+ #aureon-showroom-opening::before{display:none}
+ .wing{grid-area:1/1;position:relative;display:grid;grid-template-rows:auto minmax(0,1fr) auto;overflow:hidden;min-height:0;padding:clamp(12px,1.7vw,30px) 0;background:linear-gradient(160deg,#152435,#080c12 65%);border-right:1px solid #ffffff29}
+ .wing[data-car="gold"]{grid-column:3;background:linear-gradient(200deg,#30291d,#100e0b 65%);border:0;border-left:1px solid #ffffff29}
+ .wing strong,.wing small{display:block;padding:0 clamp(16px,2vw,36px)}
+ .wing strong{font-size:clamp(18px,2.1vw,36px);font-weight:500;letter-spacing:-.03em;margin-bottom:12px;color:#fff}
+ .wing small{margin-top:12px;color:#edca88;text-transform:uppercase;letter-spacing:.15em;font-size:clamp(10px,.85vw,14px)}
+ .wing-scene{position:relative;overflow:hidden;min-height:0}
+ #aureon-film-frame .wing-scene :is(img,video){display:block;position:absolute;inset:0;width:100%;height:100%;max-width:none;aspect-ratio:auto;object-fit:contain;transform:none;box-shadow:none;background:transparent;opacity:0;transition:opacity .45s ease}
+ #aureon-film-frame .wing-scene .visible{opacity:1}
+ .wing-tour{display:inline-flex;margin:0 4px;padding:8px 16px;min-height:38px;align-items:center;background:var(--amber-hi);color:#111;border-radius:5px;font-size:12px;font-weight:700;letter-spacing:.08em;text-decoration:none}
+}
+@media(prefers-reduced-motion:reduce){#aureon-film-frame .wing-scene img{transition:none}}
 </style>
 <script>if(!(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches))document.documentElement.classList.add('m-on')</script>
 <link rel="stylesheet" href="../polish.css">
@@ -464,6 +483,8 @@ main section[id]{scroll-margin-top:80px}
       <div class="aureon-exhibition-stage" aria-label="Aureon signature showroom">
         <div class="exhibition-center" id="aureon-cinema">
           <div class="aureon-film-frame" id="aureon-film-frame">
+            <div class="wing" data-car="blue" aria-label="Blue Coupé miniature showroom tour"><strong>Blue Coupé</strong><div class="wing-scene"></div><small>Front exterior</small></div>
+            <div class="wing" data-car="gold" aria-label="Golden SUV miniature showroom tour"><strong>Golden SUV</strong><div class="wing-scene"></div><small>Front exterior</small></div>
             <canvas class="aureon-film-ambience" id="aureon-film-ambience" width="288" height="162" aria-hidden="true"></canvas>
             <video id="grand-showroom-video" src="../../aureon-showroom-cinematic.mp4" controls muted playsinline preload="metadata" width="1080" height="1920" poster="showroom-lineup.webp" aria-label="Aureon Motors cinematic showroom film">
               Your browser does not support video playback.
@@ -473,6 +494,7 @@ main section[id]{scroll-margin-top:80px}
             </div>
           </div>
           <div class="aureon-film-controls" id="aureon-film-controls" hidden role="group" aria-label="Cinematic film controls">
+            <a class="wing-tour" href="#featured">TAKE A TOUR</a>
             <button type="button" id="aureon-film-play" aria-label="Play film">Play</button>
             <input id="aureon-film-seek" type="range" min="0" max="50.84" step="0.1" value="0" aria-label="Film position" disabled>
             <button type="button" id="aureon-film-replay" aria-label="Replay film">Replay</button>
@@ -576,7 +598,7 @@ main section[id]{scroll-margin-top:80px}
   }
   var ambient=document.getElementById('aureon-film-ambience');
   if(ambient){
-    var ctx=ambient.getContext('2d',{alpha:false}), wide=matchMedia('(min-width:640px),(orientation:landscape)');
+    var ctx=ambient.getContext('2d',{alpha:false}), wide=matchMedia('(min-width:640px) and (max-width:899px),(orientation:landscape) and (max-width:899px)');
     var reduce=matchMedia('(prefers-reduced-motion:reduce)'), last=-Infinity, pending=null;
     function draw(now){
       if(!ctx||!wide.matches||reduce.matches||document.hidden||video.readyState<2||!video.videoWidth)return;
@@ -1181,6 +1203,84 @@ main section[id]{scroll-margin-top:80px}
   });
   $('premiere-replay').addEventListener('click',function(){featuredMode.value='premiere';feature(premiereLineup[0]);});
   feature(premiereLineup[0]);
+
+  const featureFilm = $('grand-showroom-video');
+  const desktop = matchMedia('(min-width:900px)');
+  const stillOnly = matchMedia('(prefers-reduced-motion:reduce)');
+  document.querySelectorAll('.wing').forEach(panel => {
+    const blue = panel.dataset.car === 'blue';
+    const key = panel.dataset.car;
+    const car = CARS.find(car => car.id === (blue ? 'gt' : 'tr'));
+    const shots = premiereShots[car.id];
+    const stage = panel.querySelector('.wing-scene');
+    const caption = panel.querySelector('small');
+    const scenes = [
+      ['Front exterior', 'premiere/opening/' + key + '.webp'],
+      ['Left profile', blue ? 'premiere/refined/blue-left.webp' : 'inventory/tr-left.webp'],
+      ['Right profile', blue ? 'premiere/refined/blue-right.webp' : 'inventory/tr-right.webp'],
+      ['Rear exterior', 'premiere/' + shots.rear + '.webp'],
+      ['Exterior in motion', 'clips/' + (blue ? 'blue-exterior-dec07' : 'gold-exterior') + '.mp4'],
+      ['Door opening', 'premiere/' + shots.door + '.mp4'],
+      ['Dashboard and steering', shots.dash],
+      ['Passenger cabin', blue ? 'gt-interior-720.webp' : 'premiere/refined/gold-passenger.webp'],
+      ['Rear seats', 'cabins/' + key + '-rear-wide.webp'],
+      ['Engine compartment', 'premiere/' + shots.power + '.webp']
+    ];
+    const starts = [0,4,8,12,16,26,31,35,39,43];
+    let selected = -1;
+    function refresh(){
+      if (!desktop.matches){
+        selected = -1;
+        stage.replaceChildren();
+        return;
+      }
+      const time = featureFilm.currentTime;
+      let index = 0;
+      if (!stillOnly.matches && !navigator.connection?.saveData){
+        starts.forEach((start,i) => { if(time >= start) index = i; });
+      }
+      if(index !== selected){
+        selected = index;
+        const [label,src] = scenes[index];
+        const clip = src.endsWith('.mp4');
+        const media = document.createElement(clip ? 'video' : 'img');
+        if(clip){
+          media.muted = true;
+          media.playsInline = true;
+          media.preload = 'auto';
+          media.poster = src.replace('.mp4','.webp');
+        } else media.alt = '';
+        media.setAttribute('aria-hidden','true');
+        const reveal = () => {
+          if(stage.lastElementChild !== media) return;
+          media.classList.add('visible');
+          caption.textContent = label;
+          const previous = media.previousElementSibling;
+          if(previous) setTimeout(() => previous.remove(),480);
+        };
+        media.addEventListener(clip ? 'loadeddata' : 'load',reveal,{once:true});
+        for(const old of [...stage.children]){
+          if(!old.classList.contains('visible')) old.remove();
+          else if(old.tagName === 'VIDEO') old.pause();
+        }
+        stage.append(media);
+        media.src = src;
+      }
+      const clip = stage.lastElementChild;
+      if(clip?.tagName !== 'VIDEO') return;
+      if(featureFilm.paused || document.hidden) clip.pause();
+      if(Number.isFinite(clip.duration)){
+        const position = Math.min(time-starts[index],clip.duration-.04);
+        if(Math.abs(clip.currentTime-position)>.65) clip.currentTime=Math.max(0,position);
+        if(position >= clip.duration-.05) return;
+      }
+      if(!featureFilm.paused && !document.hidden && clip.paused) clip.play().catch(()=>{});
+    }
+    ['playing','timeupdate','pause','seeked','ended'].forEach(event=>featureFilm.addEventListener(event,refresh));
+    [desktop,stillOnly].forEach(query=>query.addEventListener('change',refresh));
+    document.addEventListener('visibilitychange',refresh);
+    refresh();
+  });
   var players=Array.from(document.querySelectorAll('#grand-showroom-video, [data-tour-drive], #showcase-video, #kedg-film-video'));
   players.forEach(function(player){player.addEventListener('play',function(){
     players.forEach(function(other){if(other!==player&&!other.paused)other.pause()});

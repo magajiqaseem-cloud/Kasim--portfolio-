@@ -410,6 +410,12 @@ main section[id]{scroll-margin-top:80px}
 .aureon-film-ambience{display:none;position:absolute;inset:0;width:100%;height:100%;transform:scale(1.16);filter:blur(38px) saturate(.95);opacity:.72;pointer-events:none}
 .aureon-film-frame::after{content:"";position:absolute;inset:0;background:radial-gradient(ellipse at 50% 55%,transparent 20%,#08090b66 80%,#08090bb0),linear-gradient(90deg,#08090b38,transparent 25% 75%,#08090b38);pointer-events:none}
 .hero-in .aureon-film-frame video{z-index:1}
+.aureon-showroom-opening{position:absolute;inset:0;z-index:2;overflow:hidden;isolation:isolate;opacity:0;pointer-events:none;transition:opacity .48s ease;background:#08090b;visibility:hidden}
+.aureon-showroom-opening::before{content:"";position:absolute;inset:-24px;z-index:-1;background:linear-gradient(90deg,#08090bc4,#08090b20 36% 64%,#08090bc4),url("showroom-lineup.webp") center/cover;filter:blur(23px);opacity:.78}
+.aureon-showroom-opening img{display:block;width:100%;height:100%;object-fit:contain}
+.aureon-film-frame[data-opening] .aureon-showroom-opening{opacity:1;visibility:visible}
+.aureon-film-frame[data-opening] .aureon-showroom-opening.is-leaving{opacity:0}
+@media(prefers-reduced-motion:reduce){.aureon-showroom-opening{transition:none}}
 @media(min-width:640px),(orientation:landscape){
  .aureon-film-frame{height:clamp(320px,84svh,845px);aspect-ratio:auto;background:radial-gradient(ellipse at 50% 35%,#233044,#0e131b 62%,#08090b)}
  .aureon-film-ambience{display:block}
@@ -459,9 +465,12 @@ main section[id]{scroll-margin-top:80px}
         <div class="exhibition-center" id="aureon-cinema">
           <div class="aureon-film-frame" id="aureon-film-frame">
             <canvas class="aureon-film-ambience" id="aureon-film-ambience" width="288" height="162" aria-hidden="true"></canvas>
-            <video id="grand-showroom-video" src="../../aureon-showroom-cinematic.mp4" controls muted playsinline preload="metadata" width="1080" height="1920" poster="cinematic-showroom-poster.webp" aria-label="Aureon Motors cinematic showroom film">
+            <video id="grand-showroom-video" src="../../aureon-showroom-cinematic.mp4" controls muted playsinline preload="metadata" width="1080" height="1920" poster="showroom-lineup.webp" aria-label="Aureon Motors cinematic showroom film">
               Your browser does not support video playback.
             </video>
+            <div id="aureon-showroom-opening" class="aureon-showroom-opening">
+              <img id="aureon-showroom-lineup-image" src="showroom-lineup.webp" width="1080" height="1920" alt="A lineup of Aureon concept vehicles inside the luxury showroom" fetchpriority="high" decoding="async">
+            </div>
           </div>
           <div class="aureon-film-controls" id="aureon-film-controls" hidden role="group" aria-label="Cinematic film controls">
             <button type="button" id="aureon-film-play" aria-label="Play film">Play</button>
@@ -472,6 +481,129 @@ main section[id]{scroll-margin-top:80px}
           </div>
         </div>
       </div>
+
+<script>
+(function(){
+  var video=document.getElementById('grand-showroom-video'),frame=document.getElementById('aureon-film-frame'),cinema=document.getElementById('aureon-cinema'),controls=document.getElementById('aureon-film-controls');
+  if(!video||!frame||!cinema||!controls)return;
+  var play=document.getElementById('aureon-film-play'),seek=document.getElementById('aureon-film-seek'),replay=document.getElementById('aureon-film-replay'),mute=document.getElementById('aureon-film-mute'),full=document.getElementById('aureon-film-full');
+  var seeking=false;
+  var opening=document.getElementById('aureon-showroom-opening'),lineup=document.getElementById('aureon-showroom-lineup-image');
+  var motion=matchMedia('(prefers-reduced-motion: reduce)');
+  var openingTimer=0,openingRunning=false,openingVisible=false,openingAttempted=false,openingDone=false;
+  if(lineup&&opening)frame.setAttribute('data-opening','');
+  function scheduleOpening(){
+    if(openingAttempted||openingRunning||!openingVisible||document.hidden||motion.matches||(navigator.connection&&navigator.connection.saveData)||!lineup||!lineup.complete)return;
+    openingRunning=true;
+    openingTimer=setTimeout(function(){
+      openingRunning=false;
+      if(openingAttempted||!openingVisible||document.hidden||motion.matches)return;
+      openingAttempted=true;start();
+    },lineup.naturalWidth?2500:0);
+  }
+  function interruptOpening(){
+    openingRunning=false;
+    clearTimeout(openingTimer);
+  }
+  function finishOpening(immediate){
+    if(openingDone||!opening||!lineup)return;
+    openingDone=true;
+    interruptOpening();
+    if(immediate||motion.matches){frame.removeAttribute('data-opening');return}
+    opening.classList.add('is-leaving');
+    setTimeout(function(){frame.removeAttribute('data-opening');},500);
+  }
+  if(lineup){
+    lineup.addEventListener('load',scheduleOpening);
+    lineup.addEventListener('error',function(){finishOpening(true);scheduleOpening()});
+    if(lineup.complete&&!lineup.naturalWidth)finishOpening(true);
+  }
+  if('IntersectionObserver' in window){
+    new IntersectionObserver(function(entries){
+      openingVisible=entries[0].intersectionRatio>=.25;
+      if(!openingVisible){interruptOpening();if(!video.paused)video.pause();}
+      else{interruptOpening();scheduleOpening();}
+    },{threshold:[0,.25]}).observe(frame);
+  }
+  document.addEventListener('visibilitychange',function(){
+    interruptOpening();
+    if(document.hidden&&!video.paused)video.pause();
+    else scheduleOpening();
+  });
+  if(motion.addEventListener)motion.addEventListener('change',function(){interruptOpening();scheduleOpening()});
+  video.addEventListener('play',function(){openingAttempted=true;interruptOpening()});
+  video.addEventListener('playing',function(){
+    if(openingDone)return;
+    // Only uncover the player after it has a decoded, presentable frame.
+    var reveal=function(){if(!video.paused&&video.readyState>=2)finishOpening(false)};
+    if(typeof video.requestVideoFrameCallback==='function')video.requestVideoFrameCallback(reveal);
+    else requestAnimationFrame(reveal);
+  });
+  function sync(){
+    if(!seeking&&Number.isFinite(video.currentTime))seek.value=String(video.currentTime);
+    var stopped=video.paused||video.ended;
+    play.textContent=stopped?'Play':'Pause';
+    play.setAttribute('aria-label',stopped?'Play film':'Pause film');
+    mute.textContent=video.muted?'Sound':'Mute';
+    mute.setAttribute('aria-label',video.muted?'Unmute film':'Mute film');
+  }
+  function metadata(){
+    if(video.videoWidth&&video.videoHeight)cinema.style.setProperty('--aureon-film-ratio',String(video.videoWidth/video.videoHeight));
+    seek.disabled=!Number.isFinite(video.duration);
+    if(!seek.disabled)seek.max=String(video.duration);
+    sync();
+  }
+  function start(){video.play().catch(function(){sync()})}
+  play.addEventListener('click',function(){if(video.paused||video.ended){if(video.ended)video.currentTime=0;start()}else video.pause()});
+  replay.addEventListener('click',function(){video.currentTime=0;start()});
+  seek.addEventListener('input',function(){if(Number.isFinite(video.duration)){openingAttempted=true;finishOpening(true);seeking=true;video.currentTime=Number(seek.value);seeking=false}});
+  mute.addEventListener('click',function(){video.muted=!video.muted;sync()});
+  video.addEventListener('loadedmetadata',metadata);
+  ['play','pause','ended','seeked','timeupdate','volumechange'].forEach(function(event){video.addEventListener(event,sync)});
+  var nativeFull=typeof video.webkitEnterFullscreen==='function';
+  if((cinema.requestFullscreen&&document.fullscreenEnabled)||nativeFull){
+    full.hidden=false;
+    full.addEventListener('click',function(){
+      if(document.fullscreenElement===cinema){document.exitFullscreen().catch(function(){});return}
+      if(cinema.requestFullscreen&&document.fullscreenEnabled){cinema.requestFullscreen().catch(function(){if(nativeFull)video.webkitEnterFullscreen()});return}
+      if(nativeFull)try{video.webkitEnterFullscreen()}catch(e){start()}
+    });
+    document.addEventListener('fullscreenchange',function(){
+      var active=document.fullscreenElement===cinema;
+      full.textContent=active?'Exit full':'Full screen';
+      full.setAttribute('aria-label',active?'Exit full screen':'Full screen');
+    });
+  }
+  var ambient=document.getElementById('aureon-film-ambience');
+  if(ambient){
+    var ctx=ambient.getContext('2d',{alpha:false}), wide=matchMedia('(min-width:640px),(orientation:landscape)');
+    var reduce=matchMedia('(prefers-reduced-motion:reduce)'), last=-Infinity, pending=null;
+    function draw(now){
+      if(!ctx||!wide.matches||reduce.matches||document.hidden||video.readyState<2||!video.videoWidth)return;
+      if(typeof now==='number'&&now-last<80)return;
+      last=typeof now==='number'?now:-Infinity;
+      var w=video.videoWidth,h=video.videoHeight,cw=ambient.width,ch=ambient.height;
+      var sw=Math.min(w,h*cw/ch),sh=Math.min(h,w*ch/cw);
+      try{ctx.drawImage(video,(w-sw)/2,(h-sh)/2,sw,sh,0,0,cw,ch)}catch(e){/* The surrounding gradient is the fallback. */}
+    }
+    function run(){
+      if(pending!==null||video.paused||video.ended||!wide.matches||reduce.matches||document.hidden||typeof video.requestVideoFrameCallback!=='function')return;
+      pending=video.requestVideoFrameCallback(function(now){pending=null;draw(now);run()});
+    }
+    function stop(){
+      if(pending!==null&&typeof video.cancelVideoFrameCallback==='function')video.cancelVideoFrameCallback(pending);
+      pending=null;
+    }
+    function refresh(){stop();draw();run()}
+    ['loadeddata','seeked','play','pause','ended'].forEach(function(event){video.addEventListener(event,refresh)});
+    if(typeof video.requestVideoFrameCallback!=='function')video.addEventListener('timeupdate',draw);
+    document.addEventListener('visibilitychange',refresh);
+    if(wide.addEventListener){wide.addEventListener('change',refresh);reduce.addEventListener('change',refresh)}
+  }
+  video.addEventListener('error',function(){finishOpening(true);controls.hidden=true;video.controls=true});
+  controls.hidden=false;video.controls=false;mute.hidden=false;metadata();
+})();
+</script>
       <figcaption><span>Aureon Motors · Cinematic showroom premiere</span><a class="btn btn-l btn-s" href="../../aureon-showroom-cinematic.mp4" target="_blank" rel="noopener">Watch Full HD</a></figcaption>
     </figure>
     <section class="aureon-lineup" aria-labelledby="aureon-lineup-title">
@@ -1049,21 +1181,6 @@ main section[id]{scroll-margin-top:80px}
   });
   $('premiere-replay').addEventListener('click',function(){featuredMode.value='premiere';feature(premiereLineup[0]);});
   feature(premiereLineup[0]);
-  var grandFilm=$('grand-showroom-video');
-  if(grandFilm&&'IntersectionObserver' in window&&!(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)&&!(navigator.connection&&navigator.connection.saveData)){
-    var grandTimer=0,grandStarted=false,grandVisible=false;
-    grandFilm.addEventListener('play',function(){grandStarted=true;clearTimeout(grandTimer)});
-    new IntersectionObserver(function(entries){
-      grandVisible=entries[0].intersectionRatio>=.25;
-      clearTimeout(grandTimer);
-      if(grandVisible&&!grandStarted){
-        grandTimer=setTimeout(function(){
-          if(grandVisible&&!grandStarted&&!document.hidden){grandStarted=true;grandFilm.play().catch(function(){/* Native play controls remain available. */});}
-        },2500);
-      }else if(!grandVisible&&!grandFilm.paused){grandFilm.pause();}
-    },{threshold:[0,.25]}).observe(grandFilm);
-    document.addEventListener('visibilitychange',function(){if(document.hidden){clearTimeout(grandTimer);grandFilm.pause();}});
-  }
   var players=Array.from(document.querySelectorAll('#grand-showroom-video, [data-tour-drive], #showcase-video, #kedg-film-video'));
   players.forEach(function(player){player.addEventListener('play',function(){
     players.forEach(function(other){if(other!==player&&!other.paused)other.pause()});
@@ -1078,77 +1195,6 @@ main section[id]{scroll-margin-top:80px}
 
 <script src="showcase.js?v=blue-clips-dec07"></script>
 
-<script>
-(function(){
-  var video=document.getElementById('grand-showroom-video'),frame=document.getElementById('aureon-film-frame'),cinema=document.getElementById('aureon-cinema'),controls=document.getElementById('aureon-film-controls');
-  if(!video||!frame||!cinema||!controls)return;
-  var play=document.getElementById('aureon-film-play'),seek=document.getElementById('aureon-film-seek'),replay=document.getElementById('aureon-film-replay'),mute=document.getElementById('aureon-film-mute'),full=document.getElementById('aureon-film-full');
-  var seeking=false;
-  function sync(){
-    if(!seeking&&Number.isFinite(video.currentTime))seek.value=String(video.currentTime);
-    var stopped=video.paused||video.ended;
-    play.textContent=stopped?'Play':'Pause';
-    play.setAttribute('aria-label',stopped?'Play film':'Pause film');
-    mute.textContent=video.muted?'Sound':'Mute';
-    mute.setAttribute('aria-label',video.muted?'Unmute film':'Mute film');
-  }
-  function metadata(){
-    if(video.videoWidth&&video.videoHeight)cinema.style.setProperty('--aureon-film-ratio',String(video.videoWidth/video.videoHeight));
-    seek.disabled=!Number.isFinite(video.duration);
-    if(!seek.disabled)seek.max=String(video.duration);
-    sync();
-  }
-  function start(){video.play().catch(function(){sync()})}
-  play.addEventListener('click',function(){if(video.paused||video.ended){if(video.ended)video.currentTime=0;start()}else video.pause()});
-  replay.addEventListener('click',function(){video.currentTime=0;start()});
-  seek.addEventListener('input',function(){if(Number.isFinite(video.duration)){seeking=true;video.currentTime=Number(seek.value);seeking=false}});
-  mute.addEventListener('click',function(){video.muted=!video.muted;sync()});
-  video.addEventListener('loadedmetadata',metadata);
-  ['play','pause','ended','seeked','timeupdate','volumechange'].forEach(function(event){video.addEventListener(event,sync)});
-  var nativeFull=typeof video.webkitEnterFullscreen==='function';
-  if((cinema.requestFullscreen&&document.fullscreenEnabled)||nativeFull){
-    full.hidden=false;
-    full.addEventListener('click',function(){
-      if(document.fullscreenElement===cinema){document.exitFullscreen().catch(function(){});return}
-      if(cinema.requestFullscreen&&document.fullscreenEnabled){cinema.requestFullscreen().catch(function(){if(nativeFull)video.webkitEnterFullscreen()});return}
-      if(nativeFull)try{video.webkitEnterFullscreen()}catch(e){start()}
-    });
-    document.addEventListener('fullscreenchange',function(){
-      var active=document.fullscreenElement===cinema;
-      full.textContent=active?'Exit full':'Full screen';
-      full.setAttribute('aria-label',active?'Exit full screen':'Full screen');
-    });
-  }
-  var ambient=document.getElementById('aureon-film-ambience');
-  if(ambient){
-    var ctx=ambient.getContext('2d',{alpha:false}), wide=matchMedia('(min-width:640px),(orientation:landscape)');
-    var reduce=matchMedia('(prefers-reduced-motion:reduce)'), last=-Infinity, pending=null;
-    function draw(now){
-      if(!ctx||!wide.matches||reduce.matches||document.hidden||video.readyState<2||!video.videoWidth)return;
-      if(typeof now==='number'&&now-last<80)return;
-      last=typeof now==='number'?now:-Infinity;
-      var w=video.videoWidth,h=video.videoHeight,cw=ambient.width,ch=ambient.height;
-      var sw=Math.min(w,h*cw/ch),sh=Math.min(h,w*ch/cw);
-      try{ctx.drawImage(video,(w-sw)/2,(h-sh)/2,sw,sh,0,0,cw,ch)}catch(e){/* The surrounding gradient is the fallback. */}
-    }
-    function run(){
-      if(pending!==null||video.paused||video.ended||!wide.matches||reduce.matches||document.hidden||typeof video.requestVideoFrameCallback!=='function')return;
-      pending=video.requestVideoFrameCallback(function(now){pending=null;draw(now);run()});
-    }
-    function stop(){
-      if(pending!==null&&typeof video.cancelVideoFrameCallback==='function')video.cancelVideoFrameCallback(pending);
-      pending=null;
-    }
-    function refresh(){stop();draw();run()}
-    ['loadeddata','seeked','play','pause','ended'].forEach(function(event){video.addEventListener(event,refresh)});
-    if(typeof video.requestVideoFrameCallback!=='function')video.addEventListener('timeupdate',draw);
-    document.addEventListener('visibilitychange',refresh);
-    if(wide.addEventListener){wide.addEventListener('change',refresh);reduce.addEventListener('change',refresh)}
-  }
-  video.addEventListener('error',function(){controls.hidden=true;video.controls=true});
-  controls.hidden=false;video.controls=false;mute.hidden=false;metadata();
-})();
-</script>
 
 </body>
 </html>

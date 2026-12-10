@@ -457,7 +457,7 @@ main section[id]{scroll-margin-top:80px}
  .wing strong{font-size:clamp(18px,2.1vw,36px);font-weight:500;letter-spacing:-.03em;margin-bottom:12px;color:#fff}
  .wing small{margin-top:12px;color:#edca88;text-transform:uppercase;letter-spacing:.15em;font-size:clamp(10px,.85vw,14px)}
  .wing-scene{position:relative;overflow:hidden;min-height:0}
- #aureon-film-frame .wing-scene :is(img,video){display:block;position:absolute;inset:0;width:100%;height:100%;max-width:none;aspect-ratio:auto;object-fit:contain;transform:none;box-shadow:none;background:transparent;opacity:0;transition:opacity .45s ease}
+ #aureon-film-frame .wing-scene :is(img,video,canvas){display:block;position:absolute;inset:0;width:100%;height:100%;max-width:none;aspect-ratio:auto;object-fit:contain;transform:none;box-shadow:none;background:transparent;opacity:0;transition:opacity .45s ease}
  #aureon-film-frame .wing-scene .visible{opacity:1}
  .wing-tour{display:inline-flex;margin:0 4px;padding:8px 16px;min-height:38px;align-items:center;background:var(--amber-hi);color:#111;border-radius:5px;font-size:12px;font-weight:700;letter-spacing:.08em;text-decoration:none}
 }
@@ -1276,6 +1276,28 @@ main section[id]{scroll-margin-top:80px}
       ending.camera.setAttribute('transform','translate('+fx+' '+fy+') scale('+zoom+') translate('+(-fx)+' '+(-fy)+')');
       caption.textContent=time<46.25?'Bonnet closing':'Full vehicle';
     }
+    function dashboardDisplay(photo, exterior){
+      const canvas=document.createElement('canvas');
+      canvas.width=photo.naturalWidth;
+      canvas.height=photo.naturalHeight;
+      canvas.setAttribute('aria-hidden','true');
+      const ctx=canvas.getContext('2d');
+      ctx.drawImage(photo,0,0);
+      // Coordinates follow the active pixels inside each dashboard's original bezel.
+      ctx.scale(canvas.width/700,canvas.width/700);
+      const [x,y,w,h]=blue ? [301,136,111,37] : [303,143,104,47];
+      const width=exterior.naturalWidth;
+      const cropHeight=width*h/w;
+      ctx.drawImage(exterior,0,(exterior.naturalHeight-cropHeight)/2,width,cropHeight,x,y,w,h);
+      const reflection=ctx.createLinearGradient(x,y,x+w,y+h);
+      reflection.addColorStop(0,'rgba(215,232,255,.12)');
+      reflection.addColorStop(1,'rgba(8,14,22,.12)');
+      ctx.fillStyle=reflection;
+      ctx.fillRect(x,y,w,h);
+      canvas.style.transformOrigin='51% 41%';
+      canvas.className='visible';
+      return canvas;
+    }
     let selected = -1;
     function refresh(){
       if (!desktop.matches){
@@ -1301,17 +1323,25 @@ main section[id]{scroll-margin-top:80px}
           media.preload = 'auto';
           media.poster = src.replace('.mp4','.webp');
         } else media.alt = '';
-        if(label === 'Dashboard and steering'){
-          media.style.transformOrigin = '32% 50%';
-          media.style.transform = 'scale(1.22)';
-        }
+
         media.setAttribute('aria-hidden','true');
-        const reveal = () => {
+        const reveal = async () => {
           if(stage.lastElementChild !== media) return;
           media.classList.add('visible');
           caption.textContent = label;
           if(label==='Bonnet closing'){buildEnding(media);animateEnding(featureFilm.currentTime);}
           const previous = media.previousElementSibling;
+          if(label==='Dashboard and steering'){
+            const exterior=new Image();
+            exterior.src=scenes[0][1];
+            try{
+              await exterior.decode();
+              if(stage.lastElementChild===media){
+                media.replaceWith(dashboardDisplay(media,exterior));
+                refresh();
+              }
+            }catch{/* Keep the original cockpit when the exterior is unavailable. */}
+          }
           if(previous) setTimeout(() => previous.remove(),480);
         };
         media.addEventListener(clip ? 'loadeddata' : 'load',reveal,{once:true});
@@ -1324,6 +1354,11 @@ main section[id]{scroll-margin-top:80px}
       }
       if(ending){animateEnding(time);return;}
       const clip = stage.lastElementChild;
+      if(clip?.tagName==='CANVAS'){
+        const progress=Math.min(1,Math.max(0,(time-starts[index])/3.2));
+        clip.style.transform='scale('+(1.1+.8*progress*progress*(3-2*progress))+')';
+        clip.style.transition='transform .23s linear';
+      }
       if(clip?.tagName !== 'VIDEO') return;
       if(featureFilm.paused || document.hidden) clip.pause();
       if(Number.isFinite(clip.duration)){

@@ -1050,11 +1050,11 @@ main section[id]{scroll-margin-top:80px}
   // inventory exterior to avoid mismatched models or letterboxed social footage.
   var premiereOpening={gt:['blue','Blue Coupé'],tr:['gold','Golden SUV'],rs:['red','Red Coupé'],ex:['ex','Lumen'],lx:['lx','Meridor']};
   var premiereShots={
-    gt:{rear:'refined/blue-rear',rearConcept:true,door:'blue-door',motion:true,dash:'gt-interior-1600.webp',passenger:'gt-interior-1600.webp',power:'gt-engine-close'},
-    tr:{rear:'refined/gold-rear',rearConcept:true,door:'gold-door',motion:true,doorLabel:'Open driver door · cabin reveal',dash:'inventory/tr-cabin.webp',passenger:'premiere/refined/gold-passenger.webp',power:'tr-engine-close'},
-    rs:{rear:'red-rear',door:'red-door',motion:true,rearConcept:true,dash:'cabins/red-overview.webp',passenger:'cabins/red-rear-right.webp',power:'rs-engine-close'},
-    ex:{rear:'ex-rear',door:'ex-door',rearConcept:true,dash:'inventory/ex-cabin.webp',passenger:'cabins/ex-passenger.webp',power:'ex-charge-close'},
-    lx:{rear:'lx-rear',door:'lx-door',rearConcept:true,dash:'inventory/lx-cabin.webp',passenger:'premiere/lx-passenger.webp',power:'lx-engine-close'}
+    gt:{rear:'refined/blue-rear',rearConcept:true,door:'blue-door',motion:true,dash:'premiere/blue-dashboard.webp',passenger:'gt-interior-1600.webp',power:'gt-engine-close'},
+    tr:{rear:'refined/gold-rear',rearConcept:true,door:'gold-door',motion:true,doorLabel:'Open driver door · cabin reveal',dash:'premiere/gold-dashboard.webp',passenger:'premiere/refined/gold-passenger.webp',power:'tr-engine-close'},
+    rs:{rear:'red-rear',door:'red-door',motion:true,rearConcept:true,dash:'premiere/red-dashboard.webp',passenger:'cabins/red-rear-right.webp',power:'rs-engine-close'},
+    ex:{rear:'ex-rear',door:'ex-door',rearConcept:true,dash:'premiere/ex-dashboard.webp',passenger:'cabins/ex-passenger.webp',power:'ex-charge-close'},
+    lx:{rear:'lx-rear',door:'lx-door',rearConcept:true,dash:'premiere/lx-dashboard.webp',passenger:'premiere/lx-passenger.webp',power:'lx-engine-close'}
   };
   function premiereTour(car){
     var s=premiereShots[car.id],base=inventoryTour(car),extras=expandedDetails(car);
@@ -1074,12 +1074,12 @@ main section[id]{scroll-margin-top:80px}
       concept:true,glide:'power',hold:5400,closeHold:4500
     });
     var interior=extras.slice(0,3).map(function(v){return Object.assign({},v,{glide:'focus',hold:4500});});
-    var opening=premiereOpening[car.id], lead='premiere/opening/'+opening[0];
+    var opening=premiereOpening[car.id], lead=car.id==='tr'?'premiere/gold-tour-exterior':'premiere/opening/'+opening[0];
     var hero=shot('Full view',lead+'.webp',{
       opening:opening[1],media:lead+'.mp4',concept:true,hold:2500
     });
     return [hero,plain(base[1]),plain(base[2],'left'),plain(base[3],'right'),shot('Rear exterior','premiere/'+s.rear+'.webp',{concept:!!s.rearConcept}),doors,
-      shot('Dashboard and steering',s.dash,{concept:true,glide:'focus',hold:4500,focus:'30% 47%'}),
+      shot('Dashboard and steering',s.dash,{concept:true,glide:'focus',hold:4500,focus:'50% 42%'}),
       shot('Front passenger interior',s.passenger,{concept:true,glide:car.id==='tr'?null:'focus',hold:4500,focus:car.id==='gt'?'72% 67%':'50% 60%'})]
       .concat(interior,[bay,close,{label:'Pull back to full vehicle',contain:true,s:1,glide:'return',hold:2400},
         Object.assign({},extras[4],{glide:'focus',hold:4500}),{label:'Final full vehicle view',contain:true,s:1,glide:'return',hold:3600}]);
@@ -1220,7 +1220,7 @@ main section[id]{scroll-margin-top:80px}
       ['Left profile', blue ? 'premiere/refined/blue-left.webp' : 'inventory/tr-left.webp'],
       ['Right profile', blue ? 'premiere/refined/blue-right.webp' : 'inventory/tr-right.webp'],
       ['Rear exterior', 'premiere/' + shots.rear + '.webp'],
-      ['Exterior in motion', 'clips/' + (blue ? 'blue-exterior-dec07' : 'gold-exterior') + '.mp4'],
+      ['Exterior in motion', blue ? 'clips/blue-exterior-dec07.mp4' : 'premiere/gold-tour-exterior.mp4'],
       ['Door opening', 'premiere/' + shots.door + '.mp4'],
       ['Dashboard and steering', shots.dash],
       ['Passenger cabin', blue ? 'gt-interior-720.webp' : 'premiere/refined/gold-passenger.webp'],
@@ -1231,7 +1231,7 @@ main section[id]{scroll-margin-top:80px}
     const starts = [0,4,8,12,16,26,30,34,37.5,40.5,44];
     // The shorter SUV orbit fades to black. Return to its showroom rear view first.
     if (!blue){
-      starts.splice(5,0,21);
+      starts.splice(5,0,18.6);
       scenes.splice(5,0,['Rear exterior','premiere/' + shots.rear + '.webp']);
     }
     // All coordinates are measured on the approved exterior at 600 x 338.
@@ -1276,28 +1276,6 @@ main section[id]{scroll-margin-top:80px}
       ending.camera.setAttribute('transform','translate('+fx+' '+fy+') scale('+zoom+') translate('+(-fx)+' '+(-fy)+')');
       caption.textContent=time<46.25?'Bonnet closing':'Full vehicle';
     }
-    function dashboardDisplay(photo, exterior){
-      const canvas=document.createElement('canvas');
-      canvas.width=photo.naturalWidth;
-      canvas.height=photo.naturalHeight;
-      canvas.setAttribute('aria-hidden','true');
-      const ctx=canvas.getContext('2d');
-      ctx.drawImage(photo,0,0);
-      // Coordinates follow the active pixels inside each dashboard's original bezel.
-      ctx.scale(canvas.width/700,canvas.width/700);
-      const [x,y,w,h]=blue ? [301,136,111,37] : [303,143,104,47];
-      const width=exterior.naturalWidth;
-      const cropHeight=width*h/w;
-      ctx.drawImage(exterior,0,(exterior.naturalHeight-cropHeight)/2,width,cropHeight,x,y,w,h);
-      const reflection=ctx.createLinearGradient(x,y,x+w,y+h);
-      reflection.addColorStop(0,'rgba(215,232,255,.12)');
-      reflection.addColorStop(1,'rgba(8,14,22,.12)');
-      ctx.fillStyle=reflection;
-      ctx.fillRect(x,y,w,h);
-      canvas.style.transformOrigin='51% 41%';
-      canvas.className='visible';
-      return canvas;
-    }
     let selected = -1;
     function refresh(){
       if (!desktop.matches){
@@ -1331,17 +1309,7 @@ main section[id]{scroll-margin-top:80px}
           caption.textContent = label;
           if(label==='Bonnet closing'){buildEnding(media);animateEnding(featureFilm.currentTime);}
           const previous = media.previousElementSibling;
-          if(label==='Dashboard and steering'){
-            const exterior=new Image();
-            exterior.src=scenes[0][1];
-            try{
-              await exterior.decode();
-              if(stage.lastElementChild===media){
-                media.replaceWith(dashboardDisplay(media,exterior));
-                refresh();
-              }
-            }catch{/* Keep the original cockpit when the exterior is unavailable. */}
-          }
+          if(label==='Dashboard and steering') media.style.transformOrigin='50% 42%';
           if(previous) setTimeout(() => previous.remove(),480);
         };
         media.addEventListener(clip ? 'loadeddata' : 'load',reveal,{once:true});
@@ -1354,7 +1322,7 @@ main section[id]{scroll-margin-top:80px}
       }
       if(ending){animateEnding(time);return;}
       const clip = stage.lastElementChild;
-      if(clip?.tagName==='CANVAS'){
+      if(clip && scenes[index][0]==='Dashboard and steering'){
         const progress=Math.min(1,Math.max(0,(time-starts[index])/3.2));
         clip.style.transform='scale('+(1.1+.8*progress*progress*(3-2*progress))+')';
         clip.style.transition='transform .23s linear';

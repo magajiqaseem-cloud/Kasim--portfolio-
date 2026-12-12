@@ -8,9 +8,13 @@
 <meta name="description" content="An independent luxury aviation website concept by Kasim Elite Digital Global. Explore a private jet, compare concept aircraft and model an illustrative charter.">
 <meta name="theme-color" content="#080b12">
 <link rel="icon" href="mark.svg" type="image/svg+xml">
-<link rel="preload" as="image" href="assets/hero.webp">
-<link rel="stylesheet" href="aero.css">
-<script defer src="tour.js"></script>
+<link rel="preload" as="image" href="assets/hero.webp" media="(min-width:651px)">
+<link rel="preload" as="image" href="assets/hero-mobile.webp" media="(max-width:650px)">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="aero.css?v=aviation-refine-1">
+<script defer src="tour.js?v=aviation-refine-1"></script>
 <script defer src="planner.js"></script>
 </head>
 <body>
@@ -34,7 +38,7 @@
 </section>
 <div class="manifest"><div><b>01</b><span>AVANTA X14<br><small>Flagship concept aircraft</small></span></div><div><b>05</b><span>CABIN &amp; FLIGHT DECK<br><small>Guided showroom views</small></span></div><div><b>08</b><span>DESTINATION EXAMPLES<br><small>Gulf, Europe, Asia &amp; USA</small></span></div></div>
 <section class="section wrap" id="showroom" aria-labelledby="show-title">
- <header class="section-head"><div><p class="eyebrow">01 / THE CINEMATIC SHOWROOM</p><h2 id="show-title">Step aboard the <em>Avanta X14.</em></h2></div><p>Start on the apron, then move through the cabin and flight deck. Choose a view or let the tour play through once.</p></header>
+ <header class="section-head"><div><p class="eyebrow">01 / THE CINEMATIC SHOWROOM</p><h2 id="show-title">Step aboard the <em>Avanta X14.</em></h2></div><p>Start on the apron, then move through the cabin and flight deck. Explore the five guided views with gentle cinematic motion, or pause and zoom in for a closer look.</p></header>
  <div class="tour" aria-label="Avanta X14 guided concept tour">
   <div class="tour-stage" id="tour-stage">
    <img class="tour-shot is-on" src="assets/hero.webp" width="1680" height="945" alt="Avanta X14 parked in the private terminal hangar" decoding="async" loading="lazy">
@@ -42,9 +46,9 @@
    <img class="tour-shot" src="assets/cockpit.webp" width="960" height="540" alt="" decoding="async" loading="lazy">
    <img class="tour-shot" src="assets/executive.webp" width="960" height="540" alt="" decoding="async" loading="lazy">
    <img class="tour-shot" src="assets/suite.webp" width="960" height="540" alt="" decoding="async" loading="lazy">
-   <div class="tour-label"><p class="eyebrow" id="tour-count">01 / 05</p><h3 id="tour-name">The private terminal</h3><p id="tour-desc">The full aircraft, seen from the apron.</p></div>
   </div>
-  <div class="tour-tools" aria-label="Tour controls"><button id="tour-prev" class="icon" type="button" aria-label="Previous scene">←</button><button id="tour-start" class="button gold" type="button">Play tour</button><button id="tour-next" class="icon" type="button" aria-label="Next scene">→</button><button id="tour-full" class="icon full" type="button" aria-label="Fullscreen tour">⛶</button></div>
+  <div class="tour-label"><p class="eyebrow" id="tour-count">01 / 05</p><h3 id="tour-name">The private terminal</h3><p id="tour-desc">The full aircraft, seen from the apron.</p></div>
+  <div class="tour-tools" aria-label="Tour controls"><button id="tour-prev" class="icon" type="button" aria-label="Previous scene">←</button><button id="tour-start" class="button gold" type="button">Play tour</button><button id="tour-next" class="icon" type="button" aria-label="Next scene">→</button><button id="tour-zoom" class="button outline" type="button" aria-pressed="false">Zoom in</button><button id="tour-full" class="icon full" type="button" aria-label="Expand tour">⛶</button></div>
   <div class="tour-line" role="progressbar" aria-label="Scene progress" aria-valuemin="0" aria-valuemax="5" aria-valuenow="1"><i></i></div>
   <div class="tour-scenes" aria-label="Choose a showroom view">
     <button type="button" aria-current="true"><b>01</b> Exterior</button><button type="button"><b>02</b> Grand cabin</button><button type="button"><b>03</b> Cockpit</button><button type="button"><b>04</b> Executive seats</button><button type="button"><b>05</b> Private suite</button>

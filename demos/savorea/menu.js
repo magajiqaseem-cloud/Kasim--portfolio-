@@ -18,7 +18,7 @@ const D=[
  ['pasta',3,'Mushroom Tagliatelle',28,'Silky ribbons with roasted mushrooms, tomato and aged vegetarian cheese.','wheat pasta, egg, mushroom, tomato, vegetarian cheese, cream','v','wheat,egg,milk'],
  ['pizza',3,'Margherita Pizza',22,'Blistered crust with San Marzano tomato, mozzarella and basil.','wheat flour, tomato, mozzarella, basil','v','wheat,milk'],
  ['duck',3,'French Duck à l’Orange',43,'Rosy duck breast, orange jus and a buttery potato purée.','duck, orange, potato, butter, shallot','','milk',1],
- ['seafood',3,'Mediterranean Seafood Plate',42,'Prawns, mussels and calamari with herb oil and charred lemon.','prawns, mussels, squid, olive oil, parsley, lemon','h','shellfish'],
+ ['seafood',3,'Mediterranean Seafood Plate',42,'Prawns, mussels and calamari with herb oil and charred lemon.','prawns, mussels, squid, olive oil, parsley, lemon','h','shellfish,molluscs'],
  ['steak',3,'Herb-Grilled Ribeye',46,'Marbled ribeye with rosemary butter and roasted baby potatoes.','beef ribeye, butter, rosemary, potato','h','milk'],
  ['mapo',4,'Sichuan Mapo Tofu',22,'Silky tofu and minced beef with chilli bean paste and fragrant Sichuan pepper.','tofu, beef, fermented bean paste, wheat, Sichuan pepper','h','soy,wheat',1],
  ['sushi',4,'Japanese Sushi Selection',35,'Salmon, tuna and avocado with seasoned sushi rice and soy.','salmon, tuna, avocado, rice, soy sauce, sesame','h','fish,soy,sesame,wheat'],
@@ -56,11 +56,11 @@ const T={
  es:'LA CARTA · SIETE COLECCIONES|Una mesa sin fronteras.|Encuentra un plato conocido o descubre un sabor nuevo. Esta carta es ilustrativa y no permite pedidos reales.|Buscar platos|Preferencia alimentaria|Moneda de visualización|Precios y tipos de cambio fijos e ilustrativos. No se realizan pagos.|Tu cesta de degustación|Total ilustrativo|Preparar pedido de muestra|Ingredientes y alérgenos ilustrativos. No se ha evaluado el contacto cruzado. Las recetas aptas para halal no están certificadas ni verificadas.|Cerrar|EL ESTUDIO DE DEGUSTACIÓN · SIMULACIÓN|Cuéntanos qué te gusta. Esta demo basada en reglas sugiere una degustación sin enviar tus respuestas.|Cocina|Comensales|Ocasión|Ingrediente favorito|Incluir un postre|Incluir una bebida|Recomendar una degustación|Plato, ingrediente o cocina|Por ejemplo, mango|Sin preferencia|Vegetariano|Vegano|Apto para halal|Elección del chef|Detalles del plato|Añadir|Tu cesta está vacía.|No hay coincidencias. Prueba otra búsqueda o filtro.|Ver más platos|platos visibles|Ingredientes|Alérgenos ilustrativos|No se indican alérgenos en esta receta de muestra|Presupuesto por persona|Indícame tus preferencias para sugerir una degustación.|Tus preferencias|Sugerencia por comensal|No hay una degustación que encaje. Aumenta el presupuesto o cambia la cocina o la dieta.|Total ilustrativo para la mesa|Añadir degustación para toda la mesa|Pedido de muestra listo. No se ha enviado ni cobrado nada.|Solo demostración. No se envían pedidos ni pagos.|Comida informal|Cena romántica|Cena de negocios|Cumpleaños|Recepción|Disminuir cantidad|Aumentar cantidad|Esto supera el límite de cantidad de la demo.'
 };
 const ALLERGENS={
- en:{wheat:'Wheat / gluten',milk:'Milk',egg:'Egg',fish:'Fish',shellfish:'Crustacean shellfish',nuts:'Tree nuts',peanuts:'Peanuts',soy:'Soy',sesame:'Sesame',mustard:'Mustard'},
- ar:{wheat:'قمح / غلوتين',milk:'حليب',egg:'بيض',fish:'سمك',shellfish:'قشريات',nuts:'مكسرات',peanuts:'فول سوداني',soy:'صويا',sesame:'سمسم',mustard:'خردل'},
- zh:{wheat:'小麦 / 麸质',milk:'乳制品',egg:'鸡蛋',fish:'鱼类',shellfish:'甲壳类',nuts:'树坚果',peanuts:'花生',soy:'大豆',sesame:'芝麻',mustard:'芥末'},
- fr:{wheat:'Blé / gluten',milk:'Lait',egg:'Œuf',fish:'Poisson',shellfish:'Crustacés',nuts:'Fruits à coque',peanuts:'Arachides',soy:'Soja',sesame:'Sésame',mustard:'Moutarde'},
- es:{wheat:'Trigo / gluten',milk:'Leche',egg:'Huevo',fish:'Pescado',shellfish:'Crustáceos',nuts:'Frutos de cáscara',peanuts:'Cacahuetes',soy:'Soja',sesame:'Sésamo',mustard:'Mostaza'}
+ en:{wheat:'Wheat / gluten',milk:'Milk',egg:'Egg',fish:'Fish',shellfish:'Crustacean shellfish',molluscs:'Molluscs',nuts:'Tree nuts',peanuts:'Peanuts',soy:'Soy',sesame:'Sesame',mustard:'Mustard'},
+ ar:{wheat:'قمح / غلوتين',milk:'حليب',egg:'بيض',fish:'سمك',shellfish:'قشريات',molluscs:'رخويات',nuts:'مكسرات',peanuts:'فول سوداني',soy:'صويا',sesame:'سمسم',mustard:'خردل'},
+ zh:{wheat:'小麦 / 麸质',milk:'乳制品',egg:'鸡蛋',fish:'鱼类',shellfish:'甲壳类',molluscs:'软体类',nuts:'树坚果',peanuts:'花生',soy:'大豆',sesame:'芝麻',mustard:'芥末'},
+ fr:{wheat:'Blé / gluten',milk:'Lait',egg:'Œuf',fish:'Poisson',shellfish:'Crustacés',molluscs:'Mollusques',nuts:'Fruits à coque',peanuts:'Arachides',soy:'Soja',sesame:'Sésame',mustard:'Moutarde'},
+ es:{wheat:'Trigo / gluten',milk:'Leche',egg:'Huevo',fish:'Pescado',shellfish:'Crustáceos',molluscs:'Moluscos',nuts:'Frutos de cáscara',peanuts:'Cacahuetes',soy:'Soja',sesame:'Sésamo',mustard:'Mostaza'}
 };
 const RATE={USD:1,GBP:.79,EUR:.92,AED:3.67,SAR:3.75,KWD:.307,NGN:1550};
 const data=new Map(D.map(row=>[row[0],row]));
@@ -74,10 +74,28 @@ const tLookup=Object.fromEntries(Object.entries(T).map(([l,v])=>[l,Object.fromEn
 let category=0, currency='USD', lang='en', limit=9, selectedDish=null, recommendation=null, orderReady=false;
 const txt=k=>tLookup[lang][k]||tLookup.en[k]||k;
 const price=n=>money(n,currency,lang);
+const dish=d=>window.SAVOREA_DISH_L10N?.[d[0]]?.[lang]||[d[2],d[4],d[5]];
+const sig=['jollof','suya','kabsa','machboos','mapo','sushi','duck','ceviche'];
+const sigNames={en:['Jollof','Suya','Kabsa','Machboos','Mapo tofu','Sushi','Duck','Ceviche'],ar:['جولوف','سويا','كبسة','مجبوس','مابو توفو','سوشي','بط','سيفيتشي'],zh:['乔洛夫饭','苏亚','卡布萨饭','马赫布斯饭','麻婆豆腐','寿司','鸭胸','酸橘汁腌鱼'],fr:['Jollof','Suya','Kabsa','Machboos','Mapo tofu','Sushis','Canard','Ceviche'],es:['Jollof','Suya','Kabsa','Machboos','Mapo tofu','Sushi','Pato','Ceviche']};
+let sigIndex=0,sigChange=0;
+function signature(){
+ const stage=$('sig-stage');if(!stage)return;
+ const d=data.get(sig[sigIndex]),words=dish(d),image=stage.querySelector('img'),key=d[0],t=++sigChange,src='assets/dish-'+key+'.webp';
+ $('sig-region').textContent=String(sigIndex+1).padStart(2,'0')+' / 08 · '+C[lang][d[1]];
+ $('sig-name').textContent=words[0];$('sig-story').textContent=words[1];$('sig-view').textContent=txt('view');
+ for(const b of stage.querySelectorAll('[data-sv-action="details"]')){b.dataset.svId=key;b.setAttribute('aria-label',txt('view')+': '+words[0]);}
+ image.alt=words[0];
+ if(image.getAttribute('src')!==src){let im=new Image();im.src=src;im.decode().then(()=>{if(t===sigChange){image.src=src;if(!matchMedia('(prefers-reduced-motion: reduce)').matches)image.animate([{opacity:.55},{opacity:1}],{duration:420});}}).catch(()=>{});}
+ const tabs=$('sig-tabs');
+ if(tabs.childElementCount!==sig.length){sig.forEach((_,n)=>{let b=make('button');b.type='button';b.addEventListener('click',()=>{sigIndex=n;signature();});tabs.append(b);});}
+ [...tabs.children].forEach((b,n)=>{b.textContent=sigNames[lang][n];if(n===sigIndex)b.setAttribute('aria-current','true');else b.removeAttribute('aria-current');b.setAttribute('aria-label',dish(data.get(sig[n]))[0]);});
+}
+function openDish(d){if(!d)return;detail(d);const dialog=$('sv-dish-dialog');if(typeof dialog.showModal==='function'){if(!dialog.open)dialog.showModal();}else dialog.setAttribute('open','');}
+
 const make=(tag,cls,content)=>{const x=document.createElement(tag);if(cls)x.className=cls;if(content!==undefined)x.textContent=content;return x;};
 const button=(label,style,act,id)=>{const x=make('button','sv-btn'+(style?' '+style:''),label);x.type='button';x.dataset.svAction=act;if(id)x.dataset.svId=id;return x;};
 function photo(d,eager=false){
- const im=make('img','sv-media');im.width=576;im.height=432;im.alt=d[2];im.lang='en';im.decoding='async';im.loading=eager?'eager':'lazy';
+ const im=make('img','sv-media');im.width=640;im.height=640;im.alt=dish(d)[0];im.lang=lang;im.decoding='async';im.loading=eager?'eager':'lazy';
  im.addEventListener('error',()=>im.remove(),{once:true});
  im.src='assets/dish-'+d[0]+'.webp';return im;
 }
@@ -91,9 +109,9 @@ function badges(d){
 }
 function detail(d){
  const gallery=$('sv-dish-details');
- const name=make('h3',null,d[2]);name.id='sv-dish-name';name.lang='en';
- const description=make('p',null,d[4]);description.lang='en';
- const ingredient=make('p');const ingredients=make('span',null,d[5]);ingredients.lang='en';
+ const name=make('h3',null,dish(d)[0]);name.id='sv-dish-name';name.lang=lang;
+ const description=make('p',null,dish(d)[1]);description.lang=lang;
+ const ingredient=make('p');const ingredients=make('span',null,dish(d)[2]);ingredients.lang=lang;
  ingredient.append(make('b',null,txt('ingredients')+': '),ingredients);
  const allergens=d[7]?d[7].split(',').map(a=>ALLERGENS[lang][a]).join(', '):txt('none');
  gallery.replaceChildren(photo(d,true),name,description,badges(d),ingredient,make('p',null,txt('allergens')+': '+allergens),make('p','sv-price',price(d[3])),button(txt('add'),'sv-gold','add',d[0]));
@@ -106,18 +124,18 @@ function options(el,items){
 }
 function cards(){
  const q=simplify($('sv-search').value), pref=$('sv-diet').value, list=$('sv-dishes');
- const rows=D.filter(d=>(!category||category===d[1])&&dietOk(d,pref)&&(!q||simplify(d[2]+' '+d[4]+' '+d[5]+' '+C[lang][d[1]]+' '+C.en[d[1]]).includes(q)));
+ const rows=D.filter(d=>(!category||category===d[1])&&dietOk(d,pref)&&(!q||simplify(dish(d).join(' ')+' '+d[2]+' '+d[4]+' '+d[5]+' '+C[lang][d[1]]+' '+C.en[d[1]]).includes(q)));
  list.replaceChildren();
  $('sv-menu-status').textContent=rows.length?String(Math.min(rows.length,limit))+' / '+rows.length+' '+txt('shown'):txt('noResults');
  for(const d of rows.slice(0,limit)){
   const article=make('article','sv-card');
-  const top=make('div','sv-card-top'), name=make('h3',null,d[2]);name.lang='en';
+  const top=make('div','sv-card-top'), name=make('h3',null,dish(d)[0]);name.lang=lang;
   top.append(name,make('b','sv-price',price(d[3])));
-  const description=make('p','sv-note',d[4]);description.lang='en';
+  const description=make('p','sv-note',dish(d)[1]);description.lang=lang;
   const actions=make('div','sv-card-actions');
   const see=button(txt('view'),'','details',d[0]), add=button(txt('add'),'sv-gold','add',d[0]);
-  see.setAttribute('aria-label',txt('view')+': '+d[2]);add.setAttribute('aria-label',txt('add')+': '+d[2]);actions.append(see,add);
-  article.append(photo(d),top,badges(d),description,actions);list.append(article);
+  see.setAttribute('aria-label',txt('view')+': '+dish(d)[0]);add.setAttribute('aria-label',txt('add')+': '+dish(d)[0]);actions.append(see,add);
+  const picture=button('', 'sv-image-btn','details',d[0]);picture.setAttribute('aria-label',txt('view')+': '+dish(d)[0]);picture.append(photo(d));article.append(picture,top,badges(d),description,actions);list.append(article);
  }
  if(rows.length>limit)list.append(button(txt('more'),'','more'));
 }
@@ -126,9 +144,9 @@ function refreshCart(focusId,act){
  const list=$('sv-cart-items');list.replaceChildren();
  if(!cart.size)list.append(make('li','sv-note',txt('empty')));
  for(const [id,n] of cart){
-  const d=data.get(id), li=make('li'), name=make('strong',null,d[2]);name.lang='en';
+  const d=data.get(id), li=make('li'), name=make('strong',null,dish(d)[0]);name.lang=lang;
   const q=make('div','sv-quantity'), minus=button('−','','minus',id), plus=button('+','','plus',id);
-  minus.setAttribute('aria-label',txt('qtyDown')+': '+d[2]);plus.setAttribute('aria-label',txt('qtyUp')+': '+d[2]);plus.disabled=n>=40;
+  minus.setAttribute('aria-label',txt('qtyDown')+': '+dish(d)[0]);plus.setAttribute('aria-label',txt('qtyUp')+': '+dish(d)[0]);plus.disabled=n>=40;
   q.append(minus,make('span',null,n),plus,make('b','sv-price',price(d[3]*n)));li.append(name,q);list.append(li);
  }
  $('sv-total').textContent=price(total());$('sv-prepare').disabled=!cart.size||orderReady;
@@ -145,7 +163,7 @@ function recommendationFor(spec){
  const eligible=D.filter(d=>dietOk(d,spec.diet));
  const required=Number(spec.sweet)+Number(spec.sip);
  const keywords=simplify(spec.ingredient).split(/[ ,]+/).filter(Boolean);
- const score=d=>12*keywords.filter(k=>simplify(d[5]+' '+d[2]).includes(k)).length+(spec.occasion==='business'||spec.occasion==='date'?5:2)*Number(Boolean(d[8]));
+ const score=d=>12*keywords.filter(k=>simplify(dish(d).join(' ')+' '+d[5]+' '+d[2]).includes(k)).length+(spec.occasion==='business'||spec.occasion==='date'?5:2)*Number(Boolean(d[8]));
  const main=eligible.filter(d=>d[1]!==7&&(!spec.cuisine||spec.cuisine===d[1]));
  const sweets=spec.sweet?eligible.filter(isSweet):[null];
  const sips=spec.sip?eligible.filter(isDrink):[null];
@@ -169,7 +187,7 @@ function conversation(){
  else{
   answer.append(make('strong',null,txt('suggested')));
   const ul=make('ul');
-  result.picks.forEach(d=>{const item=make('li',null,d[2]+' · '+price(d[3]));item.lang='en';ul.append(item);});
+  result.picks.forEach(d=>{const item=make('li',null,dish(d)[0]+' · '+price(d[3]));item.lang=lang;ul.append(item);});
   answer.append(ul,make('p',null,txt('party')+': '+price(result.spend*result.guests)),button(txt('addTasting'),'sv-gold','addTasting'));
  }
  log.append(answer);
@@ -185,9 +203,9 @@ function renderLang(){
  $('sv-budget-label').textContent=txt('budget')+' ('+currency+')';
  const cats=$('sv-categories');
  cats.replaceChildren(...C[lang].map((s,i)=>{const item=button(s,'','category',String(i));item.setAttribute('aria-pressed',String(i===category));return item;}));
- cards();refreshCart();conversation();if(selectedDish&&$('sv-dish-dialog').open)detail(selectedDish);
+ cards();refreshCart();conversation();signature();if(selectedDish&&$('sv-dish-dialog').open)detail(selectedDish);
 }
-document.querySelectorAll('[data-sav-dish]').forEach(link=>link.addEventListener('click',e=>{const dish=data.get(link.dataset.savDish);if(!dish)return;e.preventDefault();detail(dish);const dialog=$('sv-dish-dialog');if(typeof dialog.showModal==='function')dialog.showModal();else dialog.setAttribute('open','');}));
+$('sig-stage')?.addEventListener('click',event=>{const btn=event.target.closest('[data-sv-action="details"]');if(btn)openDish(data.get(btn.dataset.svId));});
 root.addEventListener('click',e=>{
  const b=e.target.closest('[data-sv-action]');if(!b)return;
  const id=b.dataset.svId;
@@ -199,7 +217,7 @@ root.addEventListener('click',e=>{
    const first=limit;limit+=9;cards();$('sv-dishes').children[first]?.querySelector('button')?.focus();break;
   }
   case 'details':
-   detail(data.get(id));if(typeof $('sv-dish-dialog').showModal==='function')$('sv-dish-dialog').showModal();else $('sv-dish-dialog').setAttribute('open','');break;
+   openDish(data.get(id));break;
   case 'add':change(id,1);break;
   case 'plus':change(id,1,true);break;
   case 'minus':change(id,-1,true);break;

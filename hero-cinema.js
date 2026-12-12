@@ -10,7 +10,7 @@
       segs=[].slice.call(fig.querySelectorAll('.cine-seg')),
       pauseBtn=fig.querySelector('.cine-pause'),
       mq=window.matchMedia?matchMedia('(prefers-reduced-motion: reduce)'):{matches:false},
-      DUR=5000,FADE=850,i=0,timer=0,prevTimer=0,onScreen=true,paused=false,busy=false;
+      DUR=4500,FADE=850,i=0,timer=0,prevTimer=0,onScreen=true,paused=false,busy=false;
 
   fig.style.setProperty('--dur',DUR/1000+'s');
 

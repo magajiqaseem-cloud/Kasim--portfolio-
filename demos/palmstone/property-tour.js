@@ -67,8 +67,27 @@
     var guide=document.getElementById('ps-room-guide'), intro=dlg.querySelector('.ps-intro'), root=dlg.querySelector('.ps-tour'), stage=root.querySelector('.ps-stage');
     function el(id){return document.getElementById('ps-'+id)}
     var cards=el('room-cards'), start=el('start'), play=el('play'), prev=el('prev'), next=el('next'), sel=el('room'), fs=el('full'), bar=el('progress');
-    var list=[], cache={}, index=-1, ticket=0, timer=0, remaining=4650, started=0, playing=false, done=false, open=false, current=null, point=null;
+    var list=[], cache={}, index=-1, ticket=0, timer=0, remaining=3600, started=0, playing=false, done=false, open=false, current=null, point=null;
     var motion=matchMedia('(prefers-reduced-motion: reduce)');
+    var wide=matchMedia('(min-width: 900px)'), reference=el('reference');
+    function pair(){
+      var active=list[index];
+      if(!open||!wide.matches||!active){reference.hidden=true;return}
+      // Pair the room with its own property, never another listing.
+      var detail=list.find(function(v){return v.room&&v.src!==active.src});
+      var other=active.src===list[0].src?detail:list[0];
+      if(!other){reference.hidden=true;return}
+      var version=ticket;
+      load(other).then(function(base){
+        if(!open||version!==ticket||!wide.matches)return;
+        if(!base){reference.hidden=true;return}
+        var img=base.cloneNode();img.alt='';
+        var caption=document.createElement('figcaption');
+        caption.textContent=other.title+' · Concept';
+        reference.replaceChildren(img,caption);reference.hidden=false;
+      });
+    }
+    wide.addEventListener('change',pair);
     function controls(){
       play.textContent=playing?'Pause':done?'Replay':'Play';play.setAttribute('aria-pressed',String(playing));
       stage.classList.toggle('is-paused',!playing||document.hidden);
@@ -88,7 +107,10 @@
     }
     function load(s){
       if(!cache[s.src]){
-        var img=new Image();img.decoding='async';img.src=s.src;
+        var img=new Image();img.decoding='async';
+        if(/^(featured-)?estate-\d+/.test(s.src)&&innerWidth*devicePixelRatio<=1050){
+          img.src=s.src.replace(/-\d+/, '-1100');
+        }else img.src=s.src;
         cache[s.src]=img.decode().then(function(){return img},function(){delete cache[s.src];return null});
       }
       return cache[s.src];
@@ -109,11 +131,12 @@
         while(stage.children.length>1)stage.firstElementChild.remove();
         stage.append(img);void img.offsetWidth;img.classList.add('is-current');current=img;
         if(old){old.style.transform=getComputedStyle(old).transform;old.classList.replace('is-current','is-outgoing');setTimeout(function(){old.remove()},450)}
-        index=pos;done=false;remaining=4650;
+        index=pos;done=false;remaining=3600;
         sel.value=String(index);el('caption').textContent=s.title;el('note').textContent=s.note;
         el('count').textContent=(pos+1)+' / '+list.length+(s.render?' · Interior concept render':' · Concept property');
         bar.value=pos+1;bar.max=list.length;bar.setAttribute('aria-valuetext','Scene '+(pos+1)+' of '+list.length);
-        controls();arm();if(list[pos+1])load(list[pos+1]);
+        controls();arm();pair();
+        if(list[pos+1]&&!(navigator.connection&&navigator.connection.saveData))load(list[pos+1]);
       });
     }
     function exitFullscreen(){
@@ -122,7 +145,7 @@
     }
     function reset(){
       open=false;playing=false;done=false;index=-1;current=null;++ticket;halt(false);exitFullscreen();
-      root.hidden=true;intro.hidden=false;guide.hidden=!cards.childElementCount;stage.replaceChildren();el('caption').textContent='';el('count').textContent='';el('note').textContent='';cache={};
+      reference.replaceChildren();root.hidden=true;intro.hidden=false;guide.hidden=!cards.childElementCount;stage.replaceChildren();el('caption').textContent='';el('count').textContent='';el('note').textContent='';cache={};
     }
     function stop(restoreFocus){
       reset();actions.gallery(true);if(restoreFocus){start.focus({preventScroll:true});intro.scrollIntoView({block:'nearest'})}
@@ -185,3 +208,4 @@
     }};
   }};
 })();
+

@@ -60,3 +60,5 @@ body.tour-expanded{overflow:hidden}
 }
 @media(max-width:360px){.mast .brand{font-size:.7rem}.mast .brand small{font-size:.45rem}.tour-tools .button{font-size:.73rem}}
 @media(prefers-reduced-motion:reduce){.tour .tour-shot{animation:none!important;transition:none!important}}
+
+@media(prefers-reduced-motion:reduce){.tour.is-playing:not(.is-detail) .tour-shot.is-on,.tour.is-playing:not(.is-detail) .tour-shot:first-child.is-on{animation:none!important;transition:none!important}}

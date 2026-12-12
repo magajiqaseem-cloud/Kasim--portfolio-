@@ -3,7 +3,7 @@
  const root = document.querySelector('.tour');
  if (!root) return;
  const scenes = [
-  ['The private terminal','The full aircraft, seen from the apron.','Avanta X14 parked in the private terminal hangar'],
+  ['The private terminal','The full aircraft, seen from the apron.','Caelivaro X14 parked in the private terminal hangar'],
   ['Grand cabin','Ivory leather, walnut finishes and a clear aisle through the cabin.','Wide aisle and facing cream leather seats inside the concept aircraft'],
   ['Flight deck','Twin pilot seats and a concept avionics layout.','Two-seat cockpit with instrument displays at blue hour'],
   ['Executive seating','A facing arrangement for a quiet meeting in the air.','Ivory executive seats around a walnut meeting table'],

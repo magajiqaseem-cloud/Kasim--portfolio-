@@ -1,9 +1,9 @@
 'use strict';
 (() => {
  const models=[
-  ['s6','Avanta S6','Light jet',6,'2,000 nm','Club seating','A compact club cabin for short business trips.',3400],
-  ['g10','Avanta G10','Super-midsize jet',10,'3,500 nm','Club seats and galley','A longer cabin with a separate refreshment galley.',5900],
-  ['x14','Avanta X14','Ultra-long-range jet',14,'6,800 nm','Dining lounge and private suite','An overnight cabin with a private rest suite.',9800]
+  ['s6','Caelivaro S6','Light jet',6,'2,000 nm','Club seating','A compact club cabin for short business trips.',3400],
+  ['g10','Caelivaro G10','Super-midsize jet',10,'3,500 nm','Club seats and galley','A longer cabin with a separate refreshment galley.',5900],
+  ['x14','Caelivaro X14','Ultra-long-range jet',14,'6,800 nm','Dining lounge and private suite','An overnight cabin with a private rest suite.',9800]
  ];
  const ports=[['DXB','Dubai','United Arab Emirates'],['RUH','Riyadh','Saudi Arabia'],['KWI','Kuwait City','Kuwait'],['LTN','London','United Kingdom'],['LBG','Paris','France'],['TEB','New York area','United States'],['HKG','Hong Kong','China'],['PVG','Shanghai','China']];
  const el=id=>document.getElementById(id);

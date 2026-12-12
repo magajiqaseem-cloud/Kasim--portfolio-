@@ -97,7 +97,7 @@
 .film-bar small{color:#eed497;white-space:nowrap;letter-spacing:.08em}
 #novaryn-tour{padding-inline:0}
 #novaryn-tour>div:not(.nt-stage){margin-inline:max(5vw,16px)}
-.nt-stage{width:100%;border-inline:0;border-radius:0;max-height:min(72svh,820px)}
+.nt-stage{width:100%;border-inline:0;border-radius:0;max-height:clamp(260px,calc(100svh - 260px),820px)}
 .nt-stage img{transition:opacity .65s ease;object-fit:contain}
 .nt-stage img.outgoing{opacity:0;pointer-events:none}
 .nt-stage.is-moving img:not(.outgoing){animation:ntGlide 5s ease-in-out both}
@@ -193,8 +193,14 @@ byId('first').onchange=byId('second').onchange=compare;compare();
  });
  get('nt-category').textContent=p[1];get('nt-name').textContent=p[0];get('nt-description').textContent=p[2]+' · '+p[4];get('nt-count').textContent=(position+1)+' / '+order.length;get('nt-progress').style.width=((position+1)/order.length*100)+'%';Array.from(tabs.children).forEach((b,i)=>b.setAttribute('aria-pressed',String(i===position)));stage.classList.remove('is-moving');if(playing&&!reduce.matches){void stage.offsetWidth;stage.classList.add('is-moving')}}
  function stop(){clearInterval(timer);timer=null;playing=false;play.textContent='Play tour';stage.classList.remove('is-moving')}
- function start(){film.pause();if(position===order.length-1)position=0;playing=true;play.textContent='Pause tour';show(position);timer=setInterval(()=>{if(position===order.length-1){stop();return}show(position+1)},5000)}
- function manual(i){stop();show(i)}
+ function frameProduct(){
+   const bounds=stage.getBoundingClientRect();
+   if(bounds.top<0 || bounds.bottom>innerHeight){
+     stage.scrollIntoView({block:'start',behavior:reduce.matches?'instant':'smooth'});
+   }
+ }
+ function start(){film.pause();frameProduct();if(position===order.length-1)position=0;playing=true;play.textContent='Pause tour';show(position);timer=setInterval(()=>{if(position===order.length-1){stop();return}show(position+1)},5000)}
+ function manual(i){stop();show(i);frameProduct()}
  order.forEach((index,i)=>{const b=document.createElement('button');b.type='button';b.className='button';b.textContent=products[index][1];b.addEventListener('click',()=>manual(i));tabs.appendChild(b)});
  play.addEventListener('click',()=>playing?stop():start());get('nt-prev').addEventListener('click',()=>manual(position-1));get('nt-next').addEventListener('click',()=>manual(position+1));
  stage.addEventListener('keydown',e=>{if(e.key==='ArrowRight'||e.key==='ArrowLeft'){e.preventDefault();manual(position+(e.key==='ArrowRight'?1:-1))}});

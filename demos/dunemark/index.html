@@ -245,6 +245,38 @@ footer a{color:var(--signal)}
 <link rel="stylesheet" href="../polish.css">
 <link rel="stylesheet" href="cinematic.css">
 <script src="cinematic.js" defer></script>
+<style>
+/* Flagship operations tour: independent of the original film and tracker. */
+.hero h1{font-weight:800!important;letter-spacing:-.045em}
+.hero .wrap{max-width:1440px}
+.hero:before{background:linear-gradient(90deg,#03141de8 0%,#03141db0 35%,#03141d12 100%),linear-gradient(0deg,#061c26b0,transparent 50%)}
+#global-operations{background:#061c26;color:#fff;padding:clamp(56px,7vw,112px) 0 0;overflow:hidden}
+.ops-intro{display:flex;justify-content:space-between;align-items:end;gap:24px;flex-wrap:wrap;margin-bottom:28px}
+.ops-intro .head{margin:0;max-width:740px}.ops-intro .head h2{font-weight:800;color:#fff}.ops-intro .head p{color:#bacbd2}.ops-intro .eyebrow{color:var(--signal)}
+.ops-stage{position:relative;isolation:isolate;min-height:clamp(400px,57vw,760px);display:flex;align-items:end;background:#102e3a;overflow:hidden;touch-action:pan-y}
+.ops-visual{position:absolute;inset:0;overflow:hidden;z-index:-2}
+.ops-photo{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center;opacity:0;transform:scale(1.015);transition:opacity .65s ease,transform 4.7s linear}
+.ops-photo.is-active{opacity:1;transform:scale(1.075)}
+.ops-stage:after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,#03141dc9,transparent 85%),linear-gradient(0deg,#03141df5,transparent 68%);pointer-events:none}
+.ops-content{width:100%;max-width:1440px;margin:auto auto 0;padding:clamp(26px,5vw,72px);position:relative}
+.ops-kicker{color:#ffe3a1;font-weight:700;letter-spacing:.18em;font-size:12px;text-transform:uppercase}
+.ops-content h3{font-size:clamp(38px,6.2vw,92px);line-height:.98;letter-spacing:-.045em;margin:16px 0;font-weight:800;max-width:850px;text-wrap:balance}
+.ops-content p{max-width:540px;color:#e6eef1;font-size:clamp(16px,2vw,20px);margin:0 0 25px}
+.ops-controls{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.ops-controls button,.ops-tab{font:600 14px var(--f);min-height:48px;border:1px solid #ffffff55;background:#061c26c9;color:#fff;cursor:pointer;border-radius:4px;padding:10px 16px}
+.ops-controls button:hover,.ops-tab:hover{border-color:#e4bf67}
+.ops-controls button:disabled{opacity:.65;cursor:default}
+.ops-controls button:focus-visible,.ops-tab:focus-visible{outline:3px solid #ffe3a1;outline-offset:3px}
+.ops-index{margin-left:auto;color:#fff;font-variant-numeric:tabular-nums;font-size:15px;letter-spacing:.09em}
+.ops-tabs{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:1px;background:#ffffff26;padding:1px 0}
+.ops-tab{text-align:left;border:0;border-radius:0;background:#102e3a;min-height:74px;line-height:1.3;padding:15px clamp(12px,2vw,26px)}
+.ops-tab span{display:block;color:#e4bf67;font-size:11px;margin-bottom:6px;letter-spacing:.12em}
+.ops-tab[aria-pressed=true]{background:#e4bf67;color:#061c26;box-shadow:inset 0 4px #fff1c6}.ops-tab[aria-pressed=true] span{color:#061c26}
+.ops-note{padding:16px 20px;text-align:center;color:#b3c4cc;font-size:12px;margin:0}
+.dm-film-frame video{width:min(100%,440px);max-height:78vh;object-fit:contain}
+@media(max-width:760px){.hero:before{background:linear-gradient(90deg,#03141db5,#03141d28),linear-gradient(0deg,#03141de8,transparent 75%)}.ops-stage{min-height:clamp(440px,125vw,620px)}.ops-tabs{grid-template-columns:repeat(3,minmax(0,1fr))}.ops-tab{font-size:12px;min-height:64px}.ops-content{padding:28px 20px}.ops-controls button{padding:10px 12px}.ops-index{margin-left:0}.dm-film-frame video{width:min(100%,420px);max-height:75vh}}
+@media(prefers-reduced-motion:reduce){.ops-photo{transition:none!important;transform:none!important}}
+</style>
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -260,7 +292,7 @@ footer a{color:var(--signal)}
       <ul>
         <li><a href="#services">Services</a></li>
         <li><a href="#network">Global routes</a></li><li><a href="#tracking">Tracking demo</a></li>
-        <li><a href="#cinematic-scenes">Cinematic scenes</a></li><li><a href="#film">Concept film</a></li>
+        <li><a href="#global-operations">Operations tour</a></li><li><a href="#cinematic-scenes">Film chapters</a></li><li><a href="#film">Concept film</a></li>
         <li><a href="#industries">Industries</a></li>
         <li><a href="#quote">Contact</a></li>
       </ul>
@@ -282,11 +314,11 @@ footer a{color:var(--signal)}
   </div>
   <div class="wrap">
     <div>
-      <p class="eyebrow">DUNEMARK / SHIPPING &amp; LOGISTICS</p><h1><span>Across oceans.</span><span>Beyond borders.</span></h1>
+      <p class="eyebrow">DUNEMARK / SHIPPING &amp; LOGISTICS</p><h1><span>Connecting continents.</span><span>Delivering possibilities.</span></h1>
       <p class="lead">An integrated journey for your cargo. Ocean, air and road freight connected through Dubai to the world.</p>
       <div class="actions">
         <a class="btn btn-signal" href="#quote">Explore a freight quote</a>
-        <a class="btn btn-ghost" href="#tracking">Try demo tracking</a><a class="btn btn-ghost" href="#cinematic-scenes">Explore cinematic scenes</a>
+        <a class="btn btn-ghost" href="#tracking">Try demo tracking</a><a class="btn btn-ghost" href="#global-operations">Explore global operations</a>
       </div>
       <dl class="facts" aria-label="At a glance">
         <div><dt>Based in</dt><dd>Deira, Dubai</dd></div>
@@ -299,6 +331,22 @@ footer a{color:var(--signal)}
   </div>
 </section>
 
+<section id="global-operations" aria-labelledby="ops-heading">
+<div class="wrap ops-intro"><div class="head"><p class="eyebrow">DUNEMARK / THE WORLD IN MOTION</p><h2 id="ops-heading">Explore our global operations.</h2><p>Six connected logistics capabilities, one seamless journey. Experience the concept automatically, or choose a service to explore.</p></div><a class="btn btn-signal" href="#quote">Explore a freight quote</a></div>
+<div class="ops-stage" id="ops-stage" role="region" aria-label="Cinematic operations tour">
+<div class="ops-visual"><img class="ops-photo is-active" src="assets/ocean.webp" srcset="assets/ocean-mobile.webp 800w, assets/ocean.webp 1600w" sizes="100vw" alt="Container vessel at sea" loading="lazy" decoding="async">
+<img class="ops-photo" data-src="assets/photo-3-card.webp" alt="Aircraft wing above the clouds" aria-hidden="true" decoding="async">
+<img class="ops-photo" data-src="assets/photo-0.webp" data-srcset="assets/photo-0-mobile.webp 800w, assets/photo-0.webp 1600w" sizes="100vw" alt="Container ship beside port cranes" aria-hidden="true" decoding="async">
+<img class="ops-photo" data-src="assets/photo-4-card.webp" alt="Freight truck on a mountain highway" aria-hidden="true" decoding="async">
+<img class="ops-photo" data-src="assets/photo-5-card.webp" alt="Warehouse fulfillment aisles" aria-hidden="true" decoding="async">
+<img class="ops-photo" data-src="assets/photo-1.webp" data-srcset="assets/photo-1-mobile.webp 800w, assets/photo-1.webp 1600w" sizes="100vw" alt="Aerial container terminal" aria-hidden="true" decoding="async"></div>
+<div class="ops-content"><div class="ops-kicker">GLOBAL OPERATIONS / CONCEPT TOUR</div><h3 id="ops-title">Ocean freight</h3><p id="ops-description">Containerized shipping connecting major trade corridors.</p><div class="ops-controls"><button type="button" id="ops-prev" aria-label="Previous operation">←</button><button type="button" id="ops-pause" aria-pressed="false">Pause tour</button><button type="button" id="ops-next" aria-label="Next operation">→</button><span class="ops-index" id="ops-index">01 / 06</span></div></div>
+</div><div class="ops-tabs" role="group" aria-label="Choose a logistics operation"><button class="ops-tab" type="button" data-ops="0" data-title="Ocean freight" data-description="Containerized shipping connecting major trade corridors." aria-pressed="true"><span>01 / SERVICE</span>Ocean freight</button>
+<button class="ops-tab" type="button" data-ops="1" data-title="Air freight" data-description="Time-sensitive cargo and coordinated air transport." aria-pressed="false"><span>02 / SERVICE</span>Air freight</button>
+<button class="ops-tab" type="button" data-ops="2" data-title="Port operations" data-description="Container handling and multimodal transfers at international terminals." aria-pressed="false"><span>03 / SERVICE</span>Port operations</button>
+<button class="ops-tab" type="button" data-ops="3" data-title="Road transportation" data-description="Regional delivery and cross-border trucking across the GCC." aria-pressed="false"><span>04 / SERVICE</span>Road transportation</button>
+<button class="ops-tab" type="button" data-ops="4" data-title="Warehousing &amp; fulfillment" data-description="Storage, inventory and coordinated cargo fulfillment." aria-pressed="false"><span>05 / SERVICE</span>Warehousing &amp; fulfillment</button>
+<button class="ops-tab" type="button" data-ops="5" data-title="Smart logistics" data-description="Connected planning and supply-chain visibility from origin to destination." aria-pressed="false"><span>06 / SERVICE</span>Smart logistics</button></div><p class="ops-note">Illustrative photography and concept services, not live operations. Swipe or select a service. <a href="#cinematic-scenes">Watch the original film chapters.</a></p></section>
 <section class="band tracking-band" id="tracking"><div class="wrap tracking-layout"><div class="head"><p class="eyebrow">CLARITY AT EVERY STAGE</p><h2>A journey you<br>can follow.</h2><p>Explore three simulated shipments: ocean freight to Rotterdam, air cargo to London, and road transport to Riyadh.</p><p class="demo-callout">Select a sample tracking number to see its route, milestones and illustrative delivery status. All dates and shipment details are fictional.</p></div>    <div class="tracker" id="tracking-card" aria-labelledby="trk-title">
       <div class="tracker-head"><h2 id="trk-title">Shipment visibility</h2><small>SIMULATED DATA</small></div>
       <p class="simulation-note">Interactive demonstration only. No live carrier or shipment system is connected.</p><form class="track-form" id="trackForm" novalidate>
@@ -583,5 +631,38 @@ label(-1);
 })();
 </script>
 
+
+<script>
+(function(){
+var root=document.getElementById('global-operations'),stage=document.getElementById('ops-stage');
+if(!root||!stage)return;
+var photos=Array.from(root.querySelectorAll('.ops-photo')),tabs=Array.from(root.querySelectorAll('.ops-tab'));
+var pause=document.getElementById('ops-pause'),reduce=matchMedia('(prefers-reduced-motion: reduce)');
+var current=0,wanted=0,seq=0,timer=null,paused=reduce.matches,visible=false,start=null;
+function stop(){clearTimeout(timer);timer=null;}
+function schedule(){stop();if(!paused&&!reduce.matches&&visible&&!document.hidden)timer=setTimeout(function(){show(wanted+1,false)},4000);}
+function sync(){pause.textContent=reduce.matches?'Reduced motion enabled':paused?'Resume tour':'Pause tour';pause.disabled=reduce.matches;pause.setAttribute('aria-pressed',String(paused||reduce.matches));schedule();}
+async function show(next,manual){
+stop();if(manual)paused=true;
+var target=(next+photos.length)%photos.length;wanted=target;var token=++seq,img=photos[target];
+if(!img.getAttribute('src')){if(img.dataset.srcset)img.srcset=img.dataset.srcset;img.src=img.dataset.src;}
+try{if(img.decode)await img.decode();}catch(e){if(token===seq){wanted=current;sync();}return;}
+if(token!==seq)return;
+photos.forEach(function(p,i){p.classList.toggle('is-active',i===target);p.setAttribute('aria-hidden',String(i!==target));});
+tabs.forEach(function(t,i){t.setAttribute('aria-pressed',String(i===target));});
+current=target;document.getElementById('ops-title').textContent=tabs[target].dataset.title;document.getElementById('ops-description').textContent=tabs[target].dataset.description;document.getElementById('ops-index').textContent=String(target+1).padStart(2,'0')+' / 06';sync();
+}
+tabs.forEach(function(t,i){t.addEventListener('click',function(){show(i,true)})});
+document.getElementById('ops-prev').addEventListener('click',function(){show(wanted-1,true)});
+document.getElementById('ops-next').addEventListener('click',function(){show(wanted+1,true)});
+pause.addEventListener('click',function(){paused=!paused;sync()});
+stage.addEventListener('touchstart',function(e){if(e.target.closest('button'))return;start={x:e.changedTouches[0].clientX,y:e.changedTouches[0].clientY}}, {passive:true});
+stage.addEventListener('touchcancel',function(){start=null});
+stage.addEventListener('touchend',function(e){if(!start)return;var dx=e.changedTouches[0].clientX-start.x,dy=e.changedTouches[0].clientY-start.y;start=null;if(Math.abs(dx)>55&&Math.abs(dx)>Math.abs(dy)*1.4)show(wanted+(dx<0?1:-1),true)}, {passive:true});
+document.addEventListener('visibilitychange',sync);reduce.addEventListener('change',function(){paused=reduce.matches;sync()});
+if('IntersectionObserver' in window)new IntersectionObserver(function(entries){visible=entries[0].isIntersecting;sync()},{threshold:.25}).observe(stage);else visible=true;
+sync();
+})();
+</script>
 </body>
 </html>

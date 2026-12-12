@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="en" dir="ltr"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>SAVORÉA | International Dining • A KEDG Hospitality Concept</title>
+<meta name="description" content="SAVORÉA is a fictional intercontinental dining concept from Kasim Elite Digital Global, with a cinematic restaurant tour, interactive menu and simulated dining and hospitality tools.">
+<meta name="theme-color" content="#080808"><link rel="icon" href="mark.svg" type="image/svg+xml">
+<link rel="preload" as="image" href="assets/hero.webp">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="site.css?v=editorial"><link rel="stylesheet" href="menu.css?v=editorial"><link rel="stylesheet" href="ops.css">
+<script src="site.js?v=editorial" defer></script><script src="menu-l10n.js" defer></script><script src="menu.js?v=editorial" defer></script><script src="ops.js?v=editorial" defer></script></head>
+<body><a class="skip" href="#main" data-t="skip">Skip to content</a>
+<header class="mast">
+ <a class="brand" href="#top"><img src="mark.svg" alt="" width="42" height="42"><span>SAVORÉA<small data-t="brandline">International dining</small></span></a>
+ <nav aria-label="Primary"><a href="#menu" data-t="menu">Menu</a><a href="#tour" data-t="tour">Tour</a><a href="#concierge" data-t="concierge">Concierge</a><a href="#events" data-t="events">Events</a></nav>
+ <div class="mast-end">
+  <details class="mobile-nav"><summary data-t="browseNav">Explore</summary><nav aria-label="Mobile navigation"><a href="#menu" data-t="menu">Menu</a><a href="#tour" data-t="tour">Tour</a><a href="#concierge" data-t="concierge">Concierge</a><a href="#events" data-t="events">Events</a></nav></details><label class="sr" for="lang" data-t="language">Language</label><select id="lang"><option value="en">EN</option><option value="ar" lang="ar">العربية</option><option value="zh" lang="zh">中文</option><option value="fr" lang="fr">FR</option><option value="es" lang="es">ES</option></select><a class="button gold" href="#reserve" data-t="reserveShort">Reserve</a></div>
+</header>
+<main id="main">
+<section class="hero" id="top" aria-labelledby="hero-title">
+ <img src="assets/hero.webp" width="1680" height="945" alt="" fetchpriority="high">
+ <div class="hero-copy">
+  <p class="kicker" data-t="collection">KEDG global collection · No. 12</p>
+  <h1 id="hero-title"><span data-t="line1">Exceptional Flavours.</span><em data-t="line2">Extraordinary Experiences.</em></h1>
+  <p class="hero-tag" data-t="tag">The World at One Table.</p>
+  <div class="hero-actions"><a class="button gold" href="#menu" data-t="menuCTA">Explore Our Menu</a><a class="button ghost" href="#reserve" data-t="reserveCTA">Reserve Your Table</a></div>
+  <div class="hero-links"><a href="#tour" data-t="tourCTA">Take a Restaurant Tour</a><a href="#signature" data-t="signatureCTA">Discover Our Signature Dishes</a></div>
+ </div>
+</section>
+<div class="concept-strip" data-t="conceptStrip">Fictional dining concept · Generated imagery · Simulated service</div><div class="passport"><span data-t="passport1">Seven culinary collections</span><span data-t="passport2">A ten-scene dining tour</span><span data-t="passport3">One international table</span></div>
+<section class="section signature" id="signature" aria-labelledby="sig-title">
+ <header class="section-head wrap"><div><p class="kicker" data-t="sigK">01 / The signature table</p><h2 id="sig-title" data-t="sigTitle">A tasting journey across continents.</h2></div><p data-t="sigIntro">Follow the smoke of suya, the fragrance of kabsa and the bright citrus of ceviche. Eight plates, each with a story of its own.</p></header>
+ <div id="sig-stage" class="sig-stage wrap">
+  <button class="sig-image" type="button" data-sv-action="details" data-sv-id="jollof"><img src="assets/dish-jollof.webp" width="640" height="640" alt="Nigerian jollof rice" decoding="async" loading="lazy"></button>
+  <div class="sig-copy"><p class="kicker" id="sig-region">01 / 08 · Africa</p><h3 id="sig-name">Nigerian Jollof Rice</h3><p id="sig-story">Smoky party-style rice, slow-cooked in a roasted tomato and red pepper base.</p><button class="button ghost" type="button" data-sv-action="details" data-sv-id="jollof" id="sig-view">View dish</button><div id="sig-tabs" class="sig-tabs"></div></div>
+ </div>
+</section>
+<section id="tour" class="tour-section" aria-labelledby="tour-title">
+ <header class="section-head wrap"><div><p class="kicker" data-t="tourK">02 / The dining rooms</p><h2 id="tour-title" data-t="tourHeading">An evening at SAVORÉA.</h2></div><p data-t="tourIntro">From the first welcome to the last light on the terrace. Swipe, choose a room or let the tour unfold.</p></header>
+ <div class="tour-stage" id="tour-stage" aria-label="Restaurant tour">
+  <img class="tour-img is-on" src="assets/tour-01.webp" width="960" height="600" alt="" decoding="async" loading="lazy"><img class="tour-img" width="960" height="600" alt="" decoding="async">
+  <div class="tour-caption"><p class="kicker" id="tour-count">01 / 10</p><h3 id="tour-name">Grand entrance</h3></div>
+ </div>
+ <div class="wrap tour-ui">
+  <div class="tour-tools"><button id="tour-prev" type="button" aria-label="Previous room" data-a="prev">‹</button><button id="tour-play" type="button" class="button gold" data-t="play">Play tour</button><button id="tour-next" type="button" aria-label="Next room" data-a="next">›</button><progress id="tour-progress" aria-label="Tour progress" max="10" value="1"></progress></div>
+  <div id="tour-scenes" class="tour-scenes"></div>
+ </div>
+ <details class="film wrap"><summary data-t="filmTitle">Watch the SAVORÉA short</summary><video controls playsinline preload="none" poster="assets/hero.webp" width="854" height="480" aria-label="SAVORÉA cinematic short"><source src="assets/film.mp4" type="video/mp4"></video><p data-t="filmNote">A silent cinematic short made from original concept imagery, not footage of a real restaurant.</p></details>
+</section>
+<section id="menu" class="sv-food" aria-labelledby="sv-menu-h">
+ <header class="sv-fhead"><p class="sv-kicker" data-sv="menuK">THE MENU · SEVEN COLLECTIONS</p><h2 id="sv-menu-h" data-sv="menuH">A table without borders.</h2><p data-sv="menuP">Find a familiar favourite or discover something new. This is an illustrative menu, not a real ordering service.</p></header>
+ <div class="sv-controls">
+  <label><span data-sv="search">Search dishes</span><input id="sv-search" type="search" autocomplete="off" maxlength="80" placeholder="Dish, ingredient or cuisine"></label>
+  <label><span data-sv="diet">Dietary preference</span><select id="sv-diet"></select></label>
+  <label><span data-sv="currency">Display currency</span><select id="sv-currency" aria-describedby="sv-rate"><option>USD</option><option>GBP</option><option>EUR</option><option>AED</option><option>SAR</option><option>KWD</option><option>NGN</option></select></label>
+ </div>
+ <p id="sv-rate" class="sv-note" data-sv="rate">Illustrative prices and fixed demo exchange rates. No payments.</p>
+ <div id="sv-categories" class="sv-tabs" role="group" aria-label="Cuisines"></div>
+ <div class="sv-menu-layout">
+  <div><p id="sv-menu-status" class="sv-note" role="status"></p><div id="sv-dishes" class="sv-dishes"></div></div>
+  <aside id="sv-cart" class="sv-cart" aria-labelledby="sv-cart-h">
+   <h3 id="sv-cart-h" data-sv="cart">Your tasting cart</h3>
+   <ul id="sv-cart-items" class="sv-cart-items"></ul>
+   <p class="sv-total"><span data-sv="total">Illustrative total</span> <output id="sv-total" aria-live="polite"></output></p>
+   <button id="sv-prepare" class="sv-btn sv-gold" type="button" data-sv="order">Prepare sample order</button>
+   <p id="sv-order-result" role="status" class="sv-note"></p>
+  </aside>
+ </div>
+ <p class="sv-note" data-sv="safety">Ingredients and allergens are illustrative only. Cross-contact is not assessed. Halal-friendly indicates a suggested recipe, not certification or verified sourcing.</p>
+ <dialog id="sv-dish-dialog" class="sv-dialog" aria-labelledby="sv-dish-name">
+  <div class="sv-dialog-inner"><button type="button" id="sv-dismiss" class="sv-btn" data-sv="close">Close</button><div id="sv-dish-details"></div></div>
+ </dialog>
+</section>
+<section id="concierge" class="sv-food sv-concierge" aria-labelledby="sv-concierge-h">
+ <header class="sv-fhead"><p class="sv-kicker" data-sv="conK">THE TASTING STUDIO · SIMULATED</p><h2 id="sv-concierge-h">SAVORÉA Concierge</h2><p data-sv="conP">Tell us what you enjoy. Our rule-based demo suggests a tasting selection without sending your answers anywhere.</p></header>
+ <div class="sv-concierge-layout">
+  <form id="sv-concierge-form" class="sv-cart">
+   <div class="sv-controls sv-pref">
+    <label><span data-sv="cuisine">Cuisine</span><select id="sv-prefer-cuisine"></select></label>
+    <label><span data-sv="diet">Dietary preference</span><select id="sv-prefer-diet"></select></label>
+    <label><span id="sv-budget-label">Budget per guest (USD)</span><input type="number" id="sv-budget" min="1" max="10000000" value="70" step="1" required inputmode="decimal"></label>
+    <label><span data-sv="guests">Guests</span><input type="number" id="sv-guests" min="1" max="40" value="2" step="1" required inputmode="numeric"></label>
+    <label><span data-sv="occasion">Occasion</span><select id="sv-occasion"></select></label>
+    <label><span data-sv="ingredient">Favourite ingredient</span><input id="sv-ingredient" type="text" autocomplete="off" maxlength="60" placeholder="For example, mango"></label>
+   </div>
+   <div class="sv-checks">
+    <label><input id="sv-sweet" type="checkbox" checked> <span data-sv="wantDessert">Include dessert</span></label>
+    <label><input id="sv-sip" type="checkbox"> <span data-sv="wantDrink">Include a drink</span></label>
+   </div>
+   <button class="sv-btn sv-gold" data-sv="recommend">Recommend a tasting</button>
+  </form>
+  <div class="sv-conversation" role="log" aria-live="polite" aria-label="Concierge recommendations" id="sv-conversation"></div>
+ </div>
+</section>
+
+<section id="reserve" class="so" aria-labelledby="so-res-title"><div class="so-head"><p class="so-kicker" data-so="rK">04 / TABLE RESERVATIONS</p><h2 id="so-res-title" data-so="rTitle">Your table awaits.</h2><p data-so="rIntro">Picture your evening in the grand hall, on the terrace, or in a private dining suite. These are sample tables, not live availability.</p></div>
+<div class="so-split"><form id="so-res" class="so-card so-form"><h3 data-so="rForm">Plan your visit</h3><div class="so-fields">
+<label><span data-so="date">Date</span><input id="so-date" type="date" required></label><label><span data-so="time">Time</span><select id="so-time" required><option>17:30</option><option>18:00</option><option>18:30</option><option selected>19:00</option><option>19:30</option><option>20:00</option><option>20:30</option><option>21:00</option><option>21:30</option><option>22:00</option></select></label>
+<label><span data-so="guests">Guests</span><input id="so-guests" type="number" min="1" max="12" value="2" step="1" required inputmode="numeric"></label><label><span data-so="area">Dining area</span><select id="so-area"><option data-so="main" value="main">Grand hall</option><option data-so="terrace" value="terrace">Terrace</option><option data-so="vip" value="vip">Private suites</option></select></label>
+<label><span data-so="occasion">Occasion</span><select id="so-occasion"><option data-so="ordinary" value="ordinary">Dinner</option><option data-so="birthday" value="birthday">Birthday</option><option data-so="anniversary" value="anniversary">Anniversary</option><option data-so="corporate" value="corporate">Corporate dinner</option></select></label><label class="so-check"><input type="checkbox" id="so-vip"><span data-so="vipPref">Request VIP service</span></label>
+<label class="so-wide"><span data-so="diet">Dietary requests (optional)</span><textarea id="so-diet" rows="2" maxlength="180"></textarea></label></div>
+<button type="submit" class="so-btn" data-so="rSubmit">Preview reservation</button><p class="so-note" data-so="local">Simulation only. Nothing is sent, booked or charged.</p><div class="so-status" id="so-res-status" role="status" aria-live="polite"></div></form>
+<div class="so-card so-floor"><p class="so-kicker" data-so="layoutK">THE FLOOR PLAN</p><h3 data-so="layout">Choose a sample table</h3><p class="so-note" data-so="layoutHelp">Tables are filtered by dining area and party size. Pick an available table to add it to your preview.</p><p class="so-floor-heading" id="so-zone"></p><div class="so-map" id="so-map" role="group" aria-label="Sample dining floor plan"></div><div class="so-legend"><span data-so="available">Available</span><span data-so="unavailable">Unavailable</span><span data-so="selected">Selected</span></div><p class="so-note" id="so-map-note" aria-live="polite"></p></div></div></section>
+<section id="events" class="so" aria-labelledby="so-e-title"><div class="so-head"><p class="so-kicker" data-so="eK">05 / PRIVATE EVENTS &amp; CATERING</p><h2 id="so-e-title" data-so="eTitle">An occasion of your own.</h2><p data-so="eIntro">From a grand reception to a quiet chef’s dinner, make the space yours.</p></div>
+<div class="so-events" id="so-event-types" aria-label="Event types"></div>
+<form id="so-event-form" class="so-card so-form so-event-form"><h3 data-so="eForm">Try an event enquiry</h3><div class="so-fields"><label><span data-so="eType">Event type</span><select id="so-kind" required></select></label><label><span data-so="date">Date</span><input id="so-event-date" type="date" required></label><label><span data-so="guests">Guests</span><input id="so-event-guests" type="number" min="2" max="320" value="30" step="1" inputmode="numeric" required></label><label><span data-so="eDetail">Service notes (optional)</span><input id="so-event-detail" type="text" maxlength="140"></label></div>
+<button class="so-btn" type="submit" data-so="eSubmit">Preview event enquiry</button><p class="so-note" data-so="local">Simulation only. Nothing is sent, booked or charged.</p><div id="so-event-status" class="so-status" role="status" aria-live="polite"></div></form></section>
+
+</main>
+<footer class="site-footer"><div class="wrap foot-grid"><div><a class="brand" href="#top"><img src="mark.svg" width="42" height="42" alt=""><span>SAVORÉA</span></a><p data-t="disclaimer">Fictional hospitality portfolio concept. All dishes, images, prices, reservations, event enquiries and operational data are illustrative. No payments, orders or reservations are processed.</p></div><div><p data-t="attribution">Designed and Developed by Kasim Elite Digital Global.</p><a href="https://www.kasimempire.com/" data-t="kedg">Explore KEDG</a> · <a href="mailto:hello@kasimempire.com">hello@kasimempire.com</a><br><a href="operations.html" data-t="studio">Operations</a></div></div></footer>
+</body></html>

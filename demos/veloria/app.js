@@ -92,8 +92,9 @@ function gallery(list,tour=false){
   $('#number').textContent=String(pos+1).padStart(2,'0')+' / '+list.length
   $('#title').textContent=t(list[pos])
   if(playing&&pos===list.length-1)run(false)
+  else if(playing){const next=new Image();next.src=list[pos+1]+'.webp'}
  }
- function run(on){playing=on;clearInterval(timer);stage.classList.toggle('moving',on);play.textContent=on?'Ⅱ':'▷';play.ariaLabel=t(on?'pause':'play');if(on)timer=setInterval(()=>{if(!document.hidden)frame(1)},3800)}
+ function run(on){playing=on;clearInterval(timer);stage.classList.toggle('moving',on);play.innerHTML=on?'<svg width="16" height="18" fill="currentColor"><path d="M2 1h4v16H2zM10 1h4v16h-4z"/></svg>':'▷';play.ariaLabel=t(on?'pause':'play');if(on)timer=setInterval(()=>{if(!document.hidden)frame(1)},3800)}
  function move(n){run(false);frame(n)}
  $('#prev').onclick=()=>move(-1);$('#next').onclick=()=>move(1)
  play.onclick=()=>{if(!playing&&pos===list.length-1)frame(1);run(!playing)}

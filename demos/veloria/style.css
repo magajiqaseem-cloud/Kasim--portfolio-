@@ -2,7 +2,7 @@
 *{box-sizing:border-box}html{scroll-behavior:smooth;--ink:#101719;--cream:#faf7ef;--gold:#e7c58f;--serif:Grand,Georgia,serif}
 body{margin:0;color:var(--ink);background:var(--cream);font:15px/1.6 Arial,sans-serif}
 a,button,select,input{color:inherit;cursor:pointer;background:none;border:0;text-decoration:none;font:inherit;padding:0}
-button,a{transition:.25s}button:hover,a:hover{opacity:.8}
+button,a{transition:background .25s,opacity .25s,color .25s}button:hover,a:hover{opacity:.8}
 :focus-visible{outline:3px solid #ca8d38;outline-offset:4px}
 h1,h2,h3,p{margin:0}h1,h2,h3{font:400 1em/1.08 var(--serif)}
 h2{font-size:clamp(41px,5vw,90px);margin:14px 0 32px}h3{font-size:clamp(28px,2.4vw,48px);margin:20px 0 9px}
@@ -64,8 +64,8 @@ dialog::backdrop{background:#02070bea}body:has(dialog[open]){overflow:hidden}
 .layer{display:flex;position:absolute;inset:0;animation:fade .8s both;gap:3px;direction:ltr}
 .layer img{object-fit:cover;min-width:0;width:100%;flex:1}
 .layer:not(.paired) img{object-fit:contain}
-.moving .layer img{animation:push 4.8s ease-in-out both}
-.moving .layer img+img{animation-direction:reverse;clip-path:inset(0)}
+.paired img{animation:push 4.8s ease-in-out both}
+.paired img+img{animation-direction:reverse;clip-path:inset(0)}
 .caption{padding:18px 5%}.caption h2,.caption:is(h2){font-size:34px;margin:0}
 video{width:100%;max-height:78dvh;display:block}
 @keyframes fade{from{opacity:0}}
@@ -100,3 +100,15 @@ header{padding:18px 4%}.brand{font-size:15px;gap:4px}.brand small{font-size:6px}
 }
 @media(max-width:380px){.brand img,.foot b{display:none}.actions{gap:6px}.brand{font-size:13px}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
+.gold{white-space:nowrap}
+@media(max-width:620px){
+.brand{font:14px Grand,serif;letter-spacing:.045em}.brand img{width:26px}.brand small{letter-spacing:.28em}
+header{padding-inline:3%}.actions{gap:8px}.language select{width:44px}.gold{padding:10px 7px;font-size:9px}
+}
+@media(max-width:360px){.brand img{display:none}.brand{font-size:12px}.actions{gap:5px}.gold{font-size:8px}.language select{width:40px}}
+.disclosure{margin:-10px 0 24px;font-size:14px;color:#615343}
+.stage .layer img{animation-play-state:paused}
+.moving .layer img{animation-play-state:running}
+#tour,.intro h1{text-shadow:0 2px 14px #07101c66}
+@media(max-width:849px){.layer:not(.paired){background:var(--ink)}.stage:has(.layer:not(.paired)){height:min(66dvh,66vw)}}

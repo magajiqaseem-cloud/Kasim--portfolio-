@@ -128,3 +128,12 @@ dialog{padding:48px 20px 18px}
 }
 @media(max-aspect-ratio:1/1){#film img{object-fit:contain;height:78%}.bar{padding-top:30px}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+.phoneGuide{display:none}
+footer h2 a:not(.primary){text-decoration:none}
+footer h2 a:hover{color:#84e7d6}
+@media(max-width:700px){
+.guide{display:none}
+.phoneGuide{display:flex;margin:20px auto 0;width:90%}
+aside button{min-width:0;overflow-wrap:anywhere;padding-inline-end:2px}
+.cards span{overflow-wrap:anywhere}
+}

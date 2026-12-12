@@ -100,11 +100,11 @@ function render(){
  <div class="copy" aria-live="polite"></div>
  <div class="slides" dir="ltr">${btn('left',44,'prev','only')}${btn('right',43,'next','only')}<strong>01</strong><div class="line"></div>03</div>
  <span class="demo">KEDG · ${t(71)}</span></section>
- <aside>${['doctors','book','video','portal'].map((a,i)=>`<button data-act="${a}">${icon(['doctor','date','video','user'][i])}${t([2,5,10,4][i])}${icon('next')}</button>`).join('')}</aside>
+ <aside>${['doctors','book','video','portal'].map((a,i)=>`<button data-act="${a}">${icon(['doctor','date','video','user'][i])}${t([2,5,10,4][i])}${icon('next')}</button>`).join('')}</aside>${btn("guide",60,"ai","primary phoneGuide")}
  <section class="section" id="care"><div class="tag">${t(12)}</div><h2>${t(11)}</h2><p>${t(38)}</p>
  <div class="cards">${photos.map((src,i)=>`<button data-act="detail" data-i="${i}"><img loading="lazy" src="${src}.webp" alt=""><span>${t(i+13)}${icon('next')}</span></button>`).join('')}</div></section>
  <section id="travel"><img loading="lazy" src="8.webp" alt=""><div><div class="tag">${t(3)}</div><h2>${t(33)}</h2><ol>${[34,35,36].map(i=>'<li>'+t(i)+'</li>').join('')}</ol>${btn('travel',37,'globe','primary')}</div></section></main>
- <footer><h2>${t(40)}</h2><p>${t(74)}</p><div class="row"><a class="primary" href="mailto:hello@kasimempire.com?subject=Vitanova%20inspired%20website%20request">${t(39)}</a><a href="mailto:hello@kasimempire.com?subject=Discuss%20a%20healthcare%20website">hello@kasimempire.com</a></div><p>${t(41)} <a href="https://kasimempire.com">Kasim Elite Digital Global ↗</a></p>${t(38)}</footer>
+ <footer><h2><a href="mailto:hello@kasimempire.com?subject=Discuss%20a%20healthcare%20project">${t(40)}</a></h2><p>${t(74)}</p><div class="row"><a class="primary" href="mailto:hello@kasimempire.com?subject=Vitanova%20inspired%20website%20request">${t(39)}</a><a href="mailto:hello@kasimempire.com?subject=Discuss%20a%20healthcare%20website">hello@kasimempire.com</a></div><p>${t(41)} <a href="https://kasimempire.com">Kasim Elite Digital Global ↗</a></p>${t(38)}</footer>
  ${btn('guide',60,'ai','only guide')}`
  hero(0)
 }
@@ -166,7 +166,7 @@ async function show(n){
  const frame=new Image();frame.src=scene+'.webp';frame.alt=''
  await frame.decode().catch(()=>{})
  if(version!==id||!dialog.open)return
- const old=$('#film img');if(old){old.classList.remove('on');setTimeout(()=>old.remove(),850)}
+ const old=$('#film img.on');if(old){old.classList.remove('on');setTimeout(()=>old.remove(),850)}
  $('#film').append(frame);frame.getBoundingClientRect();frame.classList.add('on')
  $('#count').textContent=(scene+1)+' / 10';$('#title').textContent=t(23+scene)
  if(scene<9)new Image().src=(scene+1)+'.webp'

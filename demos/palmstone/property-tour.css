@@ -15,7 +15,7 @@
 .ps-top strong{flex:1 1 170px;line-height:1.25}
 .ps-stage{position:relative;isolation:isolate;aspect-ratio:16/9;overflow:hidden;background:#101915;touch-action:pan-y pinch-zoom}
 .ps-stage img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .42s ease;transform-origin:var(--px,50%) var(--py,50%)}
-.ps-stage img.is-current{opacity:1;z-index:1;animation:ps-drift 4.65s ease-in-out both}
+.ps-stage img.is-current{opacity:1;z-index:1;animation:ps-drift 3.6s ease-in-out both}
 .ps-stage img.is-outgoing{opacity:1;z-index:0}
 .ps-stage.is-paused img{animation-play-state:paused}
 @keyframes ps-drift{0%{transform:scale(var(--from,1))}54%{transform:scale(var(--to,1.045))}100%{transform:scale(var(--from,1))}}
@@ -57,4 +57,25 @@
 @media(max-width:560px){
   .ps-room-cards{grid-template-columns:repeat(2,minmax(0,1fr))}
   .ps-tour:fullscreen .ps-stage,#dlg.ps-expanded .ps-stage{width:min(100%,calc((100dvh - 220px)*var(--ps-ratio,1.7778)))}
+}
+
+/* Buyer search and paired property views */
+.search form>div{min-width:0}
+.search input[type=range]{width:100%;margin:0}
+@media(min-width:961px){.search form{grid-template-columns:auto 1.3fr 1fr .7fr 1fr 1fr}}
+@media(min-width:521px) and (max-width:960px){.search form>div:first-child,.search form>div:last-child{grid-column:auto}}
+#ps-reference{display:none;margin:0;position:relative;overflow:hidden}
+.ps-pair{background:#101915}
+@media(min-width:900px){
+  #dlg:has(.ps-tour:not([hidden])){width:min(1500px,calc(100% - 36px))}
+  .ps-pair:has(#ps-reference:not([hidden])){display:grid;grid-template-columns:1fr 1fr;gap:2px;align-items:center}
+  #ps-reference:not([hidden]){display:block}
+  #ps-reference img{display:block;width:100%;height:auto;max-height:55dvh;object-fit:contain}
+  #ps-reference figcaption{position:absolute;bottom:12px;left:14px;background:#15221eee;color:#f7f1e6;padding:7px 14px;font-size:.8rem;border-left:2px solid #d1b679}
+  .ps-pair .ps-stage{max-height:55dvh;width:100%}
+  .ps-tour:fullscreen .ps-pair .ps-stage,#dlg.ps-expanded .ps-pair .ps-stage{width:100%}
+}
+.ps-tour:fullscreen .ps-pair,#dlg.ps-expanded .ps-pair{display:flex;justify-content:center;align-items:center}
+@media(min-width:900px){
+ .ps-tour:fullscreen .ps-pair:has(#ps-reference:not([hidden])),#dlg.ps-expanded .ps-pair:has(#ps-reference:not([hidden])){display:grid}
 }

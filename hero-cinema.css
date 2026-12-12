@@ -102,7 +102,7 @@
 .cine-seg.is-on i::after{transform:scaleX(1)}
 .cine-pause{flex:0 0 36px;width:36px;height:36px;border-radius:50%;border:1px solid rgba(212,175,55,.5);background:rgba(5,5,5,.6);cursor:pointer;display:grid;place-items:center}
 .cine-pause span{display:block;width:10px;height:12px;border-left:3px solid #E2BE52;border-right:3px solid #E2BE52}
-.cine-pause[aria-pressed="true"] span{width:0;height:0;border:0;border-left:11px solid #E2BE52;border-top:7px solid transparent;border-bottom:7px solid transparent;margin-left:3px}
+.cine-pause[aria-label="Play the showcase"] span{width:0;height:0;border:0;border-left:11px solid #E2BE52;border-top:7px solid transparent;border-bottom:7px solid transparent;margin-left:3px}
 .cine-note{margin:10px 0 0;font-size:12.5px;line-height:1.5;color:rgba(255,255,255,.55)}
 .no-motion .cine-pause,.cine:not(.is-auto) .cine-pause{display:none}
 
@@ -188,7 +188,7 @@
 .cine-seg:focus-visible,.cine-pause:focus-visible{outline:2px solid #D4AF37;outline-offset:2px}
 @media(max-width:460px){.cine-segs{grid-template-columns:repeat(3,minmax(0,1fr))}}
 
-/* The five projects share a wide stage with room for the whole image. */
+/* The projects share a wide stage with room for the whole image. */
 .hero{background:#050505}
 .hero > .cave{opacity:.25}
 .hero .hero-grid{display:grid;grid-template-columns:minmax(0,1fr);gap:clamp(20px,3vw,46px)}
@@ -207,7 +207,7 @@
 .cine-title{max-width:15ch;font-size:clamp(26px,4.3vw,64px);line-height:1}
 .cine-link{min-height:44px}
 .cine-controls{padding:10px 0;align-items:stretch}
-.cine-segs{grid-template-columns:repeat(5,minmax(0,1fr))}
+.cine-segs{grid-template-columns:repeat(3,minmax(0,1fr))}
 .cine-seg{text-align:left;min-width:0;padding:10px 10px 16px;background:#10131b;font-size:clamp(.72rem,1.3vw,1rem);overflow-wrap:anywhere}
 .cine-seg i{inset:auto 9px 7px}
 .cine-pause{min-width:44px;min-height:44px}

@@ -83,11 +83,11 @@
 .nt-stage{position:relative;display:grid;place-items:center;aspect-ratio:16/9;max-height:620px;background:radial-gradient(ellipse,#183967,#061024 65%,#03060d);border:1px solid #3a4961;border-radius:16px;overflow:hidden;touch-action:pan-y}
 .nt-stage img{width:100%;height:100%;min-height:0;min-width:0;position:absolute;inset:0;object-fit:contain;transform-origin:center;filter:brightness(1.12);opacity:1}
 
-@keyframes ntGlide{0%{transform:scale(1)}50%{transform:scale(1.055)}100%{transform:scale(1)}}
+@keyframes ntGlide{0%{transform:scale(1)}50%{transform:scale(var(--peak,1.045))}100%{transform:scale(1)}}
 .nt-info{display:flex;justify-content:space-between;gap:16px;align-items:center;margin:18px 0}.nt-info h3{margin:0;font-size:clamp(22px,4vw,38px);line-height:1.1}.nt-count{white-space:nowrap;color:#eed497}
 .nt-controls,.nt-tabs{display:flex;gap:8px;flex-wrap:wrap;align-items:center}.nt-controls button,.nt-tabs button{min-height:44px}.nt-tabs{margin-top:16px}.nt-tabs button[aria-pressed=true]{background:#eed497;color:#16140e;border-color:transparent}
 .nt-progress{height:3px;margin-top:18px;background:#30415e;border-radius:3px;overflow:hidden}.nt-progress span{display:block;height:100%;background:#eed497;transition:width .3s}
-@media(max-width:600px){.nt-stage{aspect-ratio:4/3}.nt-head{display:block}.nt-tabs button{font-size:12px;padding:8px 12px}.nt-controls button{flex:1}.nt-info{align-items:start}}
+@media(max-width:600px){.nt-stage{aspect-ratio:1/1.08}.nt-head{display:block}.nt-tabs button{font-size:12px;padding:8px 12px}.nt-controls button{flex:1}.nt-info{align-items:start}}
 @media(prefers-reduced-motion:reduce){.nt-stage img{animation:none!important;transform:none!important}.nt-progress span{transition:none}}
 
 
@@ -97,8 +97,26 @@
 .film-bar small{color:#eed497;white-space:nowrap;letter-spacing:.08em}
 #novaryn-tour{padding-inline:0}
 #novaryn-tour>div:not(.nt-stage){margin-inline:max(5vw,16px)}
-.nt-stage{width:100%;border-inline:0;border-radius:0;max-height:clamp(260px,calc(100svh - 260px),820px)}
-.nt-stage img{transition:opacity .65s ease;object-fit:contain}
+.nt-stage{width:100%;border-inline:0;border-radius:0;max-height:clamp(260px,calc(100svh - 210px),820px)}
+/* Frame the subject inside each portrait without stretching the product. */
+.nt-stage{
+ container-type:size;
+ background:radial-gradient(ellipse at 50% 83%,#143473 0%,transparent 51%),
+ radial-gradient(ellipse at 54% 34%,#082269,#020d2a 52%,#01071a 90%);
+}
+.nt-stage img{
+ inset:0;margin:auto;max-width:none;
+ width:var(--frame,100%);object-fit:cover;object-position:50% var(--focus);
+ filter:brightness(1.2) saturate(1.06);
+ transition:opacity .65s ease;
+ -webkit-mask-image:linear-gradient(90deg,transparent,#000 var(--fade),#000 calc(100% - var(--fade)),transparent);
+ mask-image:linear-gradient(90deg,transparent,#000 var(--fade),#000 calc(100% - var(--fade)),transparent);
+}
+.nt-stage img:nth-of-type(1){--frame:min(98cqw,97cqh);--focus:58%;--fade:1%;--peak:1.02}
+.nt-stage img:nth-of-type(2){--frame:min(100cqw,59cqh);--focus:49%;--fade:17%}
+.nt-stage img:nth-of-type(3){--frame:min(100cqw,122cqh);--focus:55%;--fade:2%;--peak:1.027}
+.nt-stage img:nth-of-type(4){--frame:min(100cqw,62cqh);--focus:54%;--fade:9%}
+.nt-stage img:nth-of-type(5){--frame:min(100cqw,72cqh);--focus:54%;--fade:6%}
 .nt-stage img.outgoing{opacity:0;pointer-events:none}
 .nt-stage.is-moving img:not(.outgoing){animation:ntGlide var(--interval) ease-in-out both}
 @media(prefers-reduced-motion:reduce){.nt-stage img{transition:none}}

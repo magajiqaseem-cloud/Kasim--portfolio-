@@ -102,7 +102,7 @@
 .cine-seg.is-on i::after{transform:scaleX(1)}
 .cine-pause{flex:0 0 36px;width:36px;height:36px;border-radius:50%;border:1px solid rgba(212,175,55,.5);background:rgba(5,5,5,.6);cursor:pointer;display:grid;place-items:center}
 .cine-pause span{display:block;width:10px;height:12px;border-left:3px solid #E2BE52;border-right:3px solid #E2BE52}
-.cine-pause[aria-pressed="true"] span{width:0;height:0;border:0;border-left:11px solid #E2BE52;border-top:7px solid transparent;border-bottom:7px solid transparent;margin-left:3px}
+.cine-pause[aria-label="Play the showcase"] span{width:0;height:0;border:0;border-left:11px solid #E2BE52;border-top:7px solid transparent;border-bottom:7px solid transparent;margin-left:3px}
 .cine-note{margin:10px 0 0;font-size:12.5px;line-height:1.5;color:rgba(255,255,255,.55)}
 .no-motion .cine-pause,.cine:not(.is-auto) .cine-pause{display:none}
 

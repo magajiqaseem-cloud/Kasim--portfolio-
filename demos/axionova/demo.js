@@ -21,6 +21,13 @@ function draw(t){
   if(canvas.width!==w||canvas.height!==h){canvas.width=w;canvas.height=h}
   ctx.clearRect(0,0,w,h);
   ctx.globalCompositeOperation='lighter';
+  for(let i=1;i<=85;i++){
+    const x=(.5+.5*Math.sin(i*325.7))*w;
+    const y=(.5+.5*Math.cos(i*152.4))*h;
+    if(w>700&&x<w*.44)continue;
+    ctx.fillStyle='rgba(142,201,255,'+(.35+.27*Math.sin(t/1300+i))+')';
+    ctx.fillRect(x,y,1.5,1.5);
+  }
   for(let j=0;j<18;j++){
     const start=w*(w>700?.38:0);
     const y=x=>h*(.52+.23*Math.sin(x/w*7+j*.08+t/4800)+.009*j);
@@ -46,16 +53,16 @@ const scenes=[
  ['Enterprise command center','See sales, service and workflow alerts together so a team lead can decide what needs attention first.',0],
  ['Business automation','Route routine requests automatically and send exceptions to a person for review.',1],
  ['AI customer service','Give agents a draft reply and the context they need to resolve a customer’s question.',2],
- ['Sales and lead management','Assign new enquiries to the right salesperson and set a follow-up date.',0,'Enquiry received|CRM record created|Follow-up assigned'],
+ ['Sales and lead management','Assign new enquiries to the right salesperson and set a follow-up date.',4],
  ['Predictive analytics','Compare projected demand with available capacity before planning the next shift.',3],
- ['Document processing','Extract key invoice fields and ask a reviewer to confirm any uncertain matches.',1,'Invoice · Sample 028|Supplier matched|Amount needs review'],
- ['Cybersecurity monitoring','Bring unusual account activity to the attention of the security team.',0,'Access activity|Unusual sign-in|Analyst review'],
- ['Financial technology','Match payments to invoices and highlight transactions that need reconciliation.',3,'Payments · Sample batch|48 matched|2 awaiting review'],
- ['Workflow orchestration','Coordinate approvals across teams while keeping a record of each handoff.',2,'Support request|Operations approval|Customer update'],
- ['Digital transformation','Start with one measurable pilot. Expand only when the results justify the next step.',4]
+ ['Document processing','Extract key invoice fields and ask a reviewer to confirm any uncertain matches.',5],
+ ['Cybersecurity monitoring','Bring unusual account activity to the attention of the security team.',6],
+ ['Financial technology','Match payments to invoices and highlight transactions that need reconciliation.',7],
+ ['Workflow orchestration','Coordinate approvals across teams while keeping a record of each handoff.',8],
+ ['Digital transformation','Start with one measurable pilot. Expand only when the results justify the next step.',9]
 ];
 const slide=document.querySelector('.frame img');
-const asset=n=>n===4?'core.webp':'scene'+n+'.webp';
+const asset=n=>'scene'+n+'.webp';
 let current=0,paused=reduced,inView=false,timer;
 function controls(id,labels,select){
   const buttons=labels.map((label,i)=>{
@@ -68,7 +75,15 @@ function controls(id,labels,select){
   return n=>buttons.forEach((b,i)=>b.setAttribute('aria-pressed',i===n));
 }
 const mark=controls('ticks',scenes.map(()=>''),show);
-Array.from($('ticks').children).forEach((b,i)=>b.setAttribute('aria-label',scenes[i][0]));
+Array.from($('ticks').children).forEach((b,i)=>{
+  b.setAttribute('aria-label',scenes[i][0]);
+  b.title=scenes[i][0];
+  const pic=new Image();
+  pic.alt='';
+  pic.loading='lazy';
+  pic.src=asset(scenes[i][2]);
+  b.append(pic);
+});
 function schedule(){
   clearTimeout(timer);
   $('play').textContent=paused?'Resume':'Pause';
@@ -79,14 +94,22 @@ function schedule(){
 }
 function show(n){
   current=(n+10)%10;
-  const [title,description,img,steps]=scenes[current];
+  const [title,description,img]=scenes[current];
   $('count').textContent=String(current+1).padStart(2,'0')+' / 10';
   $('topic').textContent=title;
   $('caption').textContent=description;
-  $('visual').innerHTML=steps?steps.split('|').map(s=>'<span>'+s+'</span>').join(''):'';
+  const prior=slide.currentSrc;
+  if(prior&&!reduced){
+    const film=$('film');
+    film.style.backgroundImage='url("'+prior+'")';
+    film.getAnimations().forEach(a=>a.cancel());
+    film.animate([{opacity:1},{opacity:0}],{duration:660,easing:'ease-in-out'});
+  }
+  slide.style.objectPosition=img===4?'50% 10%':'center';
   slide.src=asset(img);
   slide.getAnimations().forEach(a=>a.currentTime=0);
-  if(!reduced)document.querySelector('.frame').animate([{opacity:.64},{opacity:1}],{duration:500});
+  const thumb=$('ticks').children[current];
+  if(thumb)$('ticks').scrollTo({left:thumb.offsetLeft-($('ticks').clientWidth-thumb.offsetWidth)/2,behavior:reduced?'instant':'smooth'});
   mark(current);schedule();
 }
 $('prev').onclick=()=>show(current-1);
@@ -99,7 +122,7 @@ $('tour').onkeydown=e=>{
 let touch;
 $('tour').ontouchstart=e=>touch=e.touches[0];
 $('tour').ontouchend=e=>{
-  if(!touch)return;
+  if(!touch||$('ticks').contains(e.target))return;
   const dx=e.changedTouches[0].clientX-touch.clientX;
   if(Math.abs(dx)>45&&Math.abs(dx)>Math.abs(e.changedTouches[0].clientY-touch.clientY)*1.4)show(current-Math.sign(dx));
   touch=null;
@@ -131,6 +154,25 @@ const reports=[
 const fmt=n=>n.toLocaleString('en-US',{maximumFractionDigits:2});
 let tab=0;
 const activate=controls('tabs',reports.map(a=>a[0]),i=>{tab=i;dashboard()});
+function plotSeries(data){
+  const high=Math.max(...data);
+  const points=data.map((v,i)=>[(i+.5)*100/data.length,96-v/high*87]);
+  const path='M'+points.map(p=>p.join(',')).join(' L');
+  $('graph').innerHTML='<svg preserveAspectRatio="none" viewBox="0 0 100 100" width="100%" height="100%" aria-hidden="true"><defs><linearGradient id="fade" x2="0" y2="1"><stop stop-color="#16c7ff" stop-opacity=".45"/><stop offset="1" stop-color="#7950ff" stop-opacity=".02"/></linearGradient></defs><path d="'+path+' V100 H'+points[0][0]+'Z" fill="url(#fade)"/><path d="'+path+'" fill="none" stroke="#5cdcff" stroke-width="2.4" stroke-linejoin="round" vector-effect="non-scaling-stroke"/></svg>';
+  const cells=data.map((v,i)=>{
+    const b=document.createElement('button');
+    const text='Day '+(i+1)+' · '+(tab===0?'$':'')+fmt(v);
+    b.setAttribute('aria-label',text);
+    b.style.setProperty('--y',points[i][1]+'%');
+    b.onpointerenter=b.onfocus=b.onclick=()=>{
+      $('point').textContent=text;
+      cells.forEach(c=>c.classList.toggle('selected',c===b));
+    };
+    return b;
+  });
+  $('chart').replaceChildren(...cells);
+  cells[cells.length-1].click();
+}
 function dashboard(){
   activate(tab);
   const long=$('period').selectedIndex;
@@ -141,7 +183,7 @@ function dashboard(){
   const values=[[total,long?3750:954,series(1).reduce((a,b)=>a+b)],[total,Math.round(total*.42),Math.round(total*.09)],[total,Math.floor(total*.92),total-Math.floor(total*.92)],[total,Math.round(total*.8),Math.round(total*.05)]][tab];
   $('metrics').innerHTML=labels.map((s,i)=>'<div><small>'+s+'</small><strong>'+(!tab&&!i?'$':'')+fmt(values[i])+'</strong></div>').join('');
   $('chartTitle').textContent=labels[0]+' per day';
-  $('chart').innerHTML=daily.map((v,i)=>'<i role="img" aria-label="Day '+(i+1)+', '+fmt(v)+'" title="Day '+(i+1)+' · '+fmt(v)+'" style="height:'+v/Math.max(...daily)*100+'%"></i>').join('');
+  plotSeries(daily);
   $('health').innerHTML=['CRM sync','Support queue','Document workflow'].map((s,i)=>'<div>'+s+'<span>'+['Online','Active',tab===3?'Review':'Running'][i]+'</span></div>').join('');
   $('report').textContent=name+' report · '+notes[long];
 }
@@ -196,6 +238,23 @@ $('ask').onsubmit=e=>{
   $('query').value='';
 };
 
+const samples=[
+  ['“Can I view the blue coupé in Dubai on Friday?”',
+   'A new dealership enquiry arrives from the website.',
+   'The assistant identifies a viewing request for Friday in Dubai.',
+   'The CRM assigns the enquiry to the showroom team. Availability needs confirmation.',
+   '“We can check Friday’s availability for the blue coupé. Would you prefer morning or afternoon?”'],
+  ['“My shipment is still in transit. Can you confirm the new arrival time?”',
+   'A shipping enquiry arrives in the support inbox.',
+   'The assistant identifies an arrival time request with no tracking reference.',
+   'The support team receives a draft asking for the tracking number.',
+   'The report records one shipment enquiry awaiting a reference. No delivery date was promised.'],
+  ['Invoice AX-104 · 12 items at $80 each · Total shown $980',
+   'A sample invoice is queued for review.',
+   'The line items total $960. The invoice is $20 higher.',
+   'The invoice goes to a reviewer to check for shipping charges or a billing error.',
+   'The report flags a $20 discrepancy. Payment remains on hold for review.']
+];
 let interval;
 function build(){
   clearInterval(interval);
@@ -206,6 +265,8 @@ function build(){
     [route+' · documents','AI assistant · extract','Staff approval','Business analytics']
   ];
   $('nodes').innerHTML=paths[$('process').selectedIndex].map((s,i)=>'<div><small>0'+(i+1)+(i<3?' →':'')+'</small>'+s+'</div>').join('');
+  $('source').textContent=samples[$('process').selectedIndex][0];
+  $('outcome').textContent='Run the simulation to see how this request moves through the team.';
   $('result').textContent='Ready to simulate';
 }
 $('process').onchange=$('channel').onchange=build;
@@ -216,13 +277,14 @@ $('run').onclick=()=>{
   const advance=()=>{
     const node=$('nodes').children[step++];
     node.classList.add('active');
+    $('outcome').textContent=samples[$('process').selectedIndex][step];
     $('result').textContent='Processing '+node.lastChild.textContent;
     if(step===4){
       clearInterval(interval);
       $('result').textContent='Simulation complete · No data sent';
     }
   };
-  interval=setInterval(advance,reduced?1:900);
+  interval=setInterval(advance,reduced?1:3300);
   advance();
 };
 function calculate(){
@@ -232,9 +294,18 @@ function calculate(){
   }
   const [people,hours,cost,share]=Array.from($('inputs').elements,x=>x.valueAsNumber);
   const annual=people*hours*52*share/100;
-  const money=n=>n.toLocaleString('en-US',{style:'currency',currency:'USD'});
+  const money=n=>n.toLocaleString('en-US',{style:'currency',currency:$('currency').value});
   $('savings').innerHTML=['Hours saved / month','Hours saved / year','Potential savings / month','Potential savings / year'].map((s,i)=>'<div><small>'+s+'</small><strong>'+[fmt(annual/12),fmt(annual),money(annual*cost/12),money(annual*cost)][i]+'</strong></div>').join('');
 }
+$('currency').onchange=()=>{
+  $('unit').textContent=$('currency').value;
+  calculate();
+};
+$('shareEstimate').onclick=e=>{
+  if(!$('inputs').reportValidity()){e.preventDefault();return}
+  $('include').hidden=false;
+  $('include').firstElementChild.checked=true;
+};
 $('inputs').oninput=calculate;
 $('inputs').onsubmit=e=>e.preventDefault();
 calculate();
@@ -256,7 +327,13 @@ $('brief').onsubmit=e=>{
   e.preventDefault();
   const [kind,name,email,details]=Array.from(e.target.elements,x=>x.value.trim());
   if(!name||!details){$('notice').textContent='Include your name and project details.';return}
-  const body=encodeURIComponent(['Hello KEDG,',kind,name,email,details].join('\n\n'));
+  const lines=['Hello KEDG,',kind,name,email,details];
+  if($('include').firstElementChild.checked){
+    if(!$('inputs').checkValidity()){$('notice').textContent='Correct the calculator inputs or remove the estimate.';return}
+    const [people,hours,rate,share]=Array.from($('inputs').elements,x=>x.value);
+    lines.push('Illustrative estimate for '+people+' employees, '+hours+' weekly hours each at '+rate+' '+$('currency').value+' per hour, '+share+'% automated. Estimated annual time value before costs '+$('savings').querySelectorAll('strong')[3].textContent+'.');
+  }
+  const body=encodeURIComponent(lines.join('\n\n'));
   $('notice').textContent='Send the draft in your app. If it does not open, email hello@kasimempire.com.';
   if(e.submitter?.value==='wa')window.open('https://wa.me/2347033255503?text='+body,'_blank','noopener,noreferrer');
   else location.href='mailto:hello@kasimempire.com?subject='+encodeURIComponent('Enterprise AI | '+kind)+'&body='+body;

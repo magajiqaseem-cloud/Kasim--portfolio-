@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>AXIONOVA AI | Enterprise automation concept by KEDG</title>
+<meta name="description" content="Explore AI workflows for sales, support and operations. Try a simulated command center and estimate the value of time saved with KEDG.">
+<meta name="robots" content="noindex">
+<link rel="preload" as="font" href="manrope.woff2" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="style.css">
+<script defer src="demo.js"></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header>
+<a class="logo" href="#main"><svg viewBox="0 0 50 44" width="44" aria-hidden="true"><defs><linearGradient id="ice" x2="1" y2=".6"><stop stop-color="#80faff"/><stop offset=".48" stop-color="#00bfff"/><stop offset="1" stop-color="#7950ff"/></linearGradient></defs><path fill="url(#ice)" d="M1 41 24 1l24 40H37L24 18 11 41zm15 0 9-16 5 9-4 7z"/></svg>AXIONOVA <b>AI</b></a>
+<button id="menu" aria-expanded="false" aria-controls="nav">Menu</button>
+<nav id="nav"><a class="mobile" href="#contact">Request a Consultation</a><a href="#solutions">Solutions</a><a href="#center">Command Center</a><a href="#industries">Industries</a><a href="#roi">ROI Calculator</a></nav>
+<a class="btn outline" href="#contact">Request a Consultation <svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M2 14 14 2M3 2h11v11" stroke="currentColor" fill="none" stroke-width="1.7"/></svg></a>
+</header>
+<main id="main">
+<div class="hero">
+<div class="art"><img src="core.webp" fetchpriority="high" width="1536" height="1024" alt=""><div class="orbit" aria-hidden="true"></div><canvas aria-hidden="true"></canvas></div>
+<div class="intro">
+<div class="label"><i></i> Intelligence Beyond Limits</div>
+<h1>Transforming<br>Intelligence Into<br><em>Business Power.</em></h1>
+<p>Turn enquiries into sales opportunities, automate routine tasks and see your operations in one place.</p>
+<div class="row"><a class="btn" href="#solutions">Explore AI Solutions <span>→</span></a><a class="btn glass" href="#tour"><svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="9" fill="none" stroke="currentColor"/><path d="M8 6.5v7l6-3.5z" fill="currentColor"/></svg>Take a Tour</a></div>
+</div>
+<button id="motion" aria-label="Pause background motion"></button>
+</div>
+<div class="rail">
+<a href="#center"><svg viewBox="0 0 24 24"><path d="M2 3h20v15H2zM8 22h8M12 18v4M6 13V9m6 4V6m6 7v-3"/></svg>Experience Live Demo</a>
+<a href="#assistant"><svg viewBox="0 0 24 24"><path d="M3 4h18v14H9l-6 4zM7 9h10M7 13h6"/></svg>AI Assistant</a>
+<a href="#workflow"><svg viewBox="0 0 24 24"><path d="M2 2h7v7H2zM15 15h7v7h-7zM9 5h9v6m-3-3 3 3 3-3M15 19H6v-6"/></svg>Workflow Builder</a>
+<a href="#roi"><svg viewBox="0 0 24 24"><path d="M2 3v18h20M5 16l6-7 4 3 7-9M15 3h7v7"/></svg>ROI Calculator</a>
+</div>
+<section id="tour" aria-label="Cinematic tour" tabindex="0">
+<div class="frame"><div id="film"></div><img loading="lazy" src="scene0.webp" alt=""></div>
+<div class="story"><div class="label">Take a Tour　 /　 <span id="count"></span></div>
+<h2 id="topic"></h2><p id="caption"></p>
+<div class="row"><button id="prev" aria-label="Previous scene">←</button><button id="play">Pause</button><button id="next" aria-label="Next scene">→</button></div>
+</div><div id="ticks" aria-label="Tour chapters"></div>
+</section>
+<section id="solutions"><div class="label">AI Solutions</div><h2>What slows your team down?</h2><div class="row" id="categories"></div><div class="grid" id="services"></div></section>
+<section id="center"><div class="label">Interactive demo　 /　 Simulated data</div><h2>Command Center</h2>
+<div class="panel"><div class="row"><div class="row" id="tabs"></div><select id="period" aria-label="Reporting period"><option>Last 7 days</option><option>Last 30 days</option></select></div>
+<div id="metrics" class="grid"></div><div class="duo"><div><strong id="chartTitle"></strong><output id="point"></output><div id="plot"><div id="graph"></div><div id="chart"></div></div><small>Daily sample data · Select a point to inspect</small></div><div><strong>System health</strong><div id="health"></div></div></div>
+<p id="report"></p></div></section>
+<section id="assistant" class="duo"><div><div class="label">Simulated AI assistant</div><h2>Ask about your business.</h2><p>Try a question or pick a topic. This rule-based demo runs in your browser. Keep personal and confidential information out of the chat.</p><a href="#contact">Talk to KEDG →</a></div>
+<div class="panel"><select aria-label="Assistant language" id="lang"><option value="en">English</option><option value="ar">العربية</option><option value="fr">Français</option><option value="zh">中文</option></select><div id="chat"><div id="log" role="log"></div><div class="row" id="prompts"></div><form id="ask" class="row"><input id="query" aria-label="Question" required maxlength="240"><button class="btn" aria-label="Send question">↑</button></form></div></div></section>
+<section id="workflow"><div class="label">Workflow Builder　 /　 Simulation</div><h2>Follow a task from start to finish.</h2>
+<p>Choose a process and a channel. No accounts are connected or messages sent.</p>
+<div class="row"><select aria-label="Workflow" id="process"><option>Sales follow-up</option><option>Customer support</option><option>Document review</option></select><select id="channel" aria-label="Channel"><option>Gmail</option><option>WhatsApp</option></select><button class="btn" id="run">Run simulation →</button></div>
+<div id="nodes"></div><div class="case"><div><small>Example input</small><p id="source"></p></div><div><small>Simulation output</small><p id="outcome"></p></div></div><p id="result" role="status"></p></section>
+<section id="roi"><div class="label">Automation ROI calculator</div><h2>How much time could you save?</h2><div class="duo"><div><label class="currency">Currency <select id="currency"><option>USD</option><option>GBP</option><option>EUR</option><option>AED</option><option>SAR</option><option>KWD</option><option>NGN</option><option>CNY</option><option>CAD</option><option>INR</option><option>ZAR</option></select></label><small>Enter local costs. Changing currency keeps your numbers unchanged.</small><form id="inputs" class="grid">
+<label>Employees<input type="number" required min="1" max="1000000" value="12"></label>
+<label>Repetitive hours per person per week<input type="number" required min="0" max="168" step="any" value="5"></label>
+<label>Hourly cost (<span id="unit">USD</span>)<input type="number" required min="0" max="100000" step="any" value="25"></label>
+<label>Work automated (%)<input type="number" required min="0" max="100" step="any" value="60"></label></form></div>
+<div class="grid panel" id="savings" aria-live="polite"></div></div>
+<p>Estimate based on 52 weeks per year and 12 equal months. Hours saved equal employees × weekly hours × automated share × weeks. Potential savings value that time at your hourly cost. Actual cash savings depend on how you use the time. Setup and running costs are excluded.</p><a class="btn glass" id="shareEstimate" href="#contact">Discuss this estimate →</a></section>
+<section id="industries"><div class="label">Industries</div><h2>Where AI fits in your field.</h2><div id="fields" class="grid"></div></section>
+<section class="duo"><h2>Common questions</h2><div>
+<details><summary>Which task should we automate first?</summary><p>Start with one frequent, predictable task such as assigning incoming enquiries. Record time and errors before a small pilot and compare the results.</p></details>
+<details><summary>Can we use our existing systems?</summary><p>KEDG can review your tools, permissions and available APIs before proposing a connection. All integrations on this page are simulated.</p></details>
+<details><summary>What does a project cost?</summary><p>Pricing depends on volume, integration access and review requirements. Share a short brief for a scoped estimate.</p></details>
+<details><summary>What happens to my data?</summary><p>The demo processes your inputs locally in this tab. Your email or WhatsApp app handles drafts under its own privacy terms. Send only business details you are comfortable sharing with KEDG.</p></details>
+</div></section>
+<section id="contact" class="duo"><div><div class="label">Work with KEDG</div><h2>Plan your first pilot.</h2><p>Tell us what your team does today and what you’d like to change. For a consultation, include a preferred time and time zone.</p><a href="mailto:hello@kasimempire.com">hello@kasimempire.com</a></div>
+<form class="panel" id="brief"><label>Enquiry type<select><option>Request a consultation</option><option>Request a custom AI solution</option><option>Submit project requirements</option></select></label>
+<label>Name and company<input required maxlength="90" autocomplete="organization"></label>
+<label>Business email<input type="email" autocomplete="email" required maxlength="120"></label>
+<label>Project details<textarea required maxlength="800" rows="4"></textarea></label>
+<label id="include" hidden><input type="checkbox"> Include my calculator estimate</label><small>Review and send in your chosen app. No appointment is booked automatically. Please omit confidential data.</small>
+<div class="row"><button class="btn">Draft email →</button><button value="wa">WhatsApp →</button></div><p role="status" id="notice"></p></form></section>
+</main>
+<footer>AXIONOVA AI · Working name for a fictional KEDG concept. AI-generated imagery and simulated tools. <a href="https://kasimempire.com/">Kasim Elite Digital Global →</a></footer>
+</body></html>

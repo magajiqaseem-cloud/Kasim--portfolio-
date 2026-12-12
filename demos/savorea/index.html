@@ -7,8 +7,8 @@
 <link rel="preload" as="image" href="assets/hero.webp">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="site.css?v=editorial"><link rel="stylesheet" href="menu.css?v=editorial"><link rel="stylesheet" href="ops.css">
-<script src="site.js?v=editorial" defer></script><script src="menu-l10n.js" defer></script><script src="menu.js?v=editorial" defer></script><script src="ops.js?v=editorial" defer></script></head>
+<link rel="stylesheet" href="site.css?v=supper2"><link rel="stylesheet" href="menu.css?v=supper2"><link rel="stylesheet" href="ops.css">
+<script src="site.js?v=supper2" defer></script><script src="menu-l10n.js" defer></script><script src="menu.js?v=supper2" defer></script><script src="ops.js?v=supper2" defer></script></head>
 <body><a class="skip" href="#main" data-t="skip">Skip to content</a>
 <header class="mast">
  <a class="brand" href="#top"><img src="mark.svg" alt="" width="42" height="42"><span>SAVORÉA<small data-t="brandline">International dining</small></span></a>
@@ -23,26 +23,28 @@
   <p class="kicker" data-t="collection">KEDG global collection · No. 12</p>
   <h1 id="hero-title"><span data-t="line1">Exceptional Flavours.</span><em data-t="line2">Extraordinary Experiences.</em></h1>
   <p class="hero-tag" data-t="tag">The World at One Table.</p>
-  <div class="hero-actions"><a class="button gold" href="#menu" data-t="menuCTA">Explore Our Menu</a><a class="button ghost" href="#reserve" data-t="reserveCTA">Reserve Your Table</a></div>
-  <div class="hero-links"><a href="#tour" data-t="tourCTA">Take a Restaurant Tour</a><a href="#signature" data-t="signatureCTA">Discover Our Signature Dishes</a></div>
+  <div class="hero-actions"><a class="button tour-link" href="#tour" data-t="tourCTA">Take a Tour</a><a class="button gold" href="#menu" data-t="menuCTA">Explore Our Menu</a><a class="button ghost" href="#reserve" data-t="reserveCTA">Reserve Your Table</a></div>
+  <div class="hero-links"><a href="#signature" data-t="signatureCTA">Discover Our Signature Dishes</a></div>
  </div>
 </section>
 <div class="concept-strip" data-t="conceptStrip">Fictional dining concept · Generated imagery · Simulated service</div><div class="passport"><span data-t="passport1">Seven culinary collections</span><span data-t="passport2">A ten-scene dining tour</span><span data-t="passport3">One international table</span></div>
 <section class="section signature" id="signature" aria-labelledby="sig-title">
- <header class="section-head wrap"><div><p class="kicker" data-t="sigK">01 / The signature table</p><h2 id="sig-title" data-t="sigTitle">A tasting journey across continents.</h2></div><p data-t="sigIntro">Follow the smoke of suya, the fragrance of kabsa and the bright citrus of ceviche. Eight plates, each with a story of its own.</p></header>
+ <header class="section-head wrap"><div><p class="kicker" data-t="sigK">01 / The signature table</p><h2 id="sig-title" data-t="sigTitle">AROUND THE WORLD IN EIGHT SIGNATURE DISHES</h2></div><p data-t="sigIntro">Follow the smoke of suya, the fragrance of kabsa and the bright citrus of ceviche. Eight plates, each with a story of its own.</p></header>
  <div id="sig-stage" class="sig-stage wrap">
   <button class="sig-image" type="button" data-sv-action="details" data-sv-id="jollof"><img src="assets/dish-jollof.webp" width="640" height="640" alt="Nigerian jollof rice" decoding="async" loading="lazy"></button>
-  <div class="sig-copy"><p class="kicker" id="sig-region">01 / 08 · Africa</p><h3 id="sig-name">Nigerian Jollof Rice</h3><p id="sig-story">Smoky party-style rice, slow-cooked in a roasted tomato and red pepper base.</p><button class="button ghost" type="button" data-sv-action="details" data-sv-id="jollof" id="sig-view">View dish</button><div id="sig-tabs" class="sig-tabs"></div></div>
+  <div class="sig-copy"><p class="kicker" id="sig-region">01 / 08 · Africa</p><h3 id="sig-name">Nigerian Jollof Rice</h3><p id="sig-story">Smoky party-style rice, slow-cooked in a roasted tomato and red pepper base.</p><button class="button ghost" type="button" data-sv-action="details" data-sv-id="jollof" id="sig-view">View dish</button><div id="sig-tabs" role="group" aria-labelledby="sig-title" class="sig-tabs"></div></div>
  </div>
 </section>
 <section id="tour" class="tour-section" aria-labelledby="tour-title">
  <header class="section-head wrap"><div><p class="kicker" data-t="tourK">02 / The dining rooms</p><h2 id="tour-title" data-t="tourHeading">An evening at SAVORÉA.</h2></div><p data-t="tourIntro">From the first welcome to the last light on the terrace. Swipe, choose a room or let the tour unfold.</p></header>
- <div class="tour-stage" id="tour-stage" aria-label="Restaurant tour">
+ <div class="tour-frame">
+ <div class="tour-stage" data-a="tourHeading" id="tour-stage" aria-label="Restaurant tour">
   <img class="tour-img is-on" src="assets/tour-01.webp" width="960" height="600" alt="" decoding="async" loading="lazy"><img class="tour-img" width="960" height="600" alt="" decoding="async">
   <div class="tour-caption"><p class="kicker" id="tour-count">01 / 10</p><h3 id="tour-name">Grand entrance</h3></div>
  </div>
+  <div class="tour-tools"><button id="tour-prev" type="button" aria-label="Previous room" data-a="prev">‹</button><button id="tour-play" type="button" class="button gold" data-t="play">Play tour</button><button id="tour-next" type="button" aria-label="Next room" data-a="next">›</button><progress id="tour-progress" data-a="tour" aria-label="Tour progress" max="10" value="1"></progress></div>
+ </div>
  <div class="wrap tour-ui">
-  <div class="tour-tools"><button id="tour-prev" type="button" aria-label="Previous room" data-a="prev">‹</button><button id="tour-play" type="button" class="button gold" data-t="play">Play tour</button><button id="tour-next" type="button" aria-label="Next room" data-a="next">›</button><progress id="tour-progress" aria-label="Tour progress" max="10" value="1"></progress></div>
   <div id="tour-scenes" class="tour-scenes"></div>
  </div>
  <details class="film wrap"><summary data-t="filmTitle">Watch the SAVORÉA short</summary><video controls playsinline preload="none" poster="assets/hero.webp" width="854" height="480" aria-label="SAVORÉA cinematic short"><source src="assets/film.mp4" type="video/mp4"></video><p data-t="filmNote">A silent cinematic short made from original concept imagery, not footage of a real restaurant.</p></details>
@@ -107,5 +109,5 @@
 <button class="so-btn" type="submit" data-so="eSubmit">Preview event enquiry</button><p class="so-note" data-so="local">Simulation only. Nothing is sent, booked or charged.</p><div id="so-event-status" class="so-status" role="status" aria-live="polite"></div></form></section>
 
 </main>
-<footer class="site-footer"><div class="wrap foot-grid"><div><a class="brand" href="#top"><img src="mark.svg" width="42" height="42" alt=""><span>SAVORÉA</span></a><p data-t="disclaimer">Fictional hospitality portfolio concept. All dishes, images, prices, reservations, event enquiries and operational data are illustrative. No payments, orders or reservations are processed.</p></div><div><p data-t="attribution">Designed and Developed by Kasim Elite Digital Global.</p><a href="https://www.kasimempire.com/" data-t="kedg">Explore KEDG</a> · <a href="mailto:hello@kasimempire.com">hello@kasimempire.com</a><br><a href="operations.html" data-t="studio">Operations</a></div></div></footer>
+<footer class="site-footer"><div class="wrap foot-grid"><div><a class="brand" href="#top"><img src="mark.svg" width="42" height="42" alt=""><span>SAVORÉA</span></a><p data-t="disclaimer">Fictional hospitality portfolio concept. All dishes, images, prices, reservations, event enquiries and operational data are illustrative. No payments, orders or reservations are processed.</p></div><div><p data-t="attribution">Designed and Developed by Kasim Elite Digital Global.</p><a href="https://kasimempire.com/" data-t="kedg">Explore KEDG</a> · <a href="mailto:hello@kasimempire.com">hello@kasimempire.com</a><br><a href="operations.html" data-t="studio">Operations</a></div></div></footer>
 </body></html>

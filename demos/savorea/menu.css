@@ -13,3 +13,31 @@
 @media(min-width:1000px){.sv-menu-layout{grid-template-columns:minmax(0,1fr) minmax(220px,285px);gap:26px}.sv-dishes{grid-template-columns:repeat(3,minmax(0,1fr))}}
 @media(max-width:530px){.sv-card{gap:7px;padding-bottom:13px}.sv-dishes{gap:12px}.sv-card h3{font-size:1.38rem}.sv-card-actions .sv-btn{flex:1 0 auto;font-size:.72rem;padding:5px;min-height:42px}.sv-card .sv-note{line-height:1.45}.sv-dialog-inner{padding:11px}.sv-total{flex-wrap:wrap}}
 @media(max-width:365px){.sv-dishes{grid-template-columns:1fr}.sv-card h3{font-size:1.66rem}.sv-card-actions .sv-btn{flex:0 1 auto;padding-inline:12px}}
+
+/* Keep the plate square and reserve a separate line for long currency labels. */
+.sv-card-top{flex-wrap:wrap;gap:5px 12px}
+.sv-card h3{font-weight:500;line-height:1.12;overflow-wrap:anywhere}
+.sv-card .sv-note{font-size:.9rem;color:#dcd5c8}
+.sv-card-actions{margin-block-start:auto}
+.sv-card-actions .sv-btn{min-height:44px}
+.sv-dishes>[data-sv-action=more]{grid-column:1/-1;justify-self:center;padding-inline:2rem}
+.sv-dialog{width:min(96vw,700px)}
+.sv-dialog .sv-media{width:min(100%,640px,65dvh)}
+.sv-image-btn,.sig-image{position:relative}
+.sv-image-btn:after,.sig-image:after{content:'+';position:absolute;inset-inline-end:10px;bottom:10px;display:grid;place-items:center;width:30px;height:30px;border-radius:50%;background:#080c09ce;color:#ffebbd;font:22px/1 Georgia,serif;border:1px solid #f6dfa780}
+.sv-media,.sig-image img{filter:brightness(1.052) saturate(1.025)}
+@media(hover:hover){
+ .sv-image-btn:hover .sv-media,.sig-image:hover img{filter:brightness(1.11)}
+ .sv-image-btn:hover:after,.sig-image:hover:after{background:#064433}
+}
+@media(prefers-reduced-motion:no-preference){
+ .sv-image-btn,.sig-image,.sv-media,.sig-image img{transition:filter .25s,opacity .2s}
+ .sv-image-btn:active,.sig-image:active{opacity:.85}
+}
+@media(max-width:959px){.sv-menu-layout{grid-template-columns:1fr}}
+@media(min-width:366px) and (max-width:1159px){.sv-dishes{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:530px){
+ .sv-card-top{display:grid}.sv-card h3{font-size:1.35rem}
+ .sv-card .sv-note{font-size:.84rem;line-height:1.52}
+ .sv-card-actions .sv-btn{font-size:.8rem}
+}

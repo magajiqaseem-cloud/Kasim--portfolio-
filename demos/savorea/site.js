@@ -2,7 +2,7 @@
 (()=>{
 const keys='skip brandline menu tour concierge events studio language reserveShort collection line1 line2 tag menuCTA reserveCTA tourCTA signatureCTA passport1 passport2 passport3 sigK sigTitle sigIntro africa jollof arabia kabsa latin ceviche tourK tourHeading tourIntro prev next play pause replay disclaimer attribution kedg'.split(' ');
 const strings={
-en:'Skip to content|International dining|Menu|Tour|Concierge|Events|Operations|Language|Reserve|KEDG global collection · No. 12|Exceptional Flavours.|Extraordinary Experiences.|The World at One Table.|Explore Our Menu|Reserve Your Table|Take a Restaurant Tour|Discover Our Signature Dishes|Seven culinary collections|A ten-scene dining tour|One international table|01 / The signature table|Three plates worth travelling for.|From smoky Nigerian jollof to citrus-dressed Peruvian ceviche, these are a first taste of the SAVORÉA menu.|AFRICA|Nigerian jollof|ARABIA|Saudi lamb kabsa|LATIN AMERICA|Peruvian ceviche|02 / The dining rooms|An evening at SAVORÉA.|From the first welcome to the last light on the terrace. Swipe, choose a room or let the tour unfold.|Previous room|Next room|Play tour|Pause tour|Replay tour|Fictional hospitality portfolio concept. Dishes, images, prices, bookings and operational data are illustrative. No orders, payments or reservations are processed.|Designed and Developed by Kasim Elite Digital Global.|Explore KEDG',
+en:'Skip to content|International dining|Menu|Tour|Concierge|Events|Operations|Language|Reserve|KEDG global collection · No. 12|Exceptional Flavours.|Extraordinary Experiences.|The World at One Table.|Explore Our Menu|Reserve Your Table|Take a Tour|Discover Our Signature Dishes|Seven culinary collections|A ten-scene dining tour|One international table|01 / The signature table|Three plates worth travelling for.|From smoky Nigerian jollof to citrus-dressed Peruvian ceviche, these are a first taste of the SAVORÉA menu.|AFRICA|Nigerian jollof|ARABIA|Saudi lamb kabsa|LATIN AMERICA|Peruvian ceviche|02 / The dining rooms|An evening at SAVORÉA.|From the first welcome to the last light on the terrace. Swipe, choose a room or let the tour unfold.|Previous room|Next room|Play tour|Pause tour|Replay tour|Fictional hospitality portfolio concept. Dishes, images, prices, bookings and operational data are illustrative. No orders, payments or reservations are processed.|Designed and Developed by Kasim Elite Digital Global.|Explore KEDG',
 ar:'انتقل إلى المحتوى|مذاقات عالمية|القائمة|جولة|الكونسيرج|المناسبات|إدارة المطعم|اللغة|احجز طاولة|مجموعة KEDG العالمية · رقم ١٢|نكهات استثنائية.|تجارب لا تُنسى.|العالم على مائدة واحدة.|استكشف القائمة|احجز طاولتك|تجوّل في المطعم|اكتشف أطباقنا المميزة|سبع مجموعات من المطابخ|جولة في عشرة مشاهد|مائدة عالمية واحدة|٠١ / أطباقنا المميزة|ثلاثة أطباق تستحق الرحلة.|من أرز الجولوف النيجيري المدخّن إلى السيفيتشي البيروفي بالحمضيات، تذوّق أولى نكهات قائمتنا.|أفريقيا|جولوف نيجيري|الجزيرة العربية|كبسة لحم سعودية|أمريكا اللاتينية|سيفيتشي بيروفي|٠٢ / قاعات الطعام|أمسية في SAVORÉA.|من الاستقبال إلى أضواء الشرفة. اسحب لاختيار المشهد أو دع الجولة تستمر تلقائياً.|القاعة السابقة|القاعة التالية|ابدأ الجولة|أوقف الجولة مؤقتاً|أعد الجولة|نموذج ضيافة خيالي. الأطباق والصور والأسعار والحجوزات والبيانات التشغيلية توضيحية. لا تُنفَّذ أي طلبات أو مدفوعات أو حجوزات حقيقية.|تصميم وتطوير Kasim Elite Digital Global.|استكشف KEDG',
 zh:'跳转到内容|国际餐饮|菜单|导览|餐饮礼宾|活动|运营|语言|订座|KEDG 全球作品集 · 第 12 号|非凡风味。|难忘体验。|一桌汇聚世界风味。|探索菜单|预订餐桌|参观餐厅|发现招牌菜|七大美食系列|十个餐厅场景|一席国际美食|01 / 招牌餐桌|值得专程品味的三道菜。|从烟香浓郁的尼日利亚乔洛夫饭到柑橘风味的秘鲁酸橘汁腌鱼，每一道都是 SAVORÉA 的风味序章。|非洲|尼日利亚乔洛夫饭|阿拉伯地区|沙特羊肉卡布萨饭|拉丁美洲|秘鲁酸橘汁腌鱼|02 / 用餐空间|在 SAVORÉA 共度一晚。|从迎宾到露台最后一盏灯。滑动、选择场景，或自动播放导览。|上一场景|下一场景|播放导览|暂停导览|重新播放|本网站为虚构的餐饮作品案例。菜品、图像、价格、预订及运营数据仅供演示。不处理任何真实订单、付款或预订。|由 Kasim Elite Digital Global 设计与开发。|探索 KEDG',
 fr:'Aller au contenu|Cuisine internationale|Menu|Visite|Conciergerie|Événements|Gestion|Langue|Réserver|Collection mondiale KEDG · N° 12|Des saveurs exceptionnelles.|Des expériences extraordinaires.|Le monde à une seule table.|Explorer le menu|Réserver votre table|Visiter le restaurant|Découvrir nos plats signatures|Sept collections culinaires|Une visite en dix scènes|Une table internationale|01 / La table signature|Trois plats qui valent le voyage.|Du riz jollof fumé du Nigeria au ceviche péruvien aux agrumes, voici un premier aperçu de notre carte.|AFRIQUE|Jollof nigérian|PÉNINSULE ARABIQUE|Kabsa saoudienne à l’agneau|AMÉRIQUE LATINE|Ceviche péruvien|02 / Les salles|Une soirée chez SAVORÉA.|Du premier accueil aux dernières lueurs de la terrasse. Balayez, choisissez une salle ou laissez la visite défiler.|Salle précédente|Salle suivante|Lancer la visite|Mettre en pause|Revoir la visite|Concept d’hospitalité fictif. Les plats, images, prix, réservations et données sont indicatifs. Aucune commande, aucun paiement et aucune réservation ne sont traités.|Conçu et développé par Kasim Elite Digital Global.|Découvrir KEDG',
@@ -17,11 +17,11 @@ fr:'Entrée principale|Réception|Grande salle|Stations internationales|Cuisine 
 es:'Entrada principal|Recepción|Salón principal|Estaciones internacionales|Cocina abierta|Salones VIP|Terraza en la azotea|Cena para dos|Salón de postres y bebidas|El restaurante de noche'
 };
 const additions={
-en:['Explore','Return to dining','Fictional dining concept · Generated imagery · Simulated service','A tasting journey across continents.','Follow the smoke of suya, the fragrance of kabsa and the bright citrus of ceviche. Eight plates, each with a story of its own.'],
-ar:['استكشف','العودة إلى المطعم','نموذج مطعم خيالي · صور مولَّدة · خدمة محاكاة','رحلة تذوّق عبر القارات.','من عبق السُّويا المشوي إلى رائحة الكبسة وحموضة السيفيتشي المنعشة. ثمانية أطباق، لكل منها حكاية.'],
-zh:['探索','返回餐厅','虚构餐饮概念 · 生成图像 · 模拟服务','跨越各大洲的品味之旅。','从苏亚烤肉的烟香、卡布萨饭的香料气息，到秘鲁酸橘汁腌鱼的清新酸香。八道菜，各有故事。'],
-fr:['Explorer','Retour au restaurant','Restaurant fictif · Images générées · Service simulé','Un voyage gourmand à travers les continents.','Le fumé du suya, les épices de la kabsa et la fraîcheur du ceviche : huit assiettes, huit histoires.'],
-es:['Explorar','Volver al restaurante','Restaurante ficticio · Imágenes generadas · Servicio simulado','Un viaje de sabores por los continentes.','Del aroma ahumado del suya a las especias de la kabsa y la frescura del ceviche. Ocho platos, cada uno con su historia.']
+en:['Explore','Return to dining','Fictional dining concept · Generated imagery · Simulated service','AROUND THE WORLD IN EIGHT SIGNATURE DISHES','Follow the smoke of suya, the fragrance of kabsa and the bright citrus of ceviche. Eight plates, each with a story of its own.'],
+ar:['استكشف','العودة إلى المطعم','نموذج مطعم خيالي · صور مولَّدة · خدمة محاكاة','حول العالم في ثمانية أطباق مميّزة','من عبق السُّويا المشوي إلى رائحة الكبسة وحموضة السيفيتشي المنعشة. ثمانية أطباق، لكل منها حكاية.'],
+zh:['探索','返回餐厅','虚构餐饮概念 · 生成图像 · 模拟服务','八道招牌菜，品味全世界','从苏亚烤肉的烟香、卡布萨饭的香料气息，到秘鲁酸橘汁腌鱼的清新酸香。八道菜，各有故事。'],
+fr:['Explorer','Retour au restaurant','Restaurant fictif · Images générées · Service simulé','Le tour du monde en huit plats signatures','Le fumé du suya, les épices de la kabsa et la fraîcheur du ceviche : huit assiettes, huit histoires.'],
+es:['Explorar','Volver al restaurante','Restaurante ficticio · Imágenes generadas · Servicio simulado','La vuelta al mundo en ocho platos de autor','Del aroma ahumado del suya a las especias de la kabsa y la frescura del ceviche. Ocho platos, cada uno con su historia.']
 };
 const e=id=>document.getElementById(id), stage=e('tour-stage'), controls=e('tour-scenes'), play=e('tour-play'), reduce=matchMedia('(prefers-reduced-motion: reduce)');
 const layers=stage?[...stage.querySelectorAll('img')]:[], path=n=>'assets/tour-'+String(n+1).padStart(2,'0')+'.webp';
@@ -58,6 +58,8 @@ async function show(n) {
  if(token!==busy)return false;
  await new Promise(resolve=>requestAnimationFrame(resolve));
  if(token!==busy)return false;
+ outgoing.style.transform=getComputedStyle(outgoing).transform;
+ incoming.style.transform='';
  outgoing.className='tour-img is-out';incoming.className='tour-img is-on';
  outTimer=setTimeout(()=>outgoing.classList.remove('is-out'),850);
  current=1-current;i=n;paint();return true;
@@ -97,10 +99,15 @@ if(stage){
  stage.addEventListener('pointerdown',e=>{if(e.pointerType!=='mouse')touch=[e.clientX,e.clientY,e.pointerId];},{passive:true});
  stage.addEventListener('pointercancel',()=>{touch=null;});
  stage.addEventListener('pointerup',e=>{if(!touch||touch[2]!==e.pointerId)return;let dx=e.clientX-touch[0],dy=e.clientY-touch[1];touch=null;if(Math.abs(dx)>45&&Math.abs(dx)>Math.abs(dy)*1.3)jump(i+(dx<0?1:-1)*(locale==='ar'?-1:1));},{passive:true});
- controls.addEventListener('keydown',e=>{if(e.key==='ArrowRight'||e.key==='ArrowLeft'){e.preventDefault();const n=(i+(e.key==='ArrowRight'?1:9))%10;jump(n);controls.children[n].focus();}});
- if('IntersectionObserver' in window){let observer=new IntersectionObserver(rows=>{if(rows.some(e=>e.isIntersecting)&&!reduce.matches&&!manual){manual=true;set(true);observer.disconnect();}},{threshold:.25});observer.observe(stage);}
+ controls.addEventListener('keydown',e=>{if(e.key==='ArrowRight'||e.key==='ArrowLeft'){e.preventDefault();const n=(i+((e.key==='ArrowRight')!==(locale==='ar')?1:9))%10;jump(n);controls.children[n].focus();}});
+ if('IntersectionObserver' in window){let observer=new IntersectionObserver(rows=>{for(const entry of rows){
+   const visible=entry.intersectionRect.height;
+   const target=Math.min(entry.boundingClientRect.height,innerHeight)*.55;
+   if(visible>=target&&!reduce.matches&&!manual){manual=true;set(true);}
+   if(!entry.isIntersecting&&playing)set(false);
+  }},{threshold:[0,.15,.25,.35,.45,.55,.65,.75,1]});observer.observe(stage);}
  reduce.addEventListener?.('change',e=>{if(e.matches)set(false);});
- document.addEventListener('visibilitychange',()=>{if(document.hidden)stopTimer();else queue();});
+ document.addEventListener('visibilitychange',()=>{if(document.hidden)stopTimer();else queue();stage.classList.toggle('hidden-tab',document.hidden);});
  document.querySelector('.film')?.addEventListener('toggle',event=>{if(!event.currentTarget.open)event.currentTarget.querySelector('video')?.pause();});
 }
 let initial='en';try{initial=sessionStorage.getItem('savorea:locale')||initial;}catch{}

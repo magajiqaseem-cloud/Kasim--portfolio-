@@ -23,7 +23,16 @@ zh:['探索','返回餐厅','虚构餐饮概念 · 生成图像 · 模拟服务'
 fr:['Explorer','Retour au restaurant','Restaurant fictif · Images générées · Service simulé','Le tour du monde en huit plats signatures','Le fumé du suya, les épices de la kabsa et la fraîcheur du ceviche : huit assiettes, huit histoires.'],
 es:['Explorar','Volver al restaurante','Restaurante ficticio · Imágenes generadas · Servicio simulado','La vuelta al mundo en ocho platos de autor','Del aroma ahumado del suya a las especias de la kabsa y la frescura del ceviche. Ocho platos, cada uno con su historia.']
 };
+const fullscreenLabels={
+ en:['Full screen','Exit full screen','Choose a room','Turn your phone sideways for a wider view.','Tour progress'],
+ ar:['ملء الشاشة','الخروج من ملء الشاشة','اختر مشهداً','أدر هاتفك جانبياً لعرض أوسع.','تقدّم الجولة'],
+ zh:['全屏','退出全屏','选择场景','横向旋转手机以获得更宽的视野。','导览进度'],
+ fr:['Plein écran','Quitter le plein écran','Choisir une salle','Tournez votre téléphone pour une vue plus large.','Progression de la visite'],
+ es:['Pantalla completa','Salir de pantalla completa','Elegir una sala','Gira el teléfono para ampliar la vista.','Progreso del recorrido']
+};
 const e=id=>document.getElementById(id), stage=e('tour-stage'), controls=e('tour-scenes'), play=e('tour-play'), reduce=matchMedia('(prefers-reduced-motion: reduce)');
+const viewer=e('tour-viewer'), dock=e('tour-dock'), dialog=e('tour-dialog'), full=e('tour-full'), pick=e('tour-pick');
+let focusBefore=null;
 const layers=stage?[...stage.querySelectorAll('img')]:[], path=n=>'assets/tour-'+String(n+1).padStart(2,'0')+'.webp';
 const dwell=4800;
 let locale='en',label={},roomNames=[],i=0,current=0,busy=0,playing=false,manual=false,timer=0,final=false,remaining=dwell,tickAt=0,swapping=false,outTimer=0;
@@ -32,14 +41,18 @@ function localize(l){
  label=Object.fromEntries(keys.map((key,k)=>[key,row[k]]));roomNames=names[locale].split('|');
  [label.filmTitle,label.filmNote]=film[locale];
  [label.browseNav,label.returnDining,label.conceptStrip,label.sigTitle,label.sigIntro]=additions[locale];
+ [label.fullScreen,label.exitFull,label.chooseScene,label.rotateHint,label.sceneProgress]=fullscreenLabels[locale];
  document.documentElement.lang=locale;document.documentElement.dir=locale==='ar'?'rtl':'ltr';e('lang').value=locale;
  try{sessionStorage.setItem('savorea:locale',locale);}catch{}
  document.querySelectorAll('[data-t]').forEach(el=>{const text=label[el.dataset.t];if(text)el.textContent=text;});
  document.querySelectorAll('[data-a]').forEach(el=>{if(label[el.dataset.a])el.setAttribute('aria-label',label[el.dataset.a]);});
  if(!stage)return;
+ pick.replaceChildren(...roomNames.map((name,k)=>new Option(String(k+1).padStart(2,'0')+' · '+name,String(k))));
+ syncFull();
  controls.replaceChildren(...roomNames.map((s,j)=>{let b=document.createElement('button'),num=document.createElement('b');b.type='button';num.textContent=String(j+1).padStart(2,'0');b.append(num,document.createTextNode(s));b.addEventListener('click',()=>jump(j));return b;}));paint();
 }
 function paint(){
+ if(pick.value!==String(i))pick.value=String(i);
  e('tour-count').textContent=String(i+1).padStart(2,'0')+' / 10';e('tour-name').textContent=roomNames[i];if(e('tour-progress').value!==i+1)e('tour-progress').value=i+1;
  [...controls.children].forEach((b,k)=>{if(k===i)b.setAttribute('aria-current','true');else b.removeAttribute('aria-current');});
  play.textContent=label[playing?'pause':final?'replay':'play'];
@@ -92,7 +105,31 @@ document.addEventListener('keydown',event=>{if(event.key==='Escape'&&nav?.open){
 document.addEventListener('pointerdown',event=>{if(nav?.open&&!nav.contains(event.target))nav.open=false;},{passive:true});
 const mast=document.querySelector('.mast');
 if('ResizeObserver' in window&&mast)new ResizeObserver(([bar])=>document.documentElement.style.setProperty('--mast-offset',(bar.target.getBoundingClientRect().height+12)+'px')).observe(mast);
+function syncFull(){
+ if(!full)return;
+ const active=document.fullscreenElement===viewer||dialog.open;
+ const name=label[active?'exitFull':'fullScreen'];
+ full.setAttribute('aria-pressed',String(active));
+ if(name){full.setAttribute('aria-label',name);full.title=name;}
+}
 if(stage){
+ function restore(){
+  if(viewer.parentElement!==dock)dock.append(viewer);
+  document.documentElement.classList.remove('tour-overlay-open');
+  syncFull();(focusBefore||full).focus({preventScroll:true});focusBefore=null;
+ }
+ full.addEventListener('click',async()=>{
+  if(document.fullscreenElement===viewer){await document.exitFullscreen();return;}
+  if(dialog.open){dialog.close();return;}
+  focusBefore=document.activeElement;
+  if(viewer.requestFullscreen&&document.fullscreenEnabled){try{await viewer.requestFullscreen();syncFull();return;}catch{}}
+  if(typeof dialog.showModal!=='function')return;
+  // Preserve the one running tour; the fallback moves that same viewer into a modal.
+  dialog.showModal();dialog.append(viewer);document.documentElement.classList.add('tour-overlay-open');full.focus({preventScroll:true});syncFull();
+ });
+ dialog.addEventListener('close',restore);
+ document.addEventListener('fullscreenchange',()=>{syncFull();if(!document.fullscreenElement&&focusBefore){focusBefore.focus({preventScroll:true});focusBefore=null;}});
+ pick.addEventListener('change',()=>jump(Number(pick.value)));
  e('tour-prev').addEventListener('click',()=>jump(i-1));e('tour-next').addEventListener('click',()=>jump(i+1));
  play.addEventListener('click',async()=>{manual=true;if(playing){set(false);return;}if(final){final=false;remaining=dwell;await show(0);}set(true);});
  let touch=null;

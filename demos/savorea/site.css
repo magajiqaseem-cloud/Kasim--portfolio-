@@ -87,3 +87,58 @@ html{scroll-padding-top:var(--mast-offset,74px)}
  .tour-tools{position:absolute;inset-block-start:22px;inset-inline-end:4%;z-index:4;width:auto;margin:0;padding:6px;background:#060b09c9;border-radius:5px}
  .tour-tools progress{position:absolute;inset:100% 0 auto;width:100%;height:4px;margin:0}
 }
+
+/* Keep the whole render in view. Caption and controls never sit over the architecture. */
+.tour-frame{--frame-ratio:1.6;position:relative}
+.tour-frame .tour-stage{width:100%;aspect-ratio:8/5;background:#061610;overflow:hidden}
+.tour-frame .tour-img{object-fit:contain;object-position:50% 50%;inset:0}
+.tour-frame .tour-stage.has-motion .tour-img.is-on{animation:whole-room 4.8s ease-in-out both}
+.tour-frame .tour-stage:is(.paused,.hidden-tab) .tour-img.is-on{animation:none;transform:none}
+@keyframes whole-room{0%,10%,100%{transform:scale(1)}54%,68%{transform:scale(1.014)}}
+.tour-deck{margin-inline:auto;width:min(100%,1280px);display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:8px 18px;padding:10px clamp(12px,3vw,32px) 12px;background:#0b2219}
+.tour-deck .tour-caption{position:static;z-index:auto;background:none;display:flex;align-items:baseline;gap:7px 13px;padding:0;min-width:0}
+.tour-deck .tour-caption .kicker{margin:0;white-space:nowrap;font-size:.68rem;letter-spacing:.12em}
+.tour-deck .tour-caption h3{font-size:clamp(21px,3vw,38px);line-height:1.05;text-wrap:balance}
+.tour-deck .tour-tools{position:static;inset:auto;width:auto;margin:0;display:grid;grid-template-columns:44px minmax(0,auto) 44px minmax(0,136px) 44px;align-items:center;gap:6px;padding:0;background:none}
+.tour-deck #tour-play{padding:.36rem .62rem;white-space:normal;font-size:.83rem;min-width:0}
+.tour-deck #tour-pick{min-height:44px;padding:4px 6px;min-width:0;width:100%;background:#102a21;color:#f8f3e8;border:1px solid #d4af3768;border-radius:3px;font-size:.78rem;text-overflow:ellipsis}
+.tour-deck .tour-tools progress{position:static;inset:auto;grid-column:1/-1;width:100%;height:3px;margin:0;display:block}
+#tour-full{display:grid;place-items:center}.shrink-glyph{display:none}#tour-full[aria-pressed=true] .expand-glyph{display:none}#tour-full[aria-pressed=true] .shrink-glyph{display:initial}
+.tour-rotate{display:none}
+.tour-dialog{margin:0;inset:0;width:100%;max-width:none;height:100%;max-height:none;border:0;padding:0;background:#061610;color:#f8f3e8}
+.tour-dialog::backdrop{background:#061610}.tour-overlay-open{overflow:hidden}
+#tour-viewer:fullscreen,.tour-dialog[open] #tour-viewer{display:grid;align-content:center;justify-items:center;gap:0;background:#061610;max-height:100dvh;overflow:auto;padding-block:env(safe-area-inset-top) env(safe-area-inset-bottom)}
+#tour-viewer:fullscreen{width:100%;height:100%}.tour-dialog #tour-viewer{min-height:100%}
+#tour-viewer:fullscreen .tour-stage,.tour-dialog #tour-viewer .tour-stage{width:min(100%,calc(max(120px,100dvh - 114px) * var(--frame-ratio)))}
+#tour-viewer:fullscreen .tour-deck,.tour-dialog #tour-viewer .tour-deck{width:min(100%,900px)}
+@media(max-width:760px){
+ .mast{min-height:45px;padding-block:0;border-block-end-width:1px}
+ .mast-end select,.mast-end>.button,.mast-end .mobile-nav summary{min-height:44px}
+ .hero>img{height:auto;max-height:none;aspect-ratio:auto;object-fit:contain;object-position:50% 50%}
+ .hero-copy{padding-block:16px 19px}.hero h1{font-size:clamp(36px,10.15vw,64px)}.hero-tag{margin:9px 0 12px}
+ #tour{padding-block:25px 28px}#tour>.section-head{margin-block-end:11px;display:block}#tour>.section-head .kicker{display:none}#tour>.section-head>p{display:none}#tour-title{font-size:clamp(28px,7.2vw,47px);line-height:1.02}
+ .tour-deck{grid-template-columns:1fr;gap:7px;padding:8px 10px 9px}.tour-deck .tour-caption h3{font-size:clamp(20px,5.4vw,28px)}
+ .tour-deck .tour-tools{grid-template-columns:44px minmax(0,.95fr) 44px minmax(70px,1.2fr) 44px;gap:3px}
+ .tour-deck #tour-play{padding:4px;font-size:.76rem}.tour-deck #tour-pick{font-size:.71rem;padding-inline:3px}
+ .tour-ui{display:none}#tour .film{margin-top:11px}
+}
+@media(max-width:760px) and (orientation:portrait){
+ #tour-viewer:fullscreen .tour-rotate,.tour-dialog #tour-viewer .tour-rotate{display:block;margin:0;color:#d3cbbb;font-size:.72rem}
+}
+@media(orientation:landscape) and (max-height:510px){
+ #tour-viewer:fullscreen .tour-deck,.tour-dialog #tour-viewer .tour-deck{grid-template-columns:minmax(0,1fr) minmax(310px,auto);width:min(100%,900px);padding-block:5px}
+ #tour-viewer:fullscreen .tour-stage,.tour-dialog #tour-viewer .tour-stage{width:min(100%,calc(max(120px,100dvh - 64px) * var(--frame-ratio)))}
+}
+@media(prefers-reduced-motion:reduce){
+ .tour-frame .tour-stage.has-motion .tour-img.is-on{animation:none!important;transform:none!important}
+}
+/* In landscape, dock controls beside the photo instead of shrinking it below a toolbar. */
+@media(orientation:landscape) and (min-width:620px) and (max-height:510px){
+ #tour-viewer:fullscreen,.tour-dialog[open] #tour-viewer{grid-template-columns:minmax(0,1fr) clamp(172px,26vw,235px);align-content:stretch;align-items:center}
+ #tour-viewer:fullscreen .tour-stage,.tour-dialog #tour-viewer .tour-stage{width:min(100%,calc(100dvh * var(--frame-ratio)))}
+ #tour-viewer:fullscreen .tour-deck,.tour-dialog #tour-viewer .tour-deck{width:100%;height:100%;align-content:center;grid-template-columns:minmax(0,1fr);gap:14px;padding:10px 11px;border-inline-start:1px solid #d4af373a}
+ #tour-viewer:fullscreen .tour-caption,.tour-dialog #tour-viewer .tour-caption{display:grid;gap:4px}
+ #tour-viewer:fullscreen .tour-caption h3,.tour-dialog #tour-viewer .tour-caption h3{font-size:clamp(22px,3vw,34px)}
+ #tour-viewer:fullscreen .tour-tools,.tour-dialog #tour-viewer .tour-tools{grid-template-columns:44px minmax(0,1fr) 44px;gap:5px}
+ #tour-viewer:fullscreen #tour-pick,.tour-dialog #tour-pick{grid-column:1/3}
+}

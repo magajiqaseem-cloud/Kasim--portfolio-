@@ -247,7 +247,7 @@ footer a{color:var(--brass);font-weight:600}
     <p class="eyebrow">Miami &middot; Sales &amp; lettings</p>
     <h1>Find the home that fits your life.</h1>
     <p class="lede">Waterfront condos, family villas and townhouses across Miami's best neighbourhoods. Search, shortlist and book a viewing in a few taps.</p>
-    <div class="actions"><a class="btn btn-b" href="#search">Search homes</a><button class="btn btn-w" type="button" id="heroView">Request a viewing</button></div>
+    <div class="actions"><a class="btn btn-b" href="#search">Search homes</a><button class="btn btn-w" type="button" id="heroTour">Take a Tour</button><button class="btn btn-w" type="button" id="heroView">Request a viewing</button></div>
     <p class="feat-tag"><b>Discover:</b> <span id="collectionCaption" style="display:inline;font:inherit;color:inherit">Coral Gables · Villa exterior and upper terrace</span> <span>Concept imagery, sample listing</span></p>
   </div></div>
 </section>
@@ -255,10 +255,11 @@ footer a{color:var(--brass);font-weight:600}
 <section class="search" id="search" aria-label="Search listings"><div class="wrap">
   <form id="searchForm" onsubmit="return false">
     <div><span class="lbl" id="mode-lbl">I want to</span><div class="seg" role="group" aria-labelledby="mode-lbl" id="mode"><button type="button" data-m="sale" aria-pressed="true">Buy</button><button type="button" data-m="rent" aria-pressed="false">Rent</button></div></div>
-    <div><label for="area">Neighbourhood</label><select id="area"></select></div>
+    <div><label for="area">Location</label><select id="area"></select></div>
     <div><label for="type">Property type</label><select id="type"><option value="">Any type</option><option>Condo</option><option>Villa</option><option>Townhouse</option></select></div>
-    <div><label for="beds">Bedrooms</label><select id="beds"><option value="0">Any</option><option value="2">2+</option><option value="3">3+</option><option value="4">4+</option></select></div>
-    <div><label for="max">Maximum price: <b id="maxOut"></b></label><input type="range" id="max"></div>
+    <div><label for="beds">Bedrooms</label><select id="beds"><option value="0">Any</option><option value="1">1+</option><option value="2">2+</option><option value="3">3+</option><option value="4">4+</option><option value="5">5+</option><option value="6">6+</option></select></div>
+    <div><label for="min">Min. USD <b id="minOut"></b></label><input type="range" id="min"></div>
+    <div><label for="max">Max. USD <b id="maxOut"></b></label><input type="range" id="max"></div>
   </form>
 </div></section>
 
@@ -276,7 +277,7 @@ footer a{color:var(--brass);font-weight:600}
       <p class="dlg-price"><span data-count="8600000" data-prefix="$">$8,600,000</span></p>
       <p class="lead">Open bay views, a terrace that runs the length of the house and a pool that meets the water.</p>
       <ul class="meta" aria-label="Key specifications"><li><b>6</b> beds</li><li><b>7</b> baths</li><li><b>7,850</b> sq ft</li></ul>
-      <div class="actions"><button class="btn btn-d" type="button" id="featView">View home</button><button class="btn btn-l" type="button" id="featVisit">Request a viewing</button><button class="btn btn-l" type="button" data-v360="palmstone-estate" hidden>Explore in 360&deg;</button></div>
+      <div class="actions"><button class="btn btn-d" type="button" id="featTour">Take a Tour</button><button class="btn btn-l" type="button" id="featView">View home</button><button class="btn btn-l" type="button" id="featVisit">Request a viewing</button><button class="btn btn-l" type="button" data-v360="palmstone-estate" hidden>Explore in 360&deg;</button></div>
     </div>
   </div>
 </section>
@@ -343,7 +344,9 @@ footer a{color:var(--brass);font-weight:600}
   </section>
   <section class="ps-tour" aria-label="Cinematic property tour" hidden>
     <div class="ps-top"><strong id="ps-name"></strong><button id="ps-full" type="button" aria-pressed="false">Fullscreen</button><button id="ps-back" type="button">Close tour</button></div>
-    <div class="ps-stage" role="img" aria-labelledby="ps-caption ps-note"></div>
+    <div class="ps-pair"><div class="ps-stage" role="img" aria-labelledby="ps-caption ps-note"></div>
+      <figure id="ps-reference"><figcaption></figcaption></figure>
+    </div>
     <div class="ps-caption" role="status"><div><strong id="ps-caption"></strong><p id="ps-note"></p></div><span id="ps-count"></span></div>
     <progress class="ps-progress" id="ps-progress" value="1" max="1" aria-label="Tour progress"></progress>
     <div class="ps-bottom">
@@ -419,10 +422,15 @@ footer a{color:var(--brass);font-weight:600}
   var st={mode:'sale',area:'',type:'',beds:0,max:9000000,short:false},saved={};
   $('area').innerHTML='<option value="">All neighbourhoods</option>'+AREAS.map(function(a){return '<option>'+a+'</option>'}).join('');
   $('areaList').innerHTML=AREAS.map(function(a){var n=H.filter(function(h){return h.area===a}).length;return '<li data-reveal style="--d:'+AREAS.indexOf(a)%3+'"><button type="button" data-area="'+a+'"><b>'+a+'</b><span>'+n+(n===1?' home':' homes')+'</span></button></li>'}).join('');
-  function setCap(){var c=CAP[st.mode],m=$('max');m.min=c.min;m.max=c.max;m.step=c.step;m.value=c.max;st.max=c.max}
+  function setCap(){var c=CAP[st.mode],m=$('max');m.min=c.min;m.max=c.max;m.step=c.step;m.value=c.max;st.max=c.max;
+    var low=$('min');low.min=c.min;low.max=c.max;low.step=c.step;low.value=st.min=c.min}
   function price(h){return usd(h.price)+(h.mode==='rent'?' / month':'')}
   function render(){
-    var list=H.filter(function(h){return st.short?saved[h.id]:(h.mode===st.mode&&(!st.area||h.area===st.area)&&(!st.type||h.type===st.type)&&h.beds>=st.beds&&h.price<=st.max)});
+    var list=H.filter(function(h){return st.short?saved[h.id]:(h.mode===st.mode&&(!st.area||h.area===st.area)&&(!st.type||h.type===st.type)&&h.beds>=st.beds&&h.price>=st.min&&h.price<=st.max)});
+    ['min','max'].forEach(function(key){
+      $(key+'Out').textContent=usd(st[key]);
+      $(key).setAttribute('aria-valuetext',usd(st[key])+' USD'+(st.mode==='rent'?' per month':''));
+    });
     $('maxOut').textContent=usd(st.max)+(st.mode==='rent'?' / month':'');
     $('count').innerHTML=st.short?'<b>'+list.length+'</b> in your shortlist':'<b>'+list.length+'</b> '+(list.length===1?'home':'homes')+' '+(st.mode==='sale'?'for sale':'for rent');
     $('empty').hidden=list.length>0;$('emptyMsg').textContent=st.short?'Your shortlist is empty. Tap the heart on a home to save it.':'No homes match that search.';
@@ -436,7 +444,16 @@ footer a{color:var(--brass);font-weight:600}
   $('area').addEventListener('change',function(){st.area=this.value;leaveShort();render()});
   $('type').addEventListener('change',function(){st.type=this.value;leaveShort();render()});
   $('beds').addEventListener('change',function(){st.beds=+this.value;leaveShort();render()});
-  $('max').addEventListener('input',function(){st.max=+this.value;leaveShort();render()});
+  ['min','max'].forEach(function(key){
+    $(key).oninput=function(){
+      st[key]=+this.value;
+      if(st.min>st.max){
+        var other=key==='min'?'max':'min';
+        $(other).value=st[other]=st[key];
+      }
+      leaveShort();render();
+    };
+  });
   $('shortBtn').addEventListener('click',function(){st.short=!st.short;this.setAttribute('aria-pressed',st.short);render();$('listings').scrollIntoView()});
   $('reset').addEventListener('click',function(){leaveShort();st.area='';st.type='';st.beds=0;$('area').value='';$('type').value='';$('beds').value='0';setCap();render()});
   $('areaList').addEventListener('click',function(e){var b=e.target.closest('[data-area]');if(!b)return;leaveShort();st.area=b.dataset.area;$('area').value=st.area;st.type='';st.beds=0;$('type').value='';$('beds').value='0';setCap();if(!H.some(function(h){return h.area===st.area&&h.mode===st.mode})){st.mode=st.mode==='sale'?'rent':'sale';[].forEach.call($('mode').children,function(x){x.setAttribute('aria-pressed',x.dataset.m===st.mode)});setCap()}render();$('listings').scrollIntoView();$('l-title').setAttribute('tabindex','-1');$('l-title').focus({preventScroll:true})});
@@ -491,6 +508,12 @@ footer a{color:var(--brass);font-weight:600}
   $('d-prev').addEventListener('click',function(){step(-1)});
   $('d-next').addEventListener('click',function(){step(1)});
   dlg.addEventListener('keydown',function(e){if((e.key==='ArrowLeft'||e.key==='ArrowRight')&&!/^(INPUT|SELECT|TEXTAREA)$/.test(e.target.tagName)){e.preventDefault();step(e.key==='ArrowRight'?1:-1)}});
+  function launchTour(id,button){
+    openHome(id,button);
+    if(tour)$('ps-start').click();
+  }
+  $('heroTour').onclick=function(){launchTour(window.palmstoneFeaturedId||'p2',this)};
+  $('featTour').onclick=function(){launchTour('p5',this)};
   $('heroView').addEventListener('click',function(){openHome(window.palmstoneFeaturedId||'p2',this);$('v-name').focus()});
   $('featView').addEventListener('click',function(){openHome('p5',this)});
   $('featVisit').addEventListener('click',function(){openHome('p5',this);$('v-name').focus()});
@@ -535,13 +558,16 @@ footer a{color:var(--brass);font-weight:600}
   ];
   var motion=matchMedia('(prefers-reduced-motion: reduce)'), index=0, paused=false, visible=false, timer=0, request=0;
   var images=[art.querySelector('img')], play=document.getElementById('collectionPlay');
-  function schedule(){clearTimeout(timer);if(!paused&&!motion.matches&&visible&&!document.hidden)timer=setTimeout(function(){go(index+1,false)},6500)}
+  function schedule(){clearTimeout(timer);if(!document.getElementById('dlg').open&&!paused&&!motion.matches&&visible&&!document.hidden)timer=setTimeout(function(){go(index+1,false)},3800)}
   function controls(){play.textContent=paused||motion.matches?'Play tour':'Pause tour';play.setAttribute('aria-pressed',String(!paused&&!motion.matches));play.hidden=motion.matches}
   function go(n,manual){
     clearTimeout(timer);if(manual)paused=true;controls();
     var target=(n+slides.length)%slides.length, token=++request;
     var img=images[target];
-    if(!img){img=new Image();img.className='collection-img';img.alt=slides[target].caption;img.width=1600;img.height=900;img.decoding='async';img.src=slides[target].src;images[target]=img;art.appendChild(img)}
+    if(!img){img=new Image();img.className='collection-img';img.alt=slides[target].caption;img.width=1600;img.height=900;img.decoding='async';var src=slides[target].src;
+      if(src.includes('1100'))img.srcset=src.replace('1100','720')+' 720w, '+src+' 1100w, '+src.replace('1100',target?'1600':'1672')+' 1600w';
+      else img.srcset=src.replace('1600','card')+' 800w, '+src+' 1600w';
+      img.sizes='100vw';img.src=src;images[target]=img;art.appendChild(img)}
     function show(){if(token!==request)return;if(!img.naturalWidth){schedule();return}
       images.forEach(function(item){item.classList.remove('active')});img.classList.add('active');index=target;
       window.palmstoneFeaturedId=slides[index].id;document.getElementById('collectionCaption').textContent=slides[index].caption;schedule();
@@ -551,6 +577,7 @@ footer a{color:var(--brass);font-weight:600}
   document.getElementById('collectionPrev').onclick=function(){go(index-1,true)};
   document.getElementById('collectionNext').onclick=function(){go(index+1,true)};
   play.onclick=function(){paused=!paused;controls();schedule()};
+  new MutationObserver(schedule).observe(document.getElementById('dlg'),{attributes:true,attributeFilter:['open']});
   document.addEventListener('visibilitychange',schedule);
   motion.addEventListener('change',function(){controls();schedule()});
   if('IntersectionObserver' in window)new IntersectionObserver(function(entries){visible=entries[0].isIntersecting;schedule()},{threshold:.15}).observe(art);
@@ -562,4 +589,5 @@ footer a{color:var(--brass);font-weight:600}
 <script type="module" src="../viewer360/viewer360.js"></script>
 </body>
 </html>
+
 

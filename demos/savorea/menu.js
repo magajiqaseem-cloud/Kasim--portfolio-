@@ -77,11 +77,18 @@ const price=n=>money(n,currency,lang);
 const dish=d=>window.SAVOREA_DISH_L10N?.[d[0]]?.[lang]||[d[2],d[4],d[5]];
 const sig=['jollof','suya','kabsa','machboos','mapo','sushi','duck','ceviche'];
 const sigNames={en:['Jollof','Suya','Kabsa','Machboos','Mapo tofu','Sushi','Duck','Ceviche'],ar:['جولوف','سويا','كبسة','مجبوس','مابو توفو','سوشي','بط','سيفيتشي'],zh:['乔洛夫饭','苏亚','卡布萨饭','马赫布斯饭','麻婆豆腐','寿司','鸭胸','酸橘汁腌鱼'],fr:['Jollof','Suya','Kabsa','Machboos','Mapo tofu','Sushis','Canard','Ceviche'],es:['Jollof','Suya','Kabsa','Machboos','Mapo tofu','Sushi','Pato','Ceviche']};
+const origins={
+ en:'Nigeria|Nigeria|Saudi Arabia|United Arab Emirates|Sichuan, China|Japan|France|Peru',
+ ar:'نيجيريا|نيجيريا|السعودية|الإمارات العربية المتحدة|سيتشوان، الصين|اليابان|فرنسا|بيرو',
+ zh:'尼日利亚|尼日利亚|沙特阿拉伯|阿联酋|中国四川|日本|法国|秘鲁',
+ fr:'Nigeria|Nigeria|Arabie saoudite|Émirats arabes unis|Sichuan, Chine|Japon|France|Pérou',
+ es:'Nigeria|Nigeria|Arabia Saudí|Emiratos Árabes Unidos|Sichuan, China|Japón|Francia|Perú'
+};
 let sigIndex=0,sigChange=0;
 function signature(){
  const stage=$('sig-stage');if(!stage)return;
  const d=data.get(sig[sigIndex]),words=dish(d),image=stage.querySelector('img'),key=d[0],t=++sigChange,src='assets/dish-'+key+'.webp';
- $('sig-region').textContent=String(sigIndex+1).padStart(2,'0')+' / 08 · '+C[lang][d[1]];
+ $('sig-region').textContent=String(sigIndex+1).padStart(2,'0')+' / 08 · '+origins[lang].split('|')[sigIndex];
  $('sig-name').textContent=words[0];$('sig-story').textContent=words[1];$('sig-view').textContent=txt('view');
  for(const b of stage.querySelectorAll('[data-sv-action="details"]')){b.dataset.svId=key;b.setAttribute('aria-label',txt('view')+': '+words[0]);}
  image.alt=words[0];
@@ -96,7 +103,11 @@ const make=(tag,cls,content)=>{const x=document.createElement(tag);if(cls)x.clas
 const button=(label,style,act,id)=>{const x=make('button','sv-btn'+(style?' '+style:''),label);x.type='button';x.dataset.svAction=act;if(id)x.dataset.svId=id;return x;};
 function photo(d,eager=false){
  const im=make('img','sv-media');im.width=640;im.height=640;im.alt=dish(d)[0];im.lang=lang;im.decoding='async';im.loading=eager?'eager':'lazy';
- im.addEventListener('error',()=>im.remove(),{once:true});
+ if(!eager){
+  im.sizes='(max-width:365px) 93vw, (max-width:959px) 46vw, (max-width:1159px) 33vw, min(24vw,330px)';
+  im.srcset='assets/small/dish-'+d[0]+'.webp 368w, assets/dish-'+d[0]+'.webp 640w';
+  im.addEventListener('error',()=>im.removeAttribute('srcset'),{once:true});
+ }
  im.src='assets/dish-'+d[0]+'.webp';return im;
 }
 function badges(d){
@@ -226,9 +237,14 @@ root.addEventListener('click',e=>{
 $('sv-dismiss').addEventListener('click',()=>{const dialog=$('sv-dish-dialog');if(dialog.close)dialog.close();else dialog.removeAttribute('open');});
 $('sv-search').addEventListener('input',()=>{limit=9;cards();});
 $('sv-diet').addEventListener('change',()=>{limit=9;cards();});
+// Keep one reference amount so switching currencies never compounds rounding.
+let budgetUSD=Number($('sv-budget').value)/RATE[currency];
+$('sv-budget').addEventListener('input',event=>{
+ budgetUSD=Number(event.target.value)/RATE[currency];
+});
 $('sv-currency').addEventListener('change',()=>{
  const input=$('sv-budget'), next=$('sv-currency').value;
- input.value=Math.max(1,Math.min(10000000,Math.round(Number(input.value||70)*RATE[next]/RATE[currency])));
+ input.value=Math.max(1,Math.min(10000000,Math.round((budgetUSD||70)*RATE[next])));
  currency=next; renderLang();
 });
 $('sv-prepare').addEventListener('click',()=>{

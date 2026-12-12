@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Veloria Grand — Hotels &amp; Resorts | KEDG hospitality concept</title>
+<meta name="description" content="Explore a fictional island retreat with a guided visual tour, suites, fine dining and a simulated reservation by Kasim Elite Digital Global.">
+<meta name="theme-color" content="#10171b"><link rel="icon" href="crest.svg">
+<link rel="preload" href="grand.woff" as="font" type="font/woff" crossorigin>
+<link rel="stylesheet" href="style.css"><script defer src="words.js"></script><script defer src="app.js"></script></head>
+<body><main>
+<section id="hero">
+<img class="back" fetchpriority="high" src="hero.webp" srcset="small.webp 900w, hero.webp 1536w" sizes="100vw" alt="">
+<header><a href="#hero" class="brand" dir="ltr"><img src="crest.svg" width="47" alt=""><div>VELORIA GRAND<small>HOTELS &amp; RESORTS</small></div></a>
+<nav id="links"><a href="#rooms" data-t="rooms"></a><a href="#dining" data-t="dining"></a><a href="#wellness" data-t="wellness"></a><a href="#events" data-t="events"></a><button data-help data-t="help"></button></nav>
+<div class="actions"><label class="language"><svg viewBox="0 0 24 24" width="18" fill="none" stroke="currentColor" stroke-width="1.4"><circle cx="12" cy="12" r="10"/><ellipse cx="12" cy="12" rx="4.5" ry="10"/><path d="M2 12H22"/></svg><select aria-label="Language" id="lang"><option value="en">EN</option><option value="ar">العربية</option><option value="fr">FR</option><option value="zh">中文</option></select></label>
+<button class="gold" data-book data-t="book"></button><button id="menu" aria-controls="links" aria-expanded="false" aria-label="Menu">☰</button></div></header>
+<div class="intro"><div class="kicker" data-t="place"></div>
+<h1>Veloria Grand</h1><p data-t="slogan"></p>
+<button id="tour"><span class="circle"><svg width="17" viewBox="0 0 20 20" fill="currentColor"><path d="M5 2L18 10L5 18Z"/></svg></span><span data-t="tour"></span></button></div>
+<div class="foot"><a href="#stay"><span>↓</span> <b data-t="discover"></b></a>
+<div class="controls" dir="ltr"><span id="counter">01</span><i><em></em></i>03<button class="circle" id="back" data-label="prev">←</button><button class="circle" id="forward" data-label="next">→</button></div></div></section>
+<form id="stay">
+<label><span data-t="in"></span><input type="date" required id="arrival"></label>
+<label><span data-t="out"></span><input type="date" required id="departure"></label>
+<label><span data-t="guests"></span><select id="guests"></select></label>
+<label><span data-t="units"></span><select id="units"></select></label>
+<button class="dark"><span data-t="check"></span>　↗</button></form>
+<div class="notice" data-t="demo"></div>
+<section id="rooms" class="pad"><div class="kicker" data-t="stay"></div><h2 data-t="rooms"></h2>
+<p class="disclosure" data-t="demo"></p><div class="filters"><label><span data-t="type"></span><select id="type"></select></label><label><span data-t="price"></span><select id="price"></select></label></div>
+<div class="grid" id="cards" aria-live="polite"></div></section>
+<section id="life" class="pad"><div class="kicker" data-t="discover"></div><h2 data-t="life"></h2><div id="experiences" class="grid"></div></section>
+<footer><img src="crest.svg" width="64" alt=""><h2>Veloria Grand</h2><button data-help data-t="help"></button> · <a class="wa">WhatsApp ↗</a> · <a href="mailto:hello@kasimempire.com">hello@kasimempire.com</a><p data-t="demo"></p><a href="/#work">Kasim Elite Digital Global ↗</a></footer>
+</main><dialog aria-labelledby="title"><button id="close" class="circle" data-label="close">×</button><div id="content"></div></dialog></body></html>

@@ -7,8 +7,8 @@
 <link rel="preload" as="image" href="assets/hero.webp">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="site.css?v=supper2"><link rel="stylesheet" href="menu.css?v=supper2"><link rel="stylesheet" href="ops.css">
-<script src="site.js?v=supper2" defer></script><script src="menu-l10n.js" defer></script><script src="menu.js?v=supper2" defer></script><script src="ops.js?v=supper2" defer></script></head>
+<link rel="stylesheet" href="site.css?v=android-tour1"><link rel="stylesheet" href="menu.css?v=supper2"><link rel="stylesheet" href="ops.css">
+<script src="site.js?v=android-tour1" defer></script><script src="menu-l10n.js" defer></script><script src="menu.js?v=supper2" defer></script><script src="ops.js?v=supper2" defer></script></head>
 <body><a class="skip" href="#main" data-t="skip">Skip to content</a>
 <header class="mast">
  <a class="brand" href="#top"><img src="mark.svg" alt="" width="42" height="42"><span>SAVORÉA<small data-t="brandline">International dining</small></span></a>
@@ -37,13 +37,26 @@
 </section>
 <section id="tour" class="tour-section" aria-labelledby="tour-title">
  <header class="section-head wrap"><div><p class="kicker" data-t="tourK">02 / The dining rooms</p><h2 id="tour-title" data-t="tourHeading">An evening at SAVORÉA.</h2></div><p data-t="tourIntro">From the first welcome to the last light on the terrace. Swipe, choose a room or let the tour unfold.</p></header>
- <div class="tour-frame">
- <div class="tour-stage" data-a="tourHeading" id="tour-stage" aria-label="Restaurant tour">
-  <img class="tour-img is-on" src="assets/tour-01.webp" width="960" height="600" alt="" decoding="async" loading="lazy"><img class="tour-img" width="960" height="600" alt="" decoding="async">
-  <div class="tour-caption"><p class="kicker" id="tour-count">01 / 10</p><h3 id="tour-name">Grand entrance</h3></div>
+ <div id="tour-dock">
+  <div class="tour-frame" id="tour-viewer" role="region" aria-labelledby="tour-title">
+   <div class="tour-stage" id="tour-stage" data-a="tourHeading" aria-label="Restaurant tour">
+    <img class="tour-img is-on" src="assets/tour-01.webp" width="960" height="600" alt="" decoding="async" loading="lazy"><img class="tour-img" width="960" height="600" alt="" decoding="async">
+   </div>
+   <div class="tour-deck">
+    <div class="tour-caption"><p class="kicker" id="tour-count">01 / 10</p><h3 id="tour-name">Grand entrance</h3></div>
+    <div class="tour-tools">
+     <button id="tour-prev" type="button" aria-label="Previous room" data-a="prev">‹</button>
+     <button id="tour-play" type="button" class="button gold" data-t="play">Play tour</button>
+     <button id="tour-next" type="button" aria-label="Next room" data-a="next">›</button>
+     <label class="sr" for="tour-pick" data-t="chooseScene">Choose a room</label><select id="tour-pick"></select>
+     <button id="tour-full" type="button" aria-label="Full screen" title="Full screen" aria-pressed="false"><svg aria-hidden="true" viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.5"><path class="expand-glyph" d="M9 4H4v5m11-5h5v5M4 15v5h5m11-5v5h-5"/><path class="shrink-glyph" d="M4 9h5V4m11 5h-5V4M9 20v-5H4m11 5v-5h5"/></svg></button>
+     <progress id="tour-progress" aria-label="Tour progress" data-a="sceneProgress" max="10" value="1"></progress>
+    </div>
+    <p class="tour-rotate" data-t="rotateHint">Turn your phone sideways for a wider view.</p>
+   </div>
+  </div>
  </div>
-  <div class="tour-tools"><button id="tour-prev" type="button" aria-label="Previous room" data-a="prev">‹</button><button id="tour-play" type="button" class="button gold" data-t="play">Play tour</button><button id="tour-next" type="button" aria-label="Next room" data-a="next">›</button><progress id="tour-progress" data-a="tour" aria-label="Tour progress" max="10" value="1"></progress></div>
- </div>
+ <dialog id="tour-dialog" class="tour-dialog" aria-labelledby="tour-title"></dialog>
  <div class="wrap tour-ui">
   <div id="tour-scenes" class="tour-scenes"></div>
  </div>

@@ -87,11 +87,11 @@ const origins={
 const platedJollof={
  src:'assets/signature-jollof-party.webp',
  note:{
-  en:'Party serving suggestion: jollof with vegetables, grilled chicken, beef and fish. The vegan menu dish contains no meat or fish.',
-  ar:'اقتراح للتقديم في المناسبات: أرز جولوف بالخضروات مع الدجاج المشوي ولحم البقر والسمك. لا يحتوي طبق الجولوف النباتي في القائمة على لحم أو سمك.',
-  zh:'宴席摆盘示例：乔洛夫饭配蔬菜、烤鸡、牛肉和鱼。菜单上的纯素乔洛夫饭不含肉或鱼。',
-  fr:'Suggestion de présentation festive : riz jollof aux légumes, avec poulet grillé, bœuf et poisson. Le jollof végan du menu ne contient ni viande ni poisson.',
-  es:'Sugerencia de presentación festiva: arroz jollof con verduras, pollo a la parrilla, carne de res y pescado. El jollof vegano del menú no contiene carne ni pescado.'
+  en:'Party serving suggestion: jollof with grilled chicken and sliced vegetables. The vegan menu dish is served without chicken.',
+  ar:'اقتراح للتقديم في المناسبات: أرز جولوف مع الدجاج المشوي والخضروات المقطّعة إلى شرائح. يُقدَّم طبق الجولوف النباتي في القائمة دون دجاج.',
+  zh:'宴席摆盘示例：乔洛夫饭配烤鸡和切片蔬菜。菜单上的纯素乔洛夫饭不含鸡肉。',
+  fr:'Suggestion de présentation festive : riz jollof, poulet grillé et légumes émincés. Le jollof végan du menu est servi sans poulet.',
+  es:'Sugerencia de presentación festiva: arroz jollof con pollo a la parrilla y verduras en tiras. El jollof vegano del menú se sirve sin pollo.'
  }
 };
 let sigIndex=0,sigChange=0,selectedServing=false;

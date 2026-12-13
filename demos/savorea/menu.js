@@ -84,20 +84,31 @@ const origins={
  fr:'Nigeria|Nigeria|Arabie saoudite|Émirats arabes unis|Sichuan, Chine|Japon|France|Pérou',
  es:'Nigeria|Nigeria|Arabia Saudí|Emiratos Árabes Unidos|Sichuan, China|Japón|Francia|Perú'
 };
-let sigIndex=0,sigChange=0;
+const platedJollof={
+ src:'assets/signature-jollof-chicken.webp',
+ note:{
+  en:'Serving suggestion: grilled chicken shown. The vegan menu dish is served without chicken.',
+  ar:'اقتراح للتقديم: يظهر الدجاج المشوي في الصورة. يُقدَّم طبق الأرز النباتي في القائمة من دون دجاج.',
+  zh:'摆盘示例：图中搭配烤鸡。菜单上的纯素乔洛夫饭不含鸡肉。',
+  fr:'Suggestion de présentation : poulet grillé en photo. Le jollof végan du menu est servi sans poulet.',
+  es:'Sugerencia de presentación: se muestra pollo a la parrilla. El arroz jollof vegano del menú se sirve sin pollo.'
+ }
+};
+let sigIndex=0,sigChange=0,selectedServing=false;
 function signature(){
  const stage=$('sig-stage');if(!stage)return;
- const d=data.get(sig[sigIndex]),words=dish(d),image=stage.querySelector('img'),key=d[0],t=++sigChange,src='assets/dish-'+key+'.webp';
+ const d=data.get(sig[sigIndex]),words=dish(d),image=stage.querySelector('img'),key=d[0],t=++sigChange,withChicken=key==='jollof',src=withChicken?platedJollof.src:'assets/dish-'+key+'.webp';
  $('sig-region').textContent=String(sigIndex+1).padStart(2,'0')+' / 08 · '+origins[lang].split('|')[sigIndex];
  $('sig-name').textContent=words[0];$('sig-story').textContent=words[1];$('sig-view').textContent=txt('view');
  for(const b of stage.querySelectorAll('[data-sv-action="details"]')){b.dataset.svId=key;b.setAttribute('aria-label',txt('view')+': '+words[0]);}
- image.alt=words[0];
+ const serving=$('sig-serving');serving.hidden=!withChicken;serving.textContent=withChicken?platedJollof.note[lang]:'';
+ image.alt=withChicken?words[0]+'. '+platedJollof.note[lang]:words[0];
  if(image.getAttribute('src')!==src){let im=new Image();im.src=src;im.decode().then(()=>{if(t===sigChange){image.src=src;if(!matchMedia('(prefers-reduced-motion: reduce)').matches)image.animate([{opacity:.55},{opacity:1}],{duration:420});}}).catch(()=>{});}
  const tabs=$('sig-tabs');
  if(tabs.childElementCount!==sig.length){sig.forEach((_,n)=>{let b=make('button');b.type='button';b.addEventListener('click',()=>{sigIndex=n;signature();});tabs.append(b);});}
  [...tabs.children].forEach((b,n)=>{b.textContent=sigNames[lang][n];if(n===sigIndex)b.setAttribute('aria-current','true');else b.removeAttribute('aria-current');b.setAttribute('aria-label',dish(data.get(sig[n]))[0]);});
 }
-function openDish(d){if(!d)return;detail(d);const dialog=$('sv-dish-dialog');if(typeof dialog.showModal==='function'){if(!dialog.open)dialog.showModal();}else dialog.setAttribute('open','');}
+function openDish(d,serving=false){if(!d)return;detail(d,serving);const dialog=$('sv-dish-dialog');if(typeof dialog.showModal==='function'){if(!dialog.open)dialog.showModal();}else dialog.setAttribute('open','');}
 
 const make=(tag,cls,content)=>{const x=document.createElement(tag);if(cls)x.className=cls;if(content!==undefined)x.textContent=content;return x;};
 const button=(label,style,act,id)=>{const x=make('button','sv-btn'+(style?' '+style:''),label);x.type='button';x.dataset.svAction=act;if(id)x.dataset.svId=id;return x;};
@@ -118,15 +129,18 @@ function badges(d){
  if(d[6].includes('h'))x.append(make('span','sv-badge',txt('halal')));
  return x;
 }
-function detail(d){
+function detail(d,serving=false){
  const gallery=$('sv-dish-details');
  const name=make('h3',null,dish(d)[0]);name.id='sv-dish-name';name.lang=lang;
  const description=make('p',null,dish(d)[1]);description.lang=lang;
  const ingredient=make('p');const ingredients=make('span',null,dish(d)[2]);ingredients.lang=lang;
  ingredient.append(make('b',null,txt('ingredients')+': '),ingredients);
  const allergens=d[7]?d[7].split(',').map(a=>ALLERGENS[lang][a]).join(', '):txt('none');
- gallery.replaceChildren(photo(d,true),name,description,badges(d),ingredient,make('p',null,txt('allergens')+': '+allergens),make('p','sv-price',price(d[3])),button(txt('add'),'sv-gold','add',d[0]));
- selectedDish=d;
+ const picture=photo(d,true);
+ if(serving){picture.src=platedJollof.src;picture.alt=dish(d)[0]+'. '+platedJollof.note[lang];}
+ const servingNote=serving?[make('p','sv-note',platedJollof.note[lang])]:[];
+ gallery.replaceChildren(picture,...servingNote,name,description,badges(d),ingredient,make('p',null,txt('allergens')+': '+allergens),make('p','sv-price',price(d[3])),button(txt('add'),'sv-gold','add',d[0]));
+ selectedDish=d;selectedServing=serving;
 }
 function options(el,items){
  const prev=el.value;
@@ -214,9 +228,9 @@ function renderLang(){
  $('sv-budget-label').textContent=txt('budget')+' ('+currency+')';
  const cats=$('sv-categories');
  cats.replaceChildren(...C[lang].map((s,i)=>{const item=button(s,'','category',String(i));item.setAttribute('aria-pressed',String(i===category));return item;}));
- cards();refreshCart();conversation();signature();if(selectedDish&&$('sv-dish-dialog').open)detail(selectedDish);
+ cards();refreshCart();conversation();signature();if(selectedDish&&$('sv-dish-dialog').open)detail(selectedDish,selectedServing);
 }
-$('sig-stage')?.addEventListener('click',event=>{const btn=event.target.closest('[data-sv-action="details"]');if(btn)openDish(data.get(btn.dataset.svId));});
+$('sig-stage')?.addEventListener('click',event=>{const btn=event.target.closest('[data-sv-action="details"]');if(btn)openDish(data.get(btn.dataset.svId),btn.matches('.sig-image')&&btn.dataset.svId==='jollof');});
 root.addEventListener('click',e=>{
  const b=e.target.closest('[data-sv-action]');if(!b)return;
  const id=b.dataset.svId;

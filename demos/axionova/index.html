@@ -10,15 +10,18 @@
 <link rel="stylesheet" href="style.css">
 <script defer src="demo.js"></script>
 <style>
-#concept-film{background:radial-gradient(ellipse at 50% 5%,#10244b,transparent 70%),#050914;padding-block:clamp(32px,5vw,80px)}
-#concept-film .film-heading{text-align:center;margin:0 auto 1.5em;max-width:900px}
+#concept-film{background:radial-gradient(ellipse at 50% 5%,#10244b,transparent 70%),#050914;padding:clamp(24px,3.5vw,56px) 0}
+#concept-film .film-heading{text-align:center;margin:0 auto 1em;max-width:900px;padding-inline:var(--pad)}
 #concept-film .film-heading .label{justify-content:center}
 #concept-film h2{margin:.35em 0}
 #concept-film .film-heading p{margin:.6em auto 0}
-#concept-film .film-player{max-width:1400px;margin:auto;border:1px solid #8bb6ff45;border-radius:18px;overflow:hidden;background:#05070d;box-shadow:0 20px 70px #0008}
-#concept-film video{display:block;width:100%;height:auto;aspect-ratio:16/9;max-height:78vh;object-fit:contain;background:#05070d}
-#concept-film .film-links{display:flex;align-items:center;justify-content:space-between;gap:1em;flex-wrap:wrap;max-width:1400px;margin:1em auto 0}
-@media(max-width:700px){#concept-film .film-player{margin-inline:calc(-1 * var(--pad));border-radius:0;border-inline:0}#concept-film .film-heading h2{font-size:clamp(28px,8vw,42px)}#concept-film .film-links{justify-content:center;text-align:center}}
+#concept-film .film-player{width:100%;max-width:none;margin:0;border-block:1px solid #8bb6ff45;border-inline:0;border-radius:0;overflow:hidden;background:#05070d;box-shadow:0 20px 70px #0008}
+#concept-film video{display:block;width:100%;height:auto;aspect-ratio:16/9;max-height:none;object-fit:contain;background:#05070d}
+#concept-film .film-links{display:flex;align-items:center;justify-content:space-between;gap:1em;flex-wrap:wrap;max-width:1400px;margin:1em auto 0;padding-inline:var(--pad)}
+@media(max-width:700px){#concept-film .film-heading h2{font-size:clamp(28px,8vw,42px)}#concept-film .film-links{justify-content:center;text-align:center}}
+@media(max-width:700px) and (orientation:portrait){#concept-film video{aspect-ratio:9/16}}
+#concept-film video:not(.loaded){object-fit:cover}
+#concept-film video:fullscreen{object-fit:contain}
 </style>
 </head>
 <body>
@@ -48,8 +51,38 @@
 </div>
 <section id="concept-film" aria-labelledby="concept-film-title">
 <div class="film-heading"><div class="label">AXIONOVA AI / Concept film</div><h2 id="concept-film-title">Intelligence Beyond Limits.</h2><p>Experience the AXIONOVA AI vision in motion. Play the film with sound or explore the interactive tour below.</p></div>
-<div class="film-player"><video controls playsinline preload="none" poster="core.webp" aria-label="AXIONOVA AI concept film"><source src="AXIONOVA_AI_Premium_Website.mp4" type="video/mp4">Your browser does not support embedded video. <a href="AXIONOVA_AI_Premium_Website.mp4">Open the MP4 film.</a></video></div>
-<div class="film-links"><a href="AXIONOVA_AI_Premium_Website.mp4">Open video directly →</a><a class="btn glass" href="#tour">Explore the interactive tour →</a></div>
+<div class="film-player"><video controls playsinline preload="none" poster="core.webp" aria-label="AXIONOVA AI concept film"><source src="AXIONOVA_AI_Original_Portrait.mp4" type="video/mp4" media="(max-width: 700px) and (orientation: portrait)"><source src="AXIONOVA_AI_Original_Widescreen.mp4" type="video/mp4"><source src="AXIONOVA_AI_Premium_Website.mp4" type="video/mp4">Your browser does not support embedded video. <a href="AXIONOVA_AI_Premium_Website.mp4">Open the MP4 film.</a></video></div>
+<script>
+(() => {
+  const film = document.querySelector('#concept-film video');
+  const portrait = matchMedia(film.querySelector('source').media);
+  let position = 0, resume = false;
+  film.addEventListener('loadedmetadata', () => {
+    film.classList.add('loaded');
+    film.style.aspectRatio = film.videoWidth + ' / ' + film.videoHeight;
+    if (position) film.currentTime = position;
+    position = 0;
+    if (resume) film.play().catch(() => {});
+    resume = false;
+  });
+  function refresh() {
+    if (document.fullscreenElement || film.webkitDisplayingFullscreen) return;
+    const expected = film.querySelectorAll('source')[portrait.matches ? 0 : 1];
+    if (film.currentSrc === expected.src) return;
+    if (film.readyState) {
+      position = film.ended ? 0 : film.currentTime;
+      resume = !film.paused;
+    }
+    film.classList.remove('loaded');
+    film.style.removeProperty('aspect-ratio');
+    if (position || resume) film.preload = 'metadata';
+    film.load();
+  }
+  portrait.addEventListener('change', refresh);
+  document.addEventListener('fullscreenchange', refresh);
+})();
+</script>
+<div class="film-links"><a href="AXIONOVA_AI_Original_Widescreen.mp4">Open widescreen video →</a><a href="AXIONOVA_AI_Original_Portrait.mp4">Open portrait video →</a><a class="btn glass" href="#tour">Explore the interactive tour →</a></div>
 </section>
 <section id="tour" aria-label="Cinematic tour" tabindex="0">
 <div class="frame"><div id="film"></div><img loading="lazy" src="scene0.webp" alt=""></div>

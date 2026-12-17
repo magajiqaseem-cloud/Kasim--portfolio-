@@ -19,6 +19,7 @@
 #concept-film video{display:block;width:100%;height:auto;aspect-ratio:16/9;max-height:none;object-fit:contain;background:#05070d}
 #concept-film .film-links{display:flex;align-items:center;justify-content:space-between;gap:1em;flex-wrap:wrap;max-width:1400px;margin:1em auto 0;padding-inline:var(--pad)}
 @media(max-width:700px){#concept-film .film-heading h2{font-size:clamp(28px,8vw,42px)}#concept-film .film-links{justify-content:center;text-align:center}}
+@media(max-width:700px) and (orientation:portrait){#concept-film video{aspect-ratio:9/16}}
 </style>
 </head>
 <body>
@@ -48,8 +49,8 @@
 </div>
 <section id="concept-film" aria-labelledby="concept-film-title">
 <div class="film-heading"><div class="label">AXIONOVA AI / Concept film</div><h2 id="concept-film-title">Intelligence Beyond Limits.</h2><p>Experience the AXIONOVA AI vision in motion. Play the film with sound or explore the interactive tour below.</p></div>
-<div class="film-player"><video controls playsinline preload="none" poster="core.webp" aria-label="AXIONOVA AI concept film"><source src="AXIONOVA_AI_Premium_Website.mp4" type="video/mp4">Your browser does not support embedded video. <a href="AXIONOVA_AI_Premium_Website.mp4">Open the MP4 film.</a></video></div>
-<div class="film-links"><a href="AXIONOVA_AI_Premium_Website.mp4">Open video directly →</a><a class="btn glass" href="#tour">Explore the interactive tour →</a></div>
+<div class="film-player"><video controls playsinline preload="none" poster="core.webp" aria-label="AXIONOVA AI concept film"><source src="AXIONOVA_AI_Original_Portrait.mp4" type="video/mp4" media="(max-width: 700px) and (orientation: portrait)"><source src="AXIONOVA_AI_Original_Widescreen.mp4" type="video/mp4"><source src="AXIONOVA_AI_Premium_Website.mp4" type="video/mp4">Your browser does not support embedded video. <a href="AXIONOVA_AI_Premium_Website.mp4">Open the MP4 film.</a></video></div>
+<div class="film-links"><a href="AXIONOVA_AI_Original_Widescreen.mp4">Open widescreen video →</a><a href="AXIONOVA_AI_Original_Portrait.mp4">Open portrait video →</a><a class="btn glass" href="#tour">Explore the interactive tour →</a></div>
 </section>
 <section id="tour" aria-label="Cinematic tour" tabindex="0">
 <div class="frame"><div id="film"></div><img loading="lazy" src="scene0.webp" alt=""></div>

@@ -15,13 +15,44 @@
 #concept-film .film-heading .label{justify-content:center}
 #concept-film h2{margin:.35em 0}
 #concept-film .film-heading p{margin:.6em auto 0}
-#concept-film .film-player{width:100%;max-width:none;margin:0;border-block:1px solid #8bb6ff45;border-inline:0;border-radius:0;overflow:hidden;background:#05070d;box-shadow:0 20px 70px #0008}
-#concept-film video{display:block;width:100%;height:auto;aspect-ratio:16/9;max-height:none;object-fit:contain;background:#05070d}
+#concept-film .film-stage{
+  --film-height:clamp(285px,68svh,760px);
+  display:grid;grid-template-columns:minmax(0,1fr) calc(var(--film-height) * .5625) minmax(0,1fr);
+  grid-template-areas:"left film right";width:100%;border-block:1px solid #8bb6ff45;
+  background:#05070d;box-shadow:0 18px 60px #0007;
+}
+#concept-film .film-player{grid-area:film;min-width:0;position:relative;background:#05070d}
+#concept-film video{display:block;width:100%;height:auto;aspect-ratio:9/16;object-fit:contain;background:#05070d}
+#concept-film video:not(.film-ready){object-fit:cover}
+#concept-film video:fullscreen{width:100%;height:100%;object-fit:contain}
+#concept-film .film-wing{margin:0;position:relative;min-width:0;min-height:0;overflow:hidden;isolation:isolate;background:#0a1727}
+#concept-film .film-wing-left{grid-area:left;border-inline-end:1px solid #b4d6ff49}
+#concept-film .film-wing-right{grid-area:right;border-inline-start:1px solid #b4d6ff49}
+#concept-film .film-wing img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:52% 50%}
+#concept-film .film-wing-right img{object-position:45% 50%}
+#concept-film .film-wing::after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,#040810ee 0%,#08112040 38%,transparent 75%);pointer-events:none}
+#concept-film figcaption{position:absolute;z-index:1;inset:auto 0 0;padding:clamp(16px,3vw,50px);line-height:1.12}
+#concept-film figcaption span{display:block;margin-bottom:.8em;color:#a8dcff;font:700 .62rem/1.2 Arial,sans-serif;letter-spacing:.17em;text-transform:uppercase}
+#concept-film figcaption strong{display:block;color:#fff;font-size:clamp(18px,2.15vw,40px);font-weight:600;letter-spacing:-.035em}
+#concept-film .film-stage.is-revealed .film-wing img{animation:film-wing-reveal 4.6s ease-out both}
+@keyframes film-wing-reveal{0%{transform:scale(1.06);opacity:.78}100%{transform:scale(1);opacity:1}}
 #concept-film .film-links{display:flex;align-items:center;justify-content:space-between;gap:1em;flex-wrap:wrap;max-width:1400px;margin:1em auto 0;padding-inline:var(--pad)}
-@media(max-width:700px){#concept-film .film-heading h2{font-size:clamp(28px,8vw,42px)}#concept-film .film-links{justify-content:center;text-align:center}}
-@media(max-width:700px) and (orientation:portrait){#concept-film video{aspect-ratio:9/16}}
-#concept-film video:not(.loaded){object-fit:cover}
-#concept-film video:fullscreen{object-fit:contain}
+@media(max-width:700px){
+  #concept-film .film-stage{grid-template-columns:minmax(0,1fr) minmax(0,1fr);grid-template-areas:"film film" "left right";row-gap:1px}
+  #concept-film .film-player{width:100%;max-width:480px;margin-inline:auto}
+  #concept-film .film-wing{aspect-ratio:4/3}
+  #concept-film .film-wing-right{border-inline-start:0}
+  #concept-film figcaption{padding:12px}
+  #concept-film figcaption span{font-size:.58rem;letter-spacing:.12em}
+  #concept-film .film-heading h2{font-size:clamp(28px,8vw,42px)}
+  #concept-film .film-links{justify-content:center;text-align:center}
+}
+@media(max-width:700px) and (orientation:landscape){
+  #concept-film .film-stage{--film-height:clamp(180px,80svh,440px);grid-template-columns:minmax(0,1fr) calc(var(--film-height) * .5625) minmax(0,1fr);grid-template-areas:"left film right";row-gap:0}
+  #concept-film .film-wing{aspect-ratio:auto}
+  #concept-film .film-wing-right{border-inline-start:1px solid #b4d6ff49}
+}
+@media(prefers-reduced-motion:reduce){#concept-film .film-stage.is-revealed .film-wing img{animation:none}}
 </style>
 </head>
 <body>
@@ -51,35 +82,38 @@
 </div>
 <section id="concept-film" aria-labelledby="concept-film-title">
 <div class="film-heading"><div class="label">AXIONOVA AI / Concept film</div><h2 id="concept-film-title">Intelligence Beyond Limits.</h2><p>Experience the AXIONOVA AI vision in motion. Play the film with sound or explore the interactive tour below.</p></div>
-<div class="film-player"><video controls playsinline preload="none" poster="core.webp" aria-label="AXIONOVA AI concept film"><source src="AXIONOVA_AI_Original_Portrait.mp4" type="video/mp4" media="(max-width: 700px) and (orientation: portrait)"><source src="AXIONOVA_AI_Original_Widescreen.mp4" type="video/mp4"><source src="AXIONOVA_AI_Premium_Website.mp4" type="video/mp4">Your browser does not support embedded video. <a href="AXIONOVA_AI_Premium_Website.mp4">Open the MP4 film.</a></video></div>
+<div class="film-stage">
+  <div class="film-player">
+    <video controls playsinline preload="none" poster="core.webp" aria-label="AXIONOVA AI concept film">
+      <source src="AXIONOVA_AI_Original_Portrait.mp4" type="video/mp4">
+      <source src="AXIONOVA_AI_Original_Widescreen.mp4" type="video/mp4">
+      <source src="AXIONOVA_AI_Premium_Website.mp4" type="video/mp4">
+      Your browser does not support embedded video. <a href="AXIONOVA_AI_Original_Portrait.mp4">Open the portrait film.</a>
+    </video>
+  </div>
+  <figure class="film-wing film-wing-left">
+    <img src="scene0.webp" loading="lazy" decoding="async" alt="">
+    <figcaption><span>01 / AI at work</span><strong>Enterprise Command Center</strong></figcaption>
+  </figure>
+  <figure class="film-wing film-wing-right">
+    <img src="scene1.webp" loading="lazy" decoding="async" alt="">
+    <figcaption><span>02 / AI at work</span><strong>Intelligent Automation</strong></figcaption>
+  </figure>
+</div>
 <script>
 (() => {
-  const film = document.querySelector('#concept-film video');
-  const portrait = matchMedia(film.querySelector('source').media);
-  let position = 0, resume = false;
-  film.addEventListener('loadedmetadata', () => {
-    film.classList.add('loaded');
-    film.style.aspectRatio = film.videoWidth + ' / ' + film.videoHeight;
-    if (position) film.currentTime = position;
-    position = 0;
-    if (resume) film.play().catch(() => {});
-    resume = false;
-  });
-  function refresh() {
-    if (document.fullscreenElement || film.webkitDisplayingFullscreen) return;
-    const expected = film.querySelectorAll('source')[portrait.matches ? 0 : 1];
-    if (film.currentSrc === expected.src) return;
-    if (film.readyState) {
-      position = film.ended ? 0 : film.currentTime;
-      resume = !film.paused;
-    }
-    film.classList.remove('loaded');
-    film.style.removeProperty('aspect-ratio');
-    if (position || resume) film.preload = 'metadata';
-    film.load();
+  const stage = document.querySelector('#concept-film .film-stage');
+  const film = stage.querySelector('video');
+  film.addEventListener('loadedmetadata', () => film.classList.add('film-ready'));
+  if ('IntersectionObserver' in window) {
+    const reveal = new IntersectionObserver(entries => {
+      if (entries.some(entry => entry.isIntersecting)) {
+        stage.classList.add('is-revealed');
+        reveal.disconnect();
+      }
+    }, {threshold: .2});
+    reveal.observe(stage);
   }
-  portrait.addEventListener('change', refresh);
-  document.addEventListener('fullscreenchange', refresh);
 })();
 </script>
 <div class="film-links"><a href="AXIONOVA_AI_Original_Widescreen.mp4">Open widescreen video →</a><a href="AXIONOVA_AI_Original_Portrait.mp4">Open portrait video →</a><a class="btn glass" href="#tour">Explore the interactive tour →</a></div>

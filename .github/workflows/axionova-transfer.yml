@@ -1,0 +1,36 @@
+name: Assemble verified AXIONOVA films
+on:
+  push:
+    branches: [axionova-film-fullwidth-preview]
+    paths: [.github/workflows/axionova-transfer.yml]
+permissions:
+  contents: write
+jobs:
+  assemble:
+    runs-on: ubuntu-latest
+    timeout-minutes: 6
+    steps:
+      - name: Verify and store the two MP4 objects
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          api="repos/$GITHUB_REPOSITORY/git/blobs"
+          assemble() {
+            local digest="$1" expected="$2"
+            shift 2
+            : > film.mp4
+            for part in "$@"; do
+              gh api -H 'Accept: application/vnd.github.raw+json' "$api/$part" > part.bin
+              test "$(git hash-object part.bin)" = "$part"
+              cat part.bin >> film.mp4
+            done
+            echo "$digest  film.mp4" | sha256sum -c -
+            test "$(git hash-object film.mp4)" = "$expected"
+            python3 -c 'import json,base64;print(json.dumps(dict(encoding="base64",content=base64.b64encode(open("film.mp4","rb").read()).decode())))' > request.json
+            sha=$(gh api "$api" --input request.json --jq .sha)
+            echo "$sha"
+            test "$sha" = "$expected"
+          }
+          assemble 3e21771e39209376ba498fc19b6d3b84744ffd026fa53fd2eda98b3690b8185d 4a7c115ed06c812a8cc4201cfe3de7c307b6dde7 e74d9a0cf61ecee8c659ec409deca82910510435 75ec0df96a176b05a4ce08053f40189f935cf541 bf4607cb6b2b67becc3a3b68b3a94335c9ce44fc 9da548cb6400355d4e41c80017de460b2158cedf 45a1e896f2ac9c73b467e1abe4d1123062bc7428
+          assemble c542c8e19ebbaa72938f944a578b7a3c11ef44043331550075b79171c5f908d8 65a66df09b011964fc2144e9ee8e3787a49cd55d d85a56b5da978e5c5ba067067d2198356b799f4a a94943de2cdec5aa546b8e7d14d8857d33d8c1d0 a4af2017d3294d2b48c18157066d17faa0de945e ff717a50557232602112fdf46117dac3f8407b0b f3c2aab5b63fb87f525951c9d773aae545ed6484 7229ff6664a9f2550c54ab98c530c4469abcc097

@@ -20,6 +20,8 @@
 #concept-film .film-links{display:flex;align-items:center;justify-content:space-between;gap:1em;flex-wrap:wrap;max-width:1400px;margin:1em auto 0;padding-inline:var(--pad)}
 @media(max-width:700px){#concept-film .film-heading h2{font-size:clamp(28px,8vw,42px)}#concept-film .film-links{justify-content:center;text-align:center}}
 @media(max-width:700px) and (orientation:portrait){#concept-film video{aspect-ratio:9/16}}
+#concept-film video:not(.loaded){object-fit:cover}
+#concept-film video:fullscreen{object-fit:contain}
 </style>
 </head>
 <body>
@@ -50,6 +52,36 @@
 <section id="concept-film" aria-labelledby="concept-film-title">
 <div class="film-heading"><div class="label">AXIONOVA AI / Concept film</div><h2 id="concept-film-title">Intelligence Beyond Limits.</h2><p>Experience the AXIONOVA AI vision in motion. Play the film with sound or explore the interactive tour below.</p></div>
 <div class="film-player"><video controls playsinline preload="none" poster="core.webp" aria-label="AXIONOVA AI concept film"><source src="AXIONOVA_AI_Original_Portrait.mp4" type="video/mp4" media="(max-width: 700px) and (orientation: portrait)"><source src="AXIONOVA_AI_Original_Widescreen.mp4" type="video/mp4"><source src="AXIONOVA_AI_Premium_Website.mp4" type="video/mp4">Your browser does not support embedded video. <a href="AXIONOVA_AI_Premium_Website.mp4">Open the MP4 film.</a></video></div>
+<script>
+(() => {
+  const film = document.querySelector('#concept-film video');
+  const portrait = matchMedia(film.querySelector('source').media);
+  let position = 0, resume = false;
+  film.addEventListener('loadedmetadata', () => {
+    film.classList.add('loaded');
+    film.style.aspectRatio = film.videoWidth + ' / ' + film.videoHeight;
+    if (position) film.currentTime = position;
+    position = 0;
+    if (resume) film.play().catch(() => {});
+    resume = false;
+  });
+  function refresh() {
+    if (document.fullscreenElement || film.webkitDisplayingFullscreen) return;
+    const expected = film.querySelectorAll('source')[portrait.matches ? 0 : 1];
+    if (film.currentSrc === expected.src) return;
+    if (film.readyState) {
+      position = film.ended ? 0 : film.currentTime;
+      resume = !film.paused;
+    }
+    film.classList.remove('loaded');
+    film.style.removeProperty('aspect-ratio');
+    if (position || resume) film.preload = 'metadata';
+    film.load();
+  }
+  portrait.addEventListener('change', refresh);
+  document.addEventListener('fullscreenchange', refresh);
+})();
+</script>
 <div class="film-links"><a href="AXIONOVA_AI_Original_Widescreen.mp4">Open widescreen video →</a><a href="AXIONOVA_AI_Original_Portrait.mp4">Open portrait video →</a><a class="btn glass" href="#tour">Explore the interactive tour →</a></div>
 </section>
 <section id="tour" aria-label="Cinematic tour" tabindex="0">

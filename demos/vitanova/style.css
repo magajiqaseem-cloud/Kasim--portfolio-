@@ -155,6 +155,6 @@ aside button{min-width:0;overflow-wrap:anywhere;padding-inline-end:2px}
 @media(max-width:680px){
  .panorama{display:block;background:#062236}
  .wing,.motion{display:none}
- .panorama video{width:min(100%,51svh);margin:auto}
+ .panorama video{width:min(100%,calc((100svh - 48px) * 9 / 16));margin:auto}
  .cinema-head{justify-content:center;min-height:48px}
 }

@@ -89,7 +89,55 @@ const btn=(a,n,k='',c='')=>`<button class="${c}" data-act="${a}" aria-label="${t
 const book=()=>btn('book',5,'date','primary'), tour=()=>btn('tour',9,'play','outline')
 const options=(all=false)=>`<select id="dept" aria-label="${t(1)}">${all?`<option value="-1">${t(72)}</option>`:''}${photos.map((_,i)=>`<option value="${i}" ${!all&&department===i?'selected':''}>${t(13+i)}</option>`).join('')}</select>`
 const doctor=i=>`Dr. ${names[i]}`
+let closeCinema
+function startCinema(){
+ const stage=$('#cinema'), film=stage.querySelector('video'), motion=stage.querySelector('.motion')
+ const wings=[...stage.querySelectorAll('.wing')]
+ const groups=[[0,1,5,8,9],[3,2,4,6,7]]
+ const mobile=matchMedia('(max-width: 680px)')
+ let paused=matchMedia('(prefers-reduced-motion: reduce)').matches, visible=false, tick, index=0
+ function paint(){
+  if(mobile.matches)return
+  wings.forEach((wing,k)=>{
+   const id=groups[k][index],img=new Image()
+   img.alt=''
+   img.onload=()=>{
+    if(id!==groups[k][index] || !wing.isConnected)return
+    wing.querySelectorAll('img').forEach(old=>setTimeout(()=>old.remove(),1100))
+    wing.append(img)
+    wing.querySelector('span').textContent=t(23+id)
+   }
+   img.src=id+'.webp'
+  })
+ }
+ wings.forEach(wing=>wing.innerHTML='<span dir="auto"></span>')
+ function sync(){
+  clearInterval(tick)
+  const running=visible&&!paused&&!document.hidden&&!mobile.matches
+  stage.classList.toggle('still',!running)
+  motion.innerHTML=icon(paused?'play':'pause')+(paused?t(46):t(45))+' · '+['Gallery','المعرض','Galerie','图库'][lang]
+  if(running)tick=setInterval(()=>{index=(index+1)%5;paint()},4800)
+ }
+ motion.onclick=()=>{paused=!paused;sync()}
+ const observer=new IntersectionObserver(([entry])=>{
+  visible=entry.isIntersecting
+  if(visible && !wings[0].querySelector('img'))paint()
+  sync()
+ })
+ observer.observe(stage)
+ function resize(){if(visible)paint();sync()}
+ mobile.addEventListener('change',resize)
+ document.addEventListener('visibilitychange',sync)
+ closeCinema=()=>{
+  film.pause()
+  clearInterval(tick)
+  observer.disconnect()
+  mobile.removeEventListener('change',resize)
+  document.removeEventListener('visibilitychange',sync)
+ }
+}
 function render(){
+ closeCinema?.()
  document.documentElement.lang=langs[lang];document.documentElement.dir=lang===1?'rtl':'ltr'
  $('#page').innerHTML=`<a class="skip" href="#main">${t(70)}</a>
  <header><a class="logo" href="#" dir="ltr"><img src="mark.svg" alt=""><span>VITANOVA<small>GLOBAL</small></span></a>
@@ -101,12 +149,21 @@ function render(){
  <div class="slides" dir="ltr">${btn('left',44,'prev','only')}${btn('right',43,'next','only')}<strong>01</strong><div class="line"></div>03</div>
  <span class="demo">KEDG · ${t(71)}</span></section>
  <aside>${['doctors','book','video','portal'].map((a,i)=>`<button data-act="${a}">${icon(['doctor','date','video','user'][i])}${t([2,5,10,4][i])}${icon('next')}</button>`).join('')}</aside>${btn("guide",60,"ai","primary phoneGuide")}
+ <section id="cinema" aria-label="VITANOVA GLOBAL">
+ <div class="cinema-head"><div class="tag">Vitanova Global · 01:00</div>
+ <button type="button" class="motion"></button></div>
+ <div class="panorama" dir="ltr">
+ <div class="wing"></div>
+ <video playsinline controls preload="none" poster="vitanova.webp" src="vitanova.mp4" aria-label="VITANOVA GLOBAL — KEDG"></video>
+ <div class="wing"></div>
+ </div></section>
  <section class="section" id="care"><div class="tag">${t(12)}</div><h2>${t(11)}</h2><p>${t(38)}</p>
  <div class="cards">${photos.map((src,i)=>`<button data-act="detail" data-i="${i}"><img loading="lazy" src="${src}.webp" alt=""><span>${t(i+13)}${icon('next')}</span></button>`).join('')}</div></section>
  <section id="travel"><img loading="lazy" src="8.webp" alt=""><div><div class="tag">${t(3)}</div><h2>${t(33)}</h2><ol>${[34,35,36].map(i=>'<li>'+t(i)+'</li>').join('')}</ol>${btn('travel',37,'globe','primary')}</div></section></main>
  <footer><h2><a href="mailto:hello@kasimempire.com?subject=Discuss%20a%20healthcare%20project">${t(40)}</a></h2><p>${t(74)}</p><div class="row"><a class="primary" href="mailto:hello@kasimempire.com?subject=Vitanova%20inspired%20website%20request">${t(39)}</a><a href="mailto:hello@kasimempire.com?subject=Discuss%20a%20healthcare%20website">hello@kasimempire.com</a></div><p>${t(41)} <a href="https://kasimempire.com">Kasim Elite Digital Global ↗</a></p>${t(38)}</footer>
  ${btn('guide',60,'ai','only guide')}`
  hero(0)
+ startCinema()
 }
 function hero(step){
  slide=(slide+step+3)%3
@@ -117,7 +174,7 @@ function hero(step){
 }
 function panel(id,body){
  dialog.className='';dialog.innerHTML=btn('close',42,'close','only close')+`<div class="tag">${t(71)}</div><h2 id="title" tabindex="-1">${t(id)}</h2>${body}<p class="note">${t(38)}</p>`
- if(!dialog.open)dialog.showModal()
+ if(!dialog.open){$('#cinema video')?.pause();dialog.showModal()}
  $('#title').focus();dialog.scrollTop=0
 }
 function list(i=-1){
@@ -158,7 +215,7 @@ function action(a,i){
 }
 function start(){
  dialog.className='tour';dialog.innerHTML=`<div id="film"></div>${btn('close',42,'close','only close')}<div class="bar"><div class="tag">${t(71)} · <span id="count"></span></div><h2 id="title"></h2><div class="row" dir="ltr">${btn('prev',44,'prev','only')}${btn('toggle',45,'pause','only')}${btn('next',43,'next','only')}${document.fullscreenEnabled?btn('full',47,'full','only'):''}</div></div>`
- dialog.showModal();playing=true;show(0)
+ $('#cinema video')?.pause();dialog.showModal();playing=true;show(0)
 }
 async function show(n){
  clearTimeout(timer);const id=++version

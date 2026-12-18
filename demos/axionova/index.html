@@ -16,46 +16,55 @@
 #concept-film h2{margin:.35em 0}
 #concept-film .film-heading p{margin:.6em auto 0}
 #concept-film .film-stage{
-  --film-height:clamp(285px,68svh,760px);
+  --film-height:min(82vw, max(54vw, 98svh), 1200px);
   display:grid;grid-template-columns:minmax(0,1fr) calc(var(--film-height) * .5625) minmax(0,1fr);
   grid-template-areas:"left film right";width:100%;border-block:1px solid #8bb6ff45;
   background:#05070d;box-shadow:0 18px 60px #0007;
 }
 #concept-film .film-player{grid-area:film;min-width:0;position:relative;background:#05070d}
 #concept-film video{display:block;width:100%;height:auto;aspect-ratio:9/16;object-fit:contain;background:#05070d}
-#concept-film video:not(.film-ready){object-fit:cover}
+
 #concept-film video:fullscreen{width:100%;height:100%;object-fit:contain}
 #concept-film .film-wing{margin:0;position:relative;min-width:0;min-height:0;overflow:hidden;isolation:isolate;background:#0a1727}
 #concept-film .film-wing-left{grid-area:left;border-inline-end:1px solid #b4d6ff49}
 #concept-film .film-wing-right{grid-area:right;border-inline-start:1px solid #b4d6ff49}
-#concept-film .film-wing img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:52% 50%}
-#concept-film .film-wing-right img{object-position:45% 50%}
-#concept-film .film-wing::after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,#040810ee 0%,#08112040 38%,transparent 75%);pointer-events:none}
-#concept-film figcaption{position:absolute;z-index:1;inset:auto 0 0;padding:clamp(16px,3vw,50px);line-height:1.12}
-#concept-film figcaption span{display:block;margin-bottom:.8em;color:#a8dcff;font:700 .62rem/1.2 Arial,sans-serif;letter-spacing:.17em;text-transform:uppercase}
-#concept-film figcaption strong{display:block;color:#fff;font-size:clamp(18px,2.15vw,40px);font-weight:600;letter-spacing:-.035em}
-#concept-film .film-stage.is-revealed .film-wing img{animation:film-wing-reveal 4.6s ease-out both}
-@keyframes film-wing-reveal{0%{transform:scale(1.06);opacity:.78}100%{transform:scale(1);opacity:1}}
+#concept-film .film-wing img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .85s ease;transform:scale(1)}
+#concept-film .film-wing img.current{opacity:1;animation:film-push 6s ease-out both}
+#concept-film .film-wing img.outgoing{transform:scale(1.055)}
+#concept-film .film-wing.still img{animation-play-state:paused}
+@keyframes film-push{to{transform:scale(1.055)}}
+#concept-film .film-wing::after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,#020714 0%,#030b1bd9 13%,#07173533 52%,#07173522),linear-gradient(120deg,#34cdff22,transparent 36%);pointer-events:none}
+#concept-film figcaption{position:absolute;z-index:1;inset:auto 0 0;padding:clamp(14px,2vw,42px);line-height:1.12;color:white}
+#concept-film figcaption span,.film-cover small{display:block;color:#98e4ff;font:700 clamp(10px,.75vw,14px)/1.3 Arial,sans-serif;letter-spacing:.14em;text-transform:uppercase}
+#concept-film figcaption strong{display:block;margin:.42em 0 .7em;font-size:clamp(19px,2vw,38px);font-weight:600;letter-spacing:-.035em;text-wrap:balance}
+#concept-film .film-nav{display:flex;gap:6px}
+#concept-film .film-nav button{width:44px;height:44px;padding:0;border:1px solid #aadfff61;border-radius:50%;background:#091b34ad;color:white}
+#concept-film .film-nav button:hover{background:#115d9a}
+#concept-film .film-stage button:focus-visible{outline:3px solid #70edff;outline-offset:-4px}
+#concept-film .film-cover{position:absolute;inset:0 0 56px;width:100%;border:none;border-radius:0;display:flex;flex-direction:column;justify-content:center;gap:1em;background:linear-gradient(180deg,#04091a,transparent 28%,transparent 68%,#04091a 92%,transparent);box-shadow:none}
+#concept-film .film-cover[hidden]{display:none}
+#concept-film .film-cover b{position:absolute;top:10%;font-size:clamp(22px,2.2vw,44px);letter-spacing:.07em;color:white}
+#concept-film .film-cover small{position:absolute;bottom:11%}
+#concept-film .film-cover svg{margin-top:56px;width:24%;border-radius:50%;background:#030d24bd;border:1px solid #cbeaff;box-shadow:0 0 40px #21baff66}
+#concept-film video.opening{object-fit:cover}
 #concept-film .film-links{display:flex;align-items:center;justify-content:space-between;gap:1em;flex-wrap:wrap;max-width:1400px;margin:1em auto 0;padding-inline:var(--pad)}
-@media(min-width:541px) and (max-width:1000px) and (orientation:portrait){
-  #concept-film .film-stage{--film-height:clamp(280px,min(65vw,62svh),620px)}
-}
-@media(max-width:540px){
-  #concept-film .film-stage{grid-template-columns:minmax(0,1fr) minmax(0,1fr);grid-template-areas:"film film" "left right";row-gap:1px}
-  #concept-film .film-player{width:100%}
-  #concept-film .film-wing{aspect-ratio:4/3}
-  #concept-film .film-wing-right{border-inline-start:0}
-  #concept-film figcaption{padding:12px}
-  #concept-film figcaption span{font-size:.58rem;letter-spacing:.12em}
+@media(max-width:740px){
+  #concept-film .film-stage{grid-template-columns:repeat(2,minmax(0,1fr));grid-template-areas:"film film" "left right";row-gap:1px}
+  #concept-film .film-wing{aspect-ratio:3/5;width:100%;max-height:390px}
+  #concept-film figcaption{padding:12px 8px}
+  #concept-film figcaption strong{font-size:16px;min-height:2.25em}
+  #concept-film figcaption span{letter-spacing:.07em}
+  #concept-film .film-nav{gap:3px}
   #concept-film .film-heading h2{font-size:clamp(28px,8vw,42px)}
   #concept-film .film-links{justify-content:center;text-align:center}
 }
-@media(max-width:700px) and (orientation:landscape){
-  #concept-film .film-stage{--film-height:clamp(180px,80svh,440px);grid-template-columns:minmax(0,1fr) calc(var(--film-height) * .5625) minmax(0,1fr);grid-template-areas:"left film right";row-gap:0}
-  #concept-film .film-wing{aspect-ratio:auto}
-  #concept-film .film-wing-right{border-inline-start:1px solid #b4d6ff49}
+@media(max-width:339px){
+  #concept-film .film-stage{grid-template-columns:100%;grid-template-areas:"film" "left" "right"}
+  #concept-film .film-wing{aspect-ratio:5/4}
 }
-@media(prefers-reduced-motion:reduce){#concept-film .film-stage.is-revealed .film-wing img{animation:none}}
+@media(prefers-reduced-motion:reduce){
+  #concept-film .film-wing img,#concept-film .film-wing img.current{animation:none;transition:none;transform:none}
+}
 </style>
 </head>
 <body>
@@ -93,13 +102,18 @@
       <source src="AXIONOVA_AI_Premium_Website.mp4" type="video/mp4">
       Your browser does not support embedded video. <a href="AXIONOVA_AI_Original_Portrait.mp4">Open the portrait film.</a>
     </video>
+    <button hidden class="film-cover" aria-label="Play AXIONOVA film with sound">
+      <b>AXIONOVA AI</b>
+      <svg viewBox="0 0 80 80" aria-hidden="true"><path fill="white" d="M32 24L56 40 32 56Z"/></svg>
+      <small>Play film · 01:04</small>
+    </button>
   </div>
   <figure class="film-wing film-wing-left">
-    <img src="scene0.webp" loading="lazy" decoding="async" alt="">
+    <img class="current" src="scene0.webp" loading="lazy" decoding="async" alt="">
     <figcaption><span>01 / AI at work</span><strong>Enterprise Command Center</strong></figcaption>
   </figure>
   <figure class="film-wing film-wing-right">
-    <img src="scene1.webp" loading="lazy" decoding="async" alt="">
+    <img class="current" src="scene1.webp" loading="lazy" decoding="async" alt="">
     <figcaption><span>02 / AI at work</span><strong>Intelligent Automation</strong></figcaption>
   </figure>
 </div>
@@ -107,16 +121,99 @@
 (() => {
   const stage = document.querySelector('#concept-film .film-stage');
   const film = stage.querySelector('video');
-  film.addEventListener('loadedmetadata', () => film.classList.add('film-ready'));
-  if ('IntersectionObserver' in window) {
-    const reveal = new IntersectionObserver(entries => {
-      if (entries.some(entry => entry.isIntersecting)) {
-        stage.classList.add('is-revealed');
-        reveal.disconnect();
-      }
-    }, {threshold: .2});
-    reveal.observe(stage);
+  const cover = stage.querySelector('.film-cover');
+  const motion = matchMedia('(prefers-reduced-motion: reduce)');
+  function setCover(visible) {
+    cover.hidden = !visible;
+    film.classList.toggle('opening', visible);
   }
+  setCover(true);
+  cover.onclick = () => film.play().catch(() => setCover(false));
+  film.onplay = () => setCover(false);
+
+  function showcase(side, label, scenes, delay) {
+    const wing = stage.querySelector('.film-wing-' + side);
+    const caption = wing.querySelector('figcaption');
+    const nav = document.createElement('div');
+    nav.className = 'film-nav';
+    caption.append(nav);
+    const first = wing.querySelector('img');
+    const second = first.cloneNode(false);
+    second.removeAttribute('src');
+    second.className = '';
+    second.loading = 'eager';
+    first.after(second);
+    let active = first, index = 0, timer, revision = 0;
+    let paused = motion.matches, visible = false;
+    const paths = {
+      Previous:'M15 5L8 12l7 7', Next:'M9 5l7 7-7 7',
+      Pause:'M9 5v14M15 5v14', Play:'M7 4l12 8-12 8Z'
+    };
+    function icon(button, action) {
+      const name = action + ' ' + label + ' slide' + (['Play','Pause'].includes(action) ? 'show' : '');
+      button.setAttribute('aria-label', name);
+      button.title = name;
+      button.innerHTML = '<svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2" d="'+paths[action]+'"/></svg>';
+    }
+    function control(action, handler) {
+      const button = document.createElement('button');
+      icon(button, action);
+      button.onclick = handler;
+      nav.append(button);
+      return button;
+    }
+    function describe() {
+      caption.querySelector('span').textContent = label + ' · 0' + (index+1) + ' / 05';
+      caption.querySelector('strong').textContent = scenes[index][1];
+    }
+    function schedule(initial = false) {
+      clearTimeout(timer);
+      if (visible && !paused) timer = setTimeout(() => change(1), 4600 + (initial ? delay : 0));
+    }
+    async function change(step) {
+      clearTimeout(timer);
+      const request = ++revision;
+      const next = (index + step + scenes.length) % scenes.length;
+      const incoming = active === first ? second : first;
+      incoming.src = 'scene' + scenes[next][0] + '.webp';
+      try { await incoming.decode(); }
+      catch { if (request === revision) schedule(); return; }
+      if (request !== revision) return;
+      active.className = 'outgoing';
+      incoming.className = 'current';
+      active = incoming;
+      index = next;
+      describe();
+      schedule();
+    }
+    function playback(stop) {
+      paused = stop;
+      revision++;
+      wing.classList.toggle('still', paused || !visible);
+      icon(toggle, paused ? 'Play' : 'Pause');
+      schedule(true);
+    }
+    control('Previous', () => change(-1));
+    const toggle = control('Pause', () => playback(!paused));
+    control('Next', () => change(1));
+    describe();
+    playback(paused);
+    motion.addEventListener('change', () => playback(motion.matches));
+    new IntersectionObserver(([entry]) => {
+      visible = entry.isIntersecting;
+      wing.classList.toggle('still', paused || !visible);
+      schedule(true);
+    }).observe(wing);
+  }
+
+  showcase('left', 'Strategy', [
+    [0,'Enterprise Command Center'], [3,'Predictive Analytics'],
+    [6,'Secure Infrastructure'], [4,'Executive Decisions'], [9,'Connected Cities']
+  ], -550);
+  showcase('right', 'Automation', [
+    [1,'Intelligent Robotics'], [2,'AI-Assisted Support'],
+    [5,'Document Processing'], [8,'Precision Assembly'], [7,'Smart Payments']
+  ], 400);
 })();
 </script>
 <div class="film-links"><a href="AXIONOVA_AI_Original_Widescreen.mp4">Open widescreen video →</a><a href="AXIONOVA_AI_Original_Portrait.mp4">Open portrait video →</a><a class="btn glass" href="#tour">Explore the interactive tour →</a></div>

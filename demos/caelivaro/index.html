@@ -19,14 +19,19 @@
 <style>
 .cv-cinema{margin:34px 0 22px;padding:clamp(10px,2vw,24px);background:radial-gradient(ellipse at top,#1b2b40,#090e18 65%);border:1px solid #e9c99566;border-radius:8px;color:#f4f0e9}
 .cv-head{text-align:center;margin:0 0 20px}.cv-head h3{font-size:clamp(28px,4vw,54px)}.cv-head p:last-child{color:#c2cad7;margin:8px auto 0;max-width:64ch}
-.cv-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.22fr) minmax(0,1fr);align-items:stretch;gap:clamp(6px,1.1vw,16px)}
+.cv-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));max-width:clamp(750px,135svh,1220px);margin:auto;align-items:stretch;gap:clamp(6px,1.1vw,16px)}
 .cv-panel{position:relative;min-width:0;overflow:hidden;isolation:isolate;border:1px solid #e9c99555;border-radius:5px;background:#111b2a;margin:0;display:flex;flex-direction:column}
-.cv-side .cv-images{flex:1;min-height:0;position:relative;overflow:hidden;aspect-ratio:9/16}.cv-images img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;opacity:0;transition:opacity .75s ease;transform:scale(1);background:#0b101a}.cv-images img.cv-active{opacity:1}.cv-running .cv-active{animation:cv-drift 5s ease-in-out both}@keyframes cv-drift{from{transform:scale(1)}to{transform:scale(1.035)}}
-.cv-center{border-color:#e9c995;box-shadow:0 0 25px #d4af3720;justify-content:center}.cv-center video{display:block;width:100%;height:auto;aspect-ratio:9/16;object-fit:contain;background:#070b12}
+.cv-images{position:relative;aspect-ratio:9/16;overflow:hidden;touch-action:pan-y pinch-zoom}
+.cv-slide{position:absolute;inset:0;display:grid;grid-auto-rows:minmax(0,1fr);gap:2px;opacity:0;transition:opacity .75s ease;overflow:hidden}
+.cv-slide img{width:100%;height:100%;object-fit:cover;min-height:0}
+.cv-active{opacity:1}
+.cv-running .cv-active{animation:cv-drift 5s ease-in-out both}
+@keyframes cv-drift{from{transform:scale(1)}to{transform:scale(1.025)}}
+.cv-center{border-color:#e9c995;box-shadow:0 0 25px #d4af3720;justify-content:flex-start}.cv-center video{display:block;width:100%;height:auto;aspect-ratio:9/16;object-fit:contain;background:#070b12}
 .cv-panel figcaption{position:relative;padding:12px 10px;background:#0e1624;color:#e9c995;text-align:center;text-transform:uppercase;letter-spacing:.11em;font-size:.7rem;line-height:1.4;min-height:45px}
 .cv-controls{display:flex;justify-content:center;align-items:center;gap:8px;margin-top:12px;flex-wrap:wrap}.cv-note{color:#c2cad7;text-align:center;font-size:.83rem;margin:12px 0 0}.cv-note[hidden]{display:none}.cv-panel .cv-caption{display:block;color:#f4f0e9;letter-spacing:0;text-transform:none;font-size:.8rem;margin-top:4px}
-@media(max-width:720px){.cv-grid{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.cv-center{grid-column:1/-1;grid-row:1;width:min(100%,430px);justify-self:center}.cv-side .cv-images{aspect-ratio:4/3}.cv-panel figcaption{font-size:.62rem;padding:8px 4px}.cv-controls .button{white-space:normal;font-size:.8rem}.cv-cinema{padding:8px;margin-inline:0}}
-@media(prefers-reduced-motion:reduce){.cv-images img{transition:none!important;animation:none!important}}
+@media(max-width:720px){.cv-grid{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.cv-center{grid-column:1/-1;grid-row:1;width:min(100%,430px);justify-self:center}.cv-side figcaption{flex:1}.cv-panel figcaption{font-size:.62rem;padding:8px 4px}.cv-controls .button{white-space:normal;font-size:.8rem}.cv-cinema{padding:8px;margin-inline:0}}
+@media(prefers-reduced-motion:reduce){.cv-slide{transition:none!important;animation:none!important}}
 </style>
 </head>
 <body>
@@ -44,7 +49,7 @@
   <p class="eyebrow"><span></span>KEDG portfolio concept / No. 10</p>
   <h1 id="hero-title">Above <em>the ordinary.</em></h1>
   <p class="lede">Private aviation, imagined around the way you travel. Step aboard, compare aircraft and plan an illustrative charter.</p>
-  <div class="hero-actions"><a class="button gold" href="#showroom">Take a tour <span aria-hidden="true">↗︎</span></a><a class="button outline" href="#charter">Estimate a charter</a></div>
+  <div class="hero-actions"><a class="button gold" href="#showroom">Take a tour <span aria-hidden="true">↗︎</span></a><a class="button outline" href="#cinematic-film">Watch film · 0:40</a><a class="button outline" href="#charter">Estimate a charter</a></div>
  </div>
  <aside class="hero-index" aria-hidden="true"><b>01</b> / THE PRIVATE TERMINAL</aside>
 </section>
@@ -68,36 +73,92 @@
   <p class="sr" id="tour-a11y" aria-live="polite"></p>
  </div>
  <section class="cv-cinema" id="cinematic-film" aria-labelledby="cv-title">
- <header class="cv-head"><p class="eyebrow">CAELIVARO / GLOBAL AVIATION</p><h3 id="cv-title">The art of <em>private flight.</em></h3><p>Explore the aircraft and cabin while experiencing the original CAELIVARO cinematic film.</p></header>
+ <header class="cv-head"><p class="eyebrow">CAELIVARO / GLOBAL AVIATION</p><h3 id="cv-title">The art of <em>private flight.</em></h3><p>Play the film or browse the aircraft and cabin views.</p></header>
  <div class="cv-grid">
-  <figure class="cv-panel cv-side"><div class="cv-images"><img class="cv-active" src="assets/hero.webp" alt="" data-caption="Private terminal" decoding="async" >
-<img  src="assets/s6.webp" alt="" data-caption="S6 light jet" decoding="async" loading="lazy">
-<img  src="assets/g10.webp" alt="" data-caption="G10 super-midsize jet" decoding="async" loading="lazy">
-<img  src="assets/x14.webp" alt="" data-caption="X14 flagship" decoding="async" loading="lazy">
-<img  src="assets/CAELIVARO_Flight.webp" alt="" data-caption="Above the clouds" decoding="async" loading="lazy"></div><figcaption>Aircraft collection<span class="cv-caption">Private terminal</span></figcaption></figure>
-  <figure class="cv-panel cv-center"><video controls playsinline preload="none" width="720" height="1280" poster="assets/hero.webp" aria-label="CAELIVARO cinematic film with original audio"><source src="assets/CAELIVARO_Web_Optimized.mp4" type="video/mp4">Your browser does not support video.</video><figcaption>Original cinematic film<span class="cv-caption">Sound on with playback controls</span></figcaption></figure>
-  <figure class="cv-panel cv-side"><div class="cv-images"><img class="cv-active" src="assets/cabin.webp" alt="" data-caption="Grand cabin" decoding="async" >
-<img  src="assets/cockpit.webp" alt="" data-caption="Flight deck" decoding="async" loading="lazy">
-<img  src="assets/executive.webp" alt="" data-caption="Executive seating" decoding="async" loading="lazy">
-<img  src="assets/suite.webp" alt="" data-caption="Private suite" decoding="async" loading="lazy">
-<img  src="assets/CAELIVARO_Cabin.webp" alt="" data-caption="Cinematic cabin view" decoding="async" loading="lazy"></div><figcaption>Luxury interiors<span class="cv-caption">Grand cabin</span></figcaption></figure>
+  <figure class="cv-panel cv-side"><div class="cv-images">
+    <div class="cv-slide cv-active" data-caption="Above the clouds"><img loading="lazy" decoding="async" alt="" src="assets/CAELIVARO_Flight.webp"></div>
+    <div class="cv-slide" data-caption="Private terminal"><img loading="lazy" decoding="async" alt="" src="assets/x14.webp"><img loading="lazy" decoding="async" alt="" src="assets/hero.webp"><img loading="lazy" decoding="async" alt="" src="assets/s6.webp"></div>
+    <div class="cv-slide" data-caption="S6 light jet"><img loading="lazy" decoding="async" alt="" src="assets/hero.webp"><img loading="lazy" decoding="async" alt="" src="assets/s6.webp"><img loading="lazy" decoding="async" alt="" src="assets/g10.webp"></div>
+    <div class="cv-slide" data-caption="G10 super-midsize jet"><img loading="lazy" decoding="async" alt="" src="assets/s6.webp"><img loading="lazy" decoding="async" alt="" src="assets/g10.webp"><img loading="lazy" decoding="async" alt="" src="assets/x14.webp"></div>
+    <div class="cv-slide" data-caption="X14 flagship"><img loading="lazy" decoding="async" alt="" src="assets/g10.webp"><img loading="lazy" decoding="async" alt="" src="assets/x14.webp"><img loading="lazy" decoding="async" alt="" src="assets/hero.webp"></div>
+   </div><figcaption>Aircraft collection<span class="cv-caption">Above the clouds</span></figcaption></figure>
+  <figure class="cv-panel cv-center"><video controls playsinline preload="metadata" width="720" height="1280" poster="assets/CAELIVARO_Poster.jpg" aria-label="CAELIVARO cinematic film with original audio"><source src="assets/CAELIVARO_Web_Optimized.mp4" type="video/mp4">Your browser does not support video.</video><figcaption>Original cinematic film<span class="cv-caption">40 seconds · Play with sound</span></figcaption></figure>
+  <figure class="cv-panel cv-side"><div class="cv-images">
+    <div class="cv-slide cv-active" data-caption="Cinematic cabin view"><img loading="lazy" decoding="async" alt="" src="assets/CAELIVARO_Cabin.webp"></div>
+    <div class="cv-slide" data-caption="Grand cabin"><img loading="lazy" decoding="async" alt="" src="assets/suite.webp"><img loading="lazy" decoding="async" alt="" src="assets/cabin.webp"><img loading="lazy" decoding="async" alt="" src="assets/cockpit.webp"></div>
+    <div class="cv-slide" data-caption="Flight deck"><img loading="lazy" decoding="async" alt="" src="assets/cabin.webp"><img loading="lazy" decoding="async" alt="" src="assets/cockpit.webp"><img loading="lazy" decoding="async" alt="" src="assets/executive.webp"></div>
+    <div class="cv-slide" data-caption="Executive seating"><img loading="lazy" decoding="async" alt="" src="assets/cockpit.webp"><img loading="lazy" decoding="async" alt="" src="assets/executive.webp"><img loading="lazy" decoding="async" alt="" src="assets/suite.webp"></div>
+    <div class="cv-slide" data-caption="Private suite"><img loading="lazy" decoding="async" alt="" src="assets/executive.webp"><img loading="lazy" decoding="async" alt="" src="assets/suite.webp"><img loading="lazy" decoding="async" alt="" src="assets/cabin.webp"></div>
+   </div><figcaption>Luxury interiors<span class="cv-caption">Cinematic cabin view</span></figcaption></figure>
  </div>
  <div class="cv-controls"><button type="button" class="button outline" data-cv-step="-1" aria-label="Previous side images">← Previous</button><button type="button" class="button gold" data-cv-toggle aria-pressed="false">Play side tours</button><button type="button" class="button outline" data-cv-step="1" aria-label="Next side images">Next →</button></div>
  <p class="cv-note" data-cv-error hidden>The new film is unavailable. The original silent concept film remains available below.</p>
  <p class="cv-note">Concept imagery and film by Kasim Elite Digital Global. Aircraft and interiors are illustrative.</p>
 </section>
 <script>
-(()=>{const root=document.querySelector('#cinematic-film');if(!root)return;const video=root.querySelector('video'),btn=root.querySelector('[data-cv-toggle]'),reduce=matchMedia('(prefers-reduced-motion: reduce)');const panels=[...root.querySelectorAll('.cv-side')].map(p=>({p,imgs:[...p.querySelectorAll('img')],i:0}));let playing=false,visible=false,timer=0,manual=false;
-const good=im=>im.complete&&im.naturalWidth>0;
-function step(delta){panels.forEach(s=>{const count=s.imgs.length;for(let k=1;k<=count;k++){const n=(s.i+delta*k+count*2)%count;if(!good(s.imgs[n]))continue;s.imgs.forEach((im,j)=>im.classList.toggle('cv-active',j===n));s.i=n;s.p.querySelector('.cv-caption').textContent=s.imgs[n].dataset.caption;break;}});}
-function queue(){clearTimeout(timer);if(playing&&visible&&!document.hidden)timer=setTimeout(()=>{step(1);queue();},5000);}
-function set(v){playing=v;root.classList.toggle('cv-running',v);btn.textContent=v?'Pause side tours':'Play side tours';btn.setAttribute('aria-pressed',String(v));queue();}
-btn.addEventListener('click',()=>{manual=true;set(!playing);});root.querySelectorAll('[data-cv-step]').forEach(b=>b.addEventListener('click',()=>{manual=true;set(false);step(Number(b.dataset.cvStep));}));
-panels.forEach(s=>s.imgs.forEach(im=>{im.loading='eager';}));
-if('IntersectionObserver'in window){new IntersectionObserver(entries=>{visible=entries[0].isIntersecting;if(visible&&!manual&&!reduce.matches&&!playing)set(true);queue();},{threshold:.15}).observe(root);}else{visible=true;if(!reduce.matches)set(true);}
-document.addEventListener('visibilitychange',queue);reduce.addEventListener?.('change',e=>{if(e.matches)set(false);});
-const poster=new Image();poster.onload=()=>{video.poster=poster.src;};poster.src='assets/CAELIVARO_Poster.jpg';
-const error=()=>{root.querySelector('[data-cv-error]').hidden=false;};video.addEventListener('error',error);video.querySelector('source').addEventListener('error',error);
+(() => {
+ const root = document.querySelector('#cinematic-film');
+ const video = root.querySelector('video');
+ const btn = root.querySelector('[data-cv-toggle]');
+ const reduce = matchMedia('(prefers-reduced-motion: reduce)');
+ let playing = !reduce.matches, visible = false, timer, index = 0;
+ const panels = [...root.querySelectorAll('.cv-side')].map(panel => ({
+   slides: [...panel.querySelectorAll('.cv-slide')],
+   caption: panel.querySelector('.cv-caption')
+ }));
+ function step(delta) {
+   const count = panels[0].slides.length;
+   for (let k = 1; k < count; k++) {
+     const next = (index + delta*k + count) % count;
+     if (!panels.every(p => [...p.slides[next].children].every(im => im.naturalWidth))) continue;
+     for (const {slides, caption} of panels) {
+       slides[index].classList.remove('cv-active');
+       slides[next].classList.add('cv-active');
+       caption.textContent = (next ? 'Centre view · ' : '') + slides[next].dataset.caption;
+     }
+     index = next;
+     break;
+   }
+ }
+ function queue() {
+   clearTimeout(timer);
+   const running = playing && visible && !document.hidden;
+   root.classList.toggle('cv-running', running);
+   btn.textContent = playing ? 'Pause side tours' : 'Play side tours';
+   btn.setAttribute('aria-pressed', String(playing));
+   if (running) timer = setTimeout(() => { step(1); queue(); }, 5000);
+ }
+ function manual(delta) {
+   playing = false;
+   queue();
+   step(delta);
+ }
+ btn.addEventListener('click', () => { playing = !playing; queue(); });
+ root.querySelectorAll('[data-cv-step]').forEach(b =>
+   b.addEventListener('click', () => manual(Number(b.dataset.cvStep))));
+ root.querySelectorAll('.cv-images').forEach(box => {
+   let x;
+   box.addEventListener('pointerdown', e => {
+     x = e.clientX;
+     box.setPointerCapture(e.pointerId);
+   });
+   box.addEventListener('pointerup', e => {
+     if (Math.abs(e.clientX - x) > 36) manual(e.clientX < x ? 1 : -1);
+   });
+ });
+ if ('IntersectionObserver' in window) {
+   new IntersectionObserver(([entry]) => {
+     visible = entry.isIntersecting;
+     queue();
+   }).observe(root.querySelector('.cv-grid'));
+ } else visible = true;
+ queue();
+ document.addEventListener('visibilitychange', queue);
+ reduce.addEventListener?.('change', () => { if (reduce.matches) { playing = false; queue(); } });
+ const short = document.querySelector('.film video');
+ video.addEventListener('play', () => short?.pause());
+ short?.addEventListener('play', () => video.pause());
+ const error=()=>{root.querySelector('[data-cv-error]').hidden=false;};video.addEventListener('error',error);video.querySelector('source').addEventListener('error',error);
 })();
 </script>
  <details class="film">

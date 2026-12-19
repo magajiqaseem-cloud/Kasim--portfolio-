@@ -39,6 +39,7 @@ times|Arrival & departure|الوصول والمغادرة|Arrivée et départ|�
 hours|Check-in from 3 pm. Check-out by noon. Luggage storage is available at reception.|الوصول من الثالثة عصراً والمغادرة قبل الظهر. يمكن حفظ الأمتعة في الاستقبال.|Arrivée dès 15 h, départ avant midi. Bagagerie à la réception.|下午3点起入住，中午12点前退房。前台提供行李寄存。
 wa|Ask KEDG about this design|اسأل KEDG عن التصميم|Contacter KEDG pour ce design|向 KEDG 咨询网站设计
 film|Twilight film|فيلم الغروب|Film du crépuscule|暮色短片
+watchFilm|Watch the Film|شاهد الفيلم|Voir le film|观看短片
 0|The resort|المنتجع|Le domaine|度假村
 1|Grand entrance|المدخل الرئيسي|Entrée principale|主入口
 2|Reception|الاستقبال|Réception|接待大厅

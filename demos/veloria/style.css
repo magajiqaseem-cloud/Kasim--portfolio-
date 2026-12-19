@@ -124,3 +124,5 @@ header{padding-inline:3%}.actions{gap:8px}.language select{width:44px}.gold{padd
 .hero-film:hover{background:var(--gold);color:var(--ink)}
 .hero-film:focus-visible{outline:2px solid #fff;outline-offset:4px}
 @media(max-width:620px){.hero-ctas{gap:10px 13px;margin-top:24px}.hero-film{font-size:10px;letter-spacing:.07em}}
+
+@media(max-width:620px){.hero-ctas{column-gap:10px}.hero-ctas #tour{gap:8px;letter-spacing:.08em}.hero-ctas #tour .circle{width:44px;height:44px;flex:none}.hero-film{padding-inline:.7em}}

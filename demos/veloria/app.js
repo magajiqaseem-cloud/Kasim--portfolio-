@@ -128,5 +128,8 @@ document.addEventListener('click',e=>{
  if('book'in d||d.reserve){$('#stay').scrollIntoView({block:'center'});start.focus({preventScroll:true});if(d.reserve){type.value=d.reserve;price.value=2000;cards()}}
  if(d.gallery)gallery(galleries[d.gallery])
  if(d.offer)gallery(offers.find(a=>a[0]===d.offer)[3])
- if(el.id==='film')openBox(`<video playsinline autoplay controls preload="none" width="720" height="1280" src="Veloria_Grand_Suites_GitHub_Optimized.mp4" poster="veloria-film-poster.webp" aria-labelledby="title"></video><h2 class="caption" id="title">${t('film')}</h2>`,false,true)
+ if(el.id==='film'){
+  openBox(`<video playsinline controls preload="none" width="720" height="1280" src="Veloria_Grand_Suites_GitHub_Optimized.mp4" poster="veloria-film-poster.webp" aria-labelledby="title"></video><h2 class="caption" id="title">${t('film')}</h2>`,false,true)
+  body.querySelector('video').play().catch(()=>{/* Native controls stay available if autoplay is blocked. */})
+ }
 })

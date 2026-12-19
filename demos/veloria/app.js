@@ -128,8 +128,48 @@ document.addEventListener('click',e=>{
  if('book'in d||d.reserve){$('#stay').scrollIntoView({block:'center'});start.focus({preventScroll:true});if(d.reserve){type.value=d.reserve;price.value=2000;cards()}}
  if(d.gallery)gallery(galleries[d.gallery])
  if(d.offer)gallery(offers.find(a=>a[0]===d.offer)[3])
- if(el.id==='film'||'film'in d){
-  openBox(`<video playsinline controls preload="none" width="720" height="1280" src="Veloria_Grand_Suites_GitHub_Optimized.mp4" poster="veloria-film-poster.webp" aria-labelledby="title"></video><h2 class="caption" id="title">${t('film')}</h2>`,false,true)
-  body.querySelector('video').play().catch(()=>{/* Native controls stay available if autoplay is blocked. */})
- }
+ if(el.id==='film'||'film'in d)cinematicFilm()
 })
+
+/* KEDG cinematic tour: original portrait film, distinct existing tour images on the sides. */
+function cinematicFilm(){
+ const left=[0,1,2,9,10,20],right=[4,6,7,8,12,14]
+ const sideMedia=matchMedia('(min-width: 700px) and (min-aspect-ratio: 1/1)')
+ let position=0,playing=!reduced.matches,revision=0
+ const slideMarkup=n=>`<figure class="film-slide"><img src="${n}.webp" alt=""><figcaption>${t(n)}</figcaption></figure>`
+ openBox(`<div class="film-stage" dir="ltr">
+  <div class="film-side" id="film-left">${slideMarkup(left[0])}</div>
+  <div class="film-center"><h2 class="film-title" id="title">${t('film')}</h2><video playsinline controls preload="none" width="720" height="1280" src="Veloria_Grand_Suites_GitHub_Optimized.mp4" poster="veloria-film-poster.webp" aria-labelledby="title"></video></div>
+  <div class="film-side" id="film-right">${slideMarkup(right[0])}</div>
+  <button type="button" id="film-slides-toggle" class="film-slides-toggle" aria-pressed="false"></button>
+ </div>`,false,true)
+ const stage=$('.film-stage'),toggle=$('#film-slides-toggle'),video=stage.querySelector('video')
+ const stamp=sequence
+ function frame(){
+  if(!sideMedia.matches||document.hidden||!dialog.open)return
+  position=(position+1)%left.length
+  const current=++revision
+  ;[[stage.querySelector('#film-left'),left[position]],[stage.querySelector('#film-right'),right[position]]].forEach(async ([side,n])=>{
+   const figure=document.createElement('figure')
+   figure.className='film-slide film-enter'
+   const img=new Image(),caption=document.createElement('figcaption')
+   img.alt='';img.src=n+'.webp';caption.textContent=t(n);figure.append(img,caption)
+   try{await img.decode()}catch{return}
+   if(sequence!==stamp||revision!==current||!dialog.open||!stage.isConnected)return
+   // Keep the previous opaque image underneath until the new image has fully faded in.
+   const finish=()=>{while(side.contains(figure)&&side.firstElementChild!==figure)side.firstElementChild.remove()}
+   figure.addEventListener('animationend',finish,{once:true})
+   side.append(figure)
+   if(reduced.matches)finish()
+  })
+ }
+ function run(on){
+  playing=on;clearInterval(timer)
+  toggle.textContent=(on?'❚❚ ':'▷ ')+t(on?'pause':'play')+' · '+t('gallery')
+  toggle.setAttribute('aria-pressed',String(!on))
+  if(on)timer=setInterval(frame,4000)
+ }
+ toggle.onclick=()=>run(!playing)
+ run(playing)
+ video.play().catch(()=>{/* Native controls remain available when autoplay is blocked. */})
+}

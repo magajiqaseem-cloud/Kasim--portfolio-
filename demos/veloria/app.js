@@ -156,8 +156,11 @@ function cinematicFilm(){
    img.alt='';img.src=n+'.webp';caption.textContent=t(n);figure.append(img,caption)
    try{await img.decode()}catch{return}
    if(sequence!==stamp||revision!==current||!dialog.open||!stage.isConnected)return
-   const old=side.lastElementChild
-   side.append(figure);setTimeout(()=>old?.remove(),800)
+   // Keep the previous opaque image underneath until the new image has fully faded in.
+   const finish=()=>{while(side.contains(figure)&&side.firstElementChild!==figure)side.firstElementChild.remove()}
+   figure.addEventListener('animationend',finish,{once:true})
+   side.append(figure)
+   if(reduced.matches)finish()
   })
  }
  function run(on){

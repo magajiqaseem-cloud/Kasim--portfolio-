@@ -45,8 +45,8 @@ menu.onclick=()=>toggle(menu.getAttribute('aria-expanded')!=='true')
 document.addEventListener('keydown',e=>{if(e.key==='Escape')toggle(false)})
 let timer,sequence=0
 function clear(){clearInterval(timer);sequence++;dialog.onkeydown=null;body.querySelector('video')?.pause()}
-function openBox(html,wide=false){
- clear();dialog.classList.toggle('wide',wide);body.innerHTML=html
+function openBox(html,wide=false,film=false){
+ clear();dialog.classList.toggle('wide',wide);dialog.classList.toggle('film-dialog',film);body.innerHTML=html
  if(!dialog.open)dialog.showModal()
  dialog.scrollTop=0
  $('#close').focus({preventScroll:true})
@@ -128,5 +128,5 @@ document.addEventListener('click',e=>{
  if('book'in d||d.reserve){$('#stay').scrollIntoView({block:'center'});start.focus({preventScroll:true});if(d.reserve){type.value=d.reserve;price.value=2000;cards()}}
  if(d.gallery)gallery(galleries[d.gallery])
  if(d.offer)gallery(offers.find(a=>a[0]===d.offer)[3])
- if(el.id==='film')openBox(`<video playsinline autoplay controls preload="none" src="evening.mp4" poster="small.webp"></video><h2 class="caption" id="title">${t('film')}</h2>`,true)
+ if(el.id==='film')openBox(`<video playsinline autoplay controls preload="none" width="720" height="1280" src="Veloria_Grand_Suites_GitHub_Optimized.mp4" poster="veloria-film-poster.webp" aria-labelledby="title"></video><h2 class="caption" id="title">${t('film')}</h2>`,false,true)
 })

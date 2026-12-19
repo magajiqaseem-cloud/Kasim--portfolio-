@@ -28,6 +28,19 @@
 <link rel="stylesheet" href="home-upgrade.css?v=20261110d">
 <link rel="stylesheet" href="hero-cinema.css?v=global-showcase">
 <link rel="stylesheet" href="aureon-flagship.css">
+<style>
+/* Keep the approved SUV in frame while preserving the shared carousel layout. */
+.cine .cine-slide.cine-aureon-suv > img{object-fit:contain}
+@media (min-width:701px){
+  .cine .cine-slide.cine-aureon-suv{display:grid;grid-template-rows:minmax(0,1fr) auto;background:#10131b}
+  .cine .cine-slide.cine-aureon-suv > img{position:relative;inset:auto;min-height:0}
+  .cine .cine-aureon-suv .cine-cap{position:relative;padding:clamp(14px,1.5vw,24px);background:#0d111b;border-top:1px solid #d4af3759}
+}
+@media (prefers-reduced-motion:no-preference){
+  .cine.is-live .cine-slide.cine-aureon-suv:is(.is-on,.is-prev)[data-kb="in"] > img{animation-name:kedg-suv-reveal}
+  @keyframes kedg-suv-reveal{from{transform:scale(.98)}to{transform:scale(1)}}
+}
+</style>
 <script>document.documentElement.classList.add('js')</script>
 <script src="app.js?v=20261111w" defer></script>
 <script src="hero-cinema.js?v=global-showcase" defer></script>
@@ -190,21 +203,13 @@ html{scroll-behavior:smooth}
           <figure class="cine" aria-roledescription="carousel" aria-label="Concept projects by Kasim Elite Digital Global">
             <div class="cine-glow" aria-hidden="true"></div>
             <div class="cine-stage">
-              <div class="cine-slide is-on" data-kb="in">
-                <img src="assets/cinema/aureon-720.webp" srcset="assets/cinema/aureon-720.webp 720w, assets/cinema/aureon-1600.webp 1600w" sizes="(min-width: 1400px) 1320px, 94vw" width="1672" height="941" alt="Midnight-blue grand touring coupé under gold showroom lights" decoding="async" fetchpriority="high">
+              <div class="cine-slide cine-aureon-suv is-on" data-kb="in">
+                <img src="demos/aureon/inventory/tr.webp" width="880" height="495" alt="Golden SUV concept vehicle in the Aureon Motors showroom" decoding="async" fetchpriority="high">
                 <div class="cine-cap"><p class="cine-kick">Aureon Motors &middot; Automotive</p><p class="cine-title">The showroom, after hours</p><a class="cine-link" href="demos/aureon/" target="_blank" rel="noopener" data-demo="aureon">View live concept<span class="sr-only"> of Aureon Motors (opens in a new tab)</span><span aria-hidden="true"> &rarr;</span></a></div>
-              </div>
-              <div class="cine-slide cine-ui" data-kb="drift" inert>
-                <div class="cine-ui-frame"><div class="cine-ui-bar" aria-hidden="true"><i></i><i></i><i></i><span>vaultra-dashboard-kedg.lovable.app</span></div><img src="img-work-screen-vaultra.webp" width="960" height="540" alt="Vaultra, a neobank dashboard concept showing balance, spending analytics and cards" decoding="async" loading="lazy"></div>
-                <div class="cine-cap"><p class="cine-kick">Vaultra &middot; Fintech</p><p class="cine-title">A clearer view of your money</p><a class="cine-link" href="https://vaultra-dashboard-kedg.lovable.app" target="_blank" rel="noopener" data-demo="vaultra">View live concept<span class="sr-only"> of Vaultra (opens in a new tab)</span><span aria-hidden="true"> &rarr;</span></a></div>
               </div>
               <div class="cine-slide" data-kb="left" inert>
                 <img src="assets/cinema/palmstone-waterfront-720.webp" srcset="assets/cinema/palmstone-waterfront-720.webp 720w, assets/cinema/palmstone-waterfront-1600.webp 1600w" sizes="(min-width: 1400px) 1320px, 94vw" width="1752" height="897" alt="Two-storey waterfront villa and infinity pool at blue hour" decoding="async" loading="lazy">
                 <div class="cine-cap"><p class="cine-kick">Palmstone Estates &middot; Real estate</p><p class="cine-title">A waterfront arrival</p><a class="cine-link" href="demos/palmstone/" target="_blank" rel="noopener" data-demo="palmstone">View live concept<span class="sr-only"> of Palmstone Estates (opens in a new tab)</span><span aria-hidden="true"> &rarr;</span></a></div>
-              </div>
-              <div class="cine-slide cine-ui" data-kb="rise" inert>
-                <div class="cine-ui-frame"><div class="cine-ui-bar" aria-hidden="true"><i></i><i></i><i></i><span>nexacoin-landing-kedg.lovable.app</span></div><img src="img-work-screen-nexacoin.webp" width="960" height="540" alt="NexaCoin, a crypto exchange landing page concept" decoding="async" loading="lazy"></div>
-                <div class="cine-cap"><p class="cine-kick">NexaCoin &middot; Crypto</p><p class="cine-title">An exchange built around clarity</p><a class="cine-link" href="https://nexacoin-landing-kedg.lovable.app" target="_blank" rel="noopener" data-demo="nexacoin">View live concept<span class="sr-only"> of NexaCoin (opens in a new tab)</span><span aria-hidden="true"> &rarr;</span></a></div>
               </div>
               <div class="cine-slide cine-ui" data-kb="drift" inert>
                 <div class="cine-ui-frame"><div class="cine-ui-bar" aria-hidden="true"><i></i><i></i><i></i><span>kasimempire.com/demos/dunemark</span></div><img src="img-work-screen-dunemark.webp" width="1280" height="720" alt="Dunemark, a Dubai freight company website concept with live shipment tracking" decoding="async" loading="lazy"></div>
@@ -236,6 +241,14 @@ html{scroll-behavior:smooth}
                 <div class="cine-cap"><p class="cine-kick">AXIONOVA AI &middot; Enterprise AI</p><p class="cine-title">Intelligence beyond limits</p><a class="cine-link" href="demos/axionova/" target="_blank" rel="noopener" data-demo="axionova">View live concept<span class="sr-only"> of AXIONOVA AI (opens in a new tab)</span><span aria-hidden="true"> &rarr;</span></a></div>
               </div>
 
+              <div class="cine-slide cine-ui" data-kb="drift" inert>
+                <div class="cine-ui-frame"><div class="cine-ui-bar" aria-hidden="true"><i></i><i></i><i></i><span>vaultra-dashboard-kedg.lovable.app</span></div><img src="img-work-screen-vaultra.webp" width="960" height="540" alt="Vaultra, a neobank dashboard concept showing balance, spending analytics and cards" decoding="async" loading="lazy"></div>
+                <div class="cine-cap"><p class="cine-kick">Vaultra &middot; Fintech</p><p class="cine-title">A clearer view of your money</p><a class="cine-link" href="https://vaultra-dashboard-kedg.lovable.app" target="_blank" rel="noopener" data-demo="vaultra">View live concept<span class="sr-only"> of Vaultra (opens in a new tab)</span><span aria-hidden="true"> &rarr;</span></a></div>
+              </div>
+              <div class="cine-slide cine-ui" data-kb="rise" inert>
+                <div class="cine-ui-frame"><div class="cine-ui-bar" aria-hidden="true"><i></i><i></i><i></i><span>nexacoin-landing-kedg.lovable.app</span></div><img src="img-work-screen-nexacoin.webp" width="960" height="540" alt="NexaCoin, a crypto exchange landing page concept" decoding="async" loading="lazy"></div>
+                <div class="cine-cap"><p class="cine-kick">NexaCoin &middot; Crypto</p><p class="cine-title">An exchange built around clarity</p><a class="cine-link" href="https://nexacoin-landing-kedg.lovable.app" target="_blank" rel="noopener" data-demo="nexacoin">View live concept<span class="sr-only"> of NexaCoin (opens in a new tab)</span><span aria-hidden="true"> &rarr;</span></a></div>
+              </div>
               <div class="cine-slide" data-kb="in" inert>
                 <img src="demos/savorea/assets/hero.webp" width="1680" height="945" alt="SAVORÉA dining room with emerald velvet seating and brass evening lighting" decoding="async" loading="lazy">
                 <div class="cine-cap"><p class="cine-kick">SAVORÉA International Dining &middot; Hospitality</p><p class="cine-title">The world at one table</p><a class="cine-link" href="demos/savorea/" target="_blank" rel="noopener" data-demo="savorea">View live concept<span class="sr-only"> of SAVORÉA International Dining (opens in a new tab)</span><span aria-hidden="true"> &rarr;</span></a></div>
@@ -243,12 +256,12 @@ html{scroll-behavior:smooth}
               <span class="cine-vignette" aria-hidden="true"></span>
             </div>
             <div class="cine-controls">
-              <div class="cine-segs"><button type="button" class="cine-seg is-on" aria-current="true" aria-label="Aureon Motors"><span>Aureon</span><i aria-hidden="true"></i></button><button type="button" class="cine-seg" aria-label="Vaultra"><span>Vaultra</span><i aria-hidden="true"></i></button><button type="button" class="cine-seg" aria-label="Palmstone Estates"><span>Palmstone</span><i aria-hidden="true"></i></button><button type="button" class="cine-seg" aria-label="NexaCoin"><span>NexaCoin</span><i aria-hidden="true"></i></button><button type="button" class="cine-seg" aria-label="Dunemark Logistics"><span>Dunemark</span><i aria-hidden="true"></i></button><button type="button" class="cine-seg" aria-label="NOVARYN Electronics"><span>NOVARYN</span><i aria-hidden="true"></i></button><button type="button" class="cine-seg" aria-label="VELORIA GRAND Hotels &amp; Resorts"><span>Veloria</span><i aria-hidden="true"></i></button><button type="button" class="cine-seg" aria-label="MAISON AUREL Luxury Shopping"><span>Maison Aurel</span><i aria-hidden="true"></i></button><button type="button" class="cine-seg" aria-label="VITANOVA GLOBAL Healthcare"><span>VITANOVA</span><i aria-hidden="true"></i></button><button type="button" class="cine-seg" aria-label="CAELIVARO Global Aviation"><span>CAELIVARO</span><i aria-hidden="true"></i></button><button type="button" class="cine-seg" aria-label="AXIONOVA AI"><span>Axionova</span><i aria-hidden="true"></i></button><button type="button" class="cine-seg" aria-label="SAVORÉA International Dining"><span>SAVORÉA</span><i aria-hidden="true"></i></button></div>
+              <div class="cine-segs"><button type="button" class="cine-seg is-on" aria-current="true" aria-label="Aureon Motors"><span>Aureon</span><i aria-hidden="true"></i></button><button type="button" class="cine-seg" aria-label="Palmstone Estates"><span>Palmstone</span><i aria-hidden="true"></i></button><button type="button" class="cine-seg" aria-label="Dunemark Logistics"><span>Dunemark</span><i aria-hidden="true"></i></button><button type="button" class="cine-seg" aria-label="NOVARYN Electronics"><span>NOVARYN</span><i aria-hidden="true"></i></button><button type="button" class="cine-seg" aria-label="VELORIA GRAND Hotels &amp; Resorts"><span>Veloria</span><i aria-hidden="true"></i></button><button type="button" class="cine-seg" aria-label="MAISON AUREL Luxury Shopping"><span>Maison Aurel</span><i aria-hidden="true"></i></button><button type="button" class="cine-seg" aria-label="VITANOVA GLOBAL Healthcare"><span>VITANOVA</span><i aria-hidden="true"></i></button><button type="button" class="cine-seg" aria-label="CAELIVARO Global Aviation"><span>CAELIVARO</span><i aria-hidden="true"></i></button><button type="button" class="cine-seg" aria-label="AXIONOVA AI"><span>Axionova</span><i aria-hidden="true"></i></button><button type="button" class="cine-seg" aria-label="Vaultra"><span>Vaultra</span><i aria-hidden="true"></i></button><button type="button" class="cine-seg" aria-label="NexaCoin"><span>NexaCoin</span><i aria-hidden="true"></i></button><button type="button" class="cine-seg" aria-label="SAVORÉA International Dining"><span>SAVORÉA</span><i aria-hidden="true"></i></button></div>
               <button type="button" class="cine-pause" aria-label="Pause the showcase"><span aria-hidden="true"></span></button>
             </div>
             <figcaption class="cine-note">Twelve interactive website concepts with fictional brands, sample data and AI-generated concept imagery.</figcaption>
           </figure>
-          <nav class="demo-links" aria-label="View live concepts"><a class="demo-links-label" href="portfolio#demos">All twelve interactive concepts</a><ul><li><a href="demos/aureon/" target="_blank" rel="noopener" data-demo="aureon">Aureon<span class="sr-only"> (Automotive demo, opens in a new tab)</span></a></li><li><a href="https://vaultra-dashboard-kedg.lovable.app" target="_blank" rel="noopener" data-demo="vaultra">Vaultra<span class="sr-only"> (Fintech demo, opens in a new tab)</span></a></li><li><a href="demos/palmstone/" target="_blank" rel="noopener" data-demo="palmstone">Palmstone<span class="sr-only"> (Real estate demo, opens in a new tab)</span></a></li><li><a href="https://nexacoin-landing-kedg.lovable.app" target="_blank" rel="noopener" data-demo="nexacoin">NexaCoin<span class="sr-only"> (Crypto demo, opens in a new tab)</span></a></li><li><a href="demos/dunemark/" target="_blank" rel="noopener" data-demo="dunemark">Dunemark<span class="sr-only"> (Logistics demo, opens in a new tab)</span></a></li><li><a href="novaryn/" target="_blank" rel="noopener" data-demo="novaryn">NOVARYN<span class="sr-only"> (Consumer electronics demo, opens in a new tab)</span></a></li><li><a href="demos/veloria/" target="_blank" rel="noopener" data-demo="veloria">Veloria<span class="sr-only"> (Luxury hospitality demo, opens in a new tab)</span></a></li><li><a href="demos/maison-aurel/" target="_blank" rel="noopener" data-demo="maison-aurel">Maison Aurel<span class="sr-only"> (Luxury retail demo, opens in a new tab)</span></a></li><li><a href="demos/vitanova/" target="_blank" rel="noopener" data-demo="vitanova">VITANOVA<span class="sr-only"> (Healthcare demo, opens in a new tab)</span></a></li><li><a href="demos/caelivaro/" target="_blank" rel="noopener" data-demo="caelivaro">CAELIVARO<span class="sr-only"> (Private aviation demo, opens in a new tab)</span></a></li><li><a href="demos/axionova/" target="_blank" rel="noopener" data-demo="axionova">Axionova<span class="sr-only"> (Enterprise AI demo, opens in a new tab)</span></a></li><li><a href="demos/savorea/" target="_blank" rel="noopener" data-demo="savorea">SAVORÉA<span class="sr-only"> (Restaurant demo, opens in a new tab)</span></a></li></ul></nav>
+          <nav class="demo-links" aria-label="View live concepts"><a class="demo-links-label" href="portfolio#demos">All twelve interactive concepts</a><ul><li><a href="demos/aureon/" target="_blank" rel="noopener" data-demo="aureon">Aureon<span class="sr-only"> (Automotive demo, opens in a new tab)</span></a></li><li><a href="demos/palmstone/" target="_blank" rel="noopener" data-demo="palmstone">Palmstone<span class="sr-only"> (Real estate demo, opens in a new tab)</span></a></li><li><a href="demos/dunemark/" target="_blank" rel="noopener" data-demo="dunemark">Dunemark<span class="sr-only"> (Logistics demo, opens in a new tab)</span></a></li><li><a href="novaryn/" target="_blank" rel="noopener" data-demo="novaryn">NOVARYN<span class="sr-only"> (Consumer electronics demo, opens in a new tab)</span></a></li><li><a href="demos/veloria/" target="_blank" rel="noopener" data-demo="veloria">Veloria<span class="sr-only"> (Luxury hospitality demo, opens in a new tab)</span></a></li><li><a href="demos/maison-aurel/" target="_blank" rel="noopener" data-demo="maison-aurel">Maison Aurel<span class="sr-only"> (Luxury retail demo, opens in a new tab)</span></a></li><li><a href="demos/vitanova/" target="_blank" rel="noopener" data-demo="vitanova">VITANOVA<span class="sr-only"> (Healthcare demo, opens in a new tab)</span></a></li><li><a href="demos/caelivaro/" target="_blank" rel="noopener" data-demo="caelivaro">CAELIVARO<span class="sr-only"> (Private aviation demo, opens in a new tab)</span></a></li><li><a href="demos/axionova/" target="_blank" rel="noopener" data-demo="axionova">Axionova<span class="sr-only"> (Enterprise AI demo, opens in a new tab)</span></a></li><li><a href="https://vaultra-dashboard-kedg.lovable.app" target="_blank" rel="noopener" data-demo="vaultra">Vaultra<span class="sr-only"> (Fintech demo, opens in a new tab)</span></a></li><li><a href="https://nexacoin-landing-kedg.lovable.app" target="_blank" rel="noopener" data-demo="nexacoin">NexaCoin<span class="sr-only"> (Crypto demo, opens in a new tab)</span></a></li><li><a href="demos/savorea/" target="_blank" rel="noopener" data-demo="savorea">SAVORÉA<span class="sr-only"> (Restaurant demo, opens in a new tab)</span></a></li></ul></nav>
           <div class="hero-promise">
             <p class="promise-lines"><span class="promise-a">From your first idea to a modern, launch&#8209;ready website.</span> <span class="promise-b">With you at every step.</span></p>
             <ul class="promise-tags" aria-label="Services"><li>New Websites</li><li>Website Redesigns</li><li>AI Automation</li></ul>
@@ -275,7 +288,7 @@ html{scroll-behavior:smooth}
       <article class="work-card reveal">
         <a class="work-shot" href="demos/aureon/" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true">
           <span class="work-bar"><i></i><i></i><i></i></span>
-          <img src="img-work-screen-aureon.webp" alt="" width="960" height="540" loading="lazy" decoding="async">
+          <img src="demos/aureon/inventory/tr.webp" alt="" width="880" height="495" loading="lazy" decoding="async">
         </a>
         <div class="work-body">
           <p class="work-meta"><span class="tag-concept">Concept</span>Automotive</p>
@@ -283,19 +296,6 @@ html{scroll-behavior:smooth}
           <p>A cinematic showroom with vehicle tours, 360° views and finance estimates.</p>
           <ul class="work-scope" aria-label="What we did"><li>Inventory filters</li><li>Finance estimate</li><li>Test-drive booking</li></ul>
           <a class="work-link" data-demo="aureon" href="demos/aureon/" target="_blank" rel="noopener">View live concept <span aria-hidden="true">&#8599;</span><span class="sr-only"> (Aureon Motors, opens in a new tab)</span></a>
-        </div>
-      </article>
-      <article class="work-card reveal">
-        <a class="work-shot" href="https://vaultra-dashboard-kedg.lovable.app" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true">
-          <span class="work-bar"><i></i><i></i><i></i></span>
-          <img src="img-work-screen-vaultra.webp" alt="" width="960" height="540" loading="lazy" decoding="async">
-        </a>
-        <div class="work-body">
-          <p class="work-meta"><span class="tag-concept">Concept</span>Fintech</p>
-          <h3>Vaultra</h3>
-          <p>A neobank dashboard for balances, spending, cards and transfers.</p>
-          <ul class="work-scope" aria-label="What we did"><li>UI/UX design</li><li>Design system</li><li>Front-end build</li></ul>
-          <a class="work-link" data-demo="vaultra" href="https://vaultra-dashboard-kedg.lovable.app" target="_blank" rel="noopener">View live concept <span aria-hidden="true">&#8599;</span><span class="sr-only"> (Vaultra, opens in a new tab)</span></a>
         </div>
       </article>
       <article class="work-card reveal">
@@ -310,19 +310,6 @@ html{scroll-behavior:smooth}
           <p><a class="work-link" href="demos/palmstone/#cinematic-film" target="_blank" rel="noopener">Watch cinematic property film <span aria-hidden="true">&#8599;</span></a></p>
           <ul class="work-scope" aria-label="What we did"><li>Listing search</li><li>Shortlist</li><li>Viewing requests</li></ul>
           <a class="work-link" data-demo="palmstone" href="demos/palmstone/" target="_blank" rel="noopener">View live concept <span aria-hidden="true">&#8599;</span><span class="sr-only"> (Palmstone Estates, opens in a new tab)</span></a>
-        </div>
-      </article>
-      <article class="work-card reveal">
-        <a class="work-shot" href="https://nexacoin-landing-kedg.lovable.app" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true">
-          <span class="work-bar"><i></i><i></i><i></i></span>
-          <img src="img-work-screen-nexacoin.webp" alt="" width="960" height="540" loading="lazy" decoding="async">
-        </a>
-        <div class="work-body">
-          <p class="work-meta"><span class="tag-concept">Concept</span>Crypto</p>
-          <h3>NexaCoin</h3>
-          <p>An exchange landing page with market tickers, fee information and a sign-up flow.</p>
-          <ul class="work-scope" aria-label="What we did"><li>Landing page</li><li>Conversion copy</li><li>Responsive build</li></ul>
-          <a class="work-link" data-demo="nexacoin" href="https://nexacoin-landing-kedg.lovable.app" target="_blank" rel="noopener">View live concept <span aria-hidden="true">&#8599;</span><span class="sr-only"> (NexaCoin, opens in a new tab)</span></a>
         </div>
       </article>
       <article class="work-card reveal">
@@ -393,6 +380,32 @@ html{scroll-behavior:smooth}
       <article class="work-card reveal">
         <a class="work-shot" href="demos/axionova/" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true"><span class="work-bar"><i></i><i></i><i></i></span><img src="demos/axionova/scene0.webp" alt="" width="830" height="464" loading="lazy" decoding="async"></a>
         <div class="work-body"><p class="work-meta"><span class="tag-concept">Concept</span>Enterprise AI</p><h3>AXIONOVA AI</h3><p>Explore a simulated AI command center, build a workflow and estimate the value of time saved.</p><a class="work-link" data-demo="axionova" href="demos/axionova/" target="_blank" rel="noopener">View live concept <span aria-hidden="true">&#8599;</span><span class="sr-only"> (AXIONOVA AI, opens in a new tab)</span></a></div>
+      </article>
+      <article class="work-card reveal">
+        <a class="work-shot" href="https://vaultra-dashboard-kedg.lovable.app" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true">
+          <span class="work-bar"><i></i><i></i><i></i></span>
+          <img src="img-work-screen-vaultra.webp" alt="" width="960" height="540" loading="lazy" decoding="async">
+        </a>
+        <div class="work-body">
+          <p class="work-meta"><span class="tag-concept">Concept</span>Fintech</p>
+          <h3>Vaultra</h3>
+          <p>A neobank dashboard for balances, spending, cards and transfers.</p>
+          <ul class="work-scope" aria-label="What we did"><li>UI/UX design</li><li>Design system</li><li>Front-end build</li></ul>
+          <a class="work-link" data-demo="vaultra" href="https://vaultra-dashboard-kedg.lovable.app" target="_blank" rel="noopener">View live concept <span aria-hidden="true">&#8599;</span><span class="sr-only"> (Vaultra, opens in a new tab)</span></a>
+        </div>
+      </article>
+      <article class="work-card reveal">
+        <a class="work-shot" href="https://nexacoin-landing-kedg.lovable.app" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true">
+          <span class="work-bar"><i></i><i></i><i></i></span>
+          <img src="img-work-screen-nexacoin.webp" alt="" width="960" height="540" loading="lazy" decoding="async">
+        </a>
+        <div class="work-body">
+          <p class="work-meta"><span class="tag-concept">Concept</span>Crypto</p>
+          <h3>NexaCoin</h3>
+          <p>An exchange landing page with market tickers, fee information and a sign-up flow.</p>
+          <ul class="work-scope" aria-label="What we did"><li>Landing page</li><li>Conversion copy</li><li>Responsive build</li></ul>
+          <a class="work-link" data-demo="nexacoin" href="https://nexacoin-landing-kedg.lovable.app" target="_blank" rel="noopener">View live concept <span aria-hidden="true">&#8599;</span><span class="sr-only"> (NexaCoin, opens in a new tab)</span></a>
+        </div>
       </article>
       <article class="work-card reveal">
         <a class="work-shot" href="demos/savorea/" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true"><span class="work-bar"><i></i><i></i><i></i></span><img src="demos/savorea/assets/hero.webp" alt="" width="1680" height="945" loading="lazy" decoding="async"></a>

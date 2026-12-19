@@ -112,3 +112,8 @@ header{padding-inline:3%}.actions{gap:8px}.language select{width:44px}.gold{padd
 .moving .layer img{animation-play-state:running}
 #tour,.intro h1{text-shadow:0 2px 14px #07101c66}
 @media(max-width:849px){.layer:not(.paired){background:var(--ink)}.stage:has(.layer:not(.paired)){height:min(66dvh,66vw)}}
+
+/* Keep the whole 9:16 film in view, including on short laptop screens. */
+.film-dialog{width:min(100vw,720px,calc((100vh - 4rem) * .5625));width:min(100vw,720px,calc((100dvh - 4rem) * .5625));max-height:100dvh;background:var(--ink);color:var(--cream)}
+.film-dialog video{display:block;width:100%;height:auto;max-height:none;aspect-ratio:9 / 16;object-fit:contain}
+.film-dialog .caption{padding:.55rem .85rem;font-size:clamp(.875rem,2.2vw,1.125rem);line-height:1.2}

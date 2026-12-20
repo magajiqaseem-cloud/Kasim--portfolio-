@@ -304,3 +304,13 @@
   .demo-links ul{justify-content:center}
   .demo-links a{min-height:44px}
 }
+
+/* Mobile featured-work repair: legacy five-card grid spans must not create implicit columns. */
+@media (max-width:640px){
+  .featured .work-grid{grid-template-columns:minmax(0,1fr);align-items:start}
+  .featured .work-grid > .work-card,
+  .featured .work-grid > .work-card:nth-child(4),
+  .featured .work-grid > .work-card:nth-child(5),
+  .featured .work-grid > .work-card:last-child{grid-column:1 / -1;min-width:0}
+  .featured .work-grid .work-shot img{max-width:100%;height:auto;aspect-ratio:16 / 9;object-fit:cover}
+}

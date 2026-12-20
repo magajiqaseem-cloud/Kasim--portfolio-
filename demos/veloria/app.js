@@ -131,20 +131,43 @@ document.addEventListener('click',e=>{
  if(el.id==='film'||'film'in d)cinematicFilm()
 })
 
-/* KEDG cinematic tour: original portrait film, distinct existing tour images on the sides. */
+/* KEDG cinematic tour: square desktop film, original portrait film on narrow screens. */
 function cinematicFilm(){
  const left=[0,1,2,9,10,20],right=[4,6,7,8,12,14]
  const sideMedia=matchMedia('(min-width: 700px) and (min-aspect-ratio: 1/1)')
+ const desktopFile='Veloria_Grand_Suites_Desktop_Cinematic.mp4',portraitFile='Veloria_Grand_Suites_GitHub_Optimized.mp4'
+ const desktopPoster='Veloria_Desktop_Poster.webp',portraitPoster='veloria-film-poster.webp'
+ const wide=sideMedia.matches
  let position=0,playing=!reduced.matches,revision=0
  const slideMarkup=n=>`<figure class="film-slide"><img src="${n}.webp" alt=""><figcaption>${t(n)}</figcaption></figure>`
- openBox(`<div class="film-stage" dir="ltr">
+ openBox(`<div class="film-stage${wide?' film-desktop-source':''}" dir="ltr">
   <div class="film-side" id="film-left">${slideMarkup(left[0])}</div>
-  <div class="film-center"><h2 class="film-title" id="title">${t('film')}</h2><video playsinline controls preload="none" width="720" height="1280" src="Veloria_Grand_Suites_GitHub_Optimized.mp4" poster="veloria-film-poster.webp" aria-labelledby="title"></video></div>
+  <div class="film-center"><h2 class="film-title" id="title">${t('film')}</h2><video playsinline controls preload="none" width="720" height="${wide?720:1280}" src="${wide?desktopFile:portraitFile}" poster="${wide?desktopPoster:portraitPoster}" aria-labelledby="title"></video></div>
   <div class="film-side" id="film-right">${slideMarkup(right[0])}</div>
   <button type="button" id="film-slides-toggle" class="film-slides-toggle" aria-pressed="false"></button>
  </div>`,false,true)
  const stage=$('.film-stage'),toggle=$('#film-slides-toggle'),video=stage.querySelector('video')
  const stamp=sequence
+ function selectFilm(on){
+  if(!stage.isConnected||!dialog.open)return
+  const path=on?desktopFile:portraitFile
+  if(video.getAttribute('src')===path)return
+  const time=video.currentTime,wasPlaying=!video.paused
+  stage.classList.toggle('film-desktop-source',on)
+  video.height=on?720:1280
+  video.poster=on?desktopPoster:portraitPoster
+  video.src=path
+  video.addEventListener('loadedmetadata',()=>{
+   if(video.getAttribute('src')!==path||!stage.isConnected)return
+   if(Number.isFinite(video.duration))video.currentTime=Math.min(time,Math.max(0,video.duration-.1))
+   if(wasPlaying)video.play().catch(()=>{})
+  },{once:true})
+  video.load()
+ }
+ const onMedia=e=>selectFilm(e.matches)
+ sideMedia.addEventListener('change',onMedia)
+ dialog.addEventListener('close',()=>sideMedia.removeEventListener('change',onMedia),{once:true})
+ video.addEventListener('error',()=>{if(video.getAttribute('src')===desktopFile)selectFilm(false)})
  function frame(){
   if(!sideMedia.matches||document.hidden||!dialog.open)return
   position=(position+1)%left.length

@@ -269,3 +269,21 @@ html{scroll-padding-top:var(--mast-offset,74px)}
  .sv-cinema-title{margin-bottom:12px}
 }
 @media(max-width:360px){.sv-cinema{padding-inline:6px}.sv-cinema-side img{height:120px}}
+
+/* Cinema refinement: dominant player and secondary food gallery */
+.sv-cinema{max-width:1600px;width:100%;padding-inline:clamp(12px,2vw,28px)}
+.sv-cinema-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(12px,1.8vw,22px)}
+.sv-cinema-main{grid-column:1/-1;grid-row:1;width:100%;background:#050505}
+.sv-cinema-main video{width:100%;height:auto;max-height:min(82svh,900px);aspect-ratio:16/9;object-fit:contain;background:#050505}
+.sv-cinema-main p{text-align:center}
+.sv-cinema-side{grid-row:2;display:grid;grid-template-rows:minmax(0,1fr) auto;max-height:420px}
+.sv-cinema-side img{width:100%;height:clamp(170px,26vw,340px);min-height:0;max-height:none;object-fit:contain;background:#10251b}
+.sv-cinema-side figcaption{padding:12px}
+@media(max-width:760px){
+ .sv-cinema{padding-inline:10px}
+ .sv-cinema-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+ .sv-cinema-main{grid-column:1/-1;grid-row:1}
+ .sv-cinema-main video{max-height:none;width:100%;height:auto;aspect-ratio:16/9}
+ .sv-cinema-side{grid-row:2;max-height:none}
+ .sv-cinema-side img{height:clamp(125px,39vw,220px);object-fit:contain}
+}

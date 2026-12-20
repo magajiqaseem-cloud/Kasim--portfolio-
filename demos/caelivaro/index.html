@@ -19,7 +19,7 @@
 <style>
 .cv-cinema{margin:34px 0 22px;padding:clamp(10px,2vw,24px);background:radial-gradient(ellipse at top,#1b2b40,#090e18 65%);border:1px solid #e9c99566;border-radius:8px;color:#f4f0e9}
 .cv-head{text-align:center;margin:0 0 20px}.cv-head h3{font-size:clamp(28px,4vw,54px)}.cv-head p:last-child{color:#c2cad7;margin:8px auto 0;max-width:64ch}
-.cv-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));max-width:clamp(750px,135svh,1220px);margin:auto;align-items:stretch;gap:clamp(6px,1.1vw,16px)}
+.cv-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr) minmax(0,1fr);max-width:clamp(750px,135svh,1220px);margin:auto;align-items:stretch;gap:clamp(6px,1.1vw,16px)}
 .cv-panel{position:relative;min-width:0;overflow:hidden;isolation:isolate;border:1px solid #e9c99555;border-radius:5px;background:#111b2a;margin:0;display:flex;flex-direction:column}
 .cv-images{position:relative;aspect-ratio:9/16;overflow:hidden;touch-action:pan-y pinch-zoom}
 .cv-slide{position:absolute;inset:0;display:grid;grid-auto-rows:minmax(0,1fr);gap:2px;opacity:0;transition:opacity .75s ease;overflow:hidden}
@@ -30,6 +30,7 @@
 .cv-center{border-color:#e9c995;box-shadow:0 0 25px #d4af3720;justify-content:flex-start}.cv-center video{display:block;width:100%;height:auto;aspect-ratio:9/16;object-fit:contain;background:#070b12}
 .cv-panel figcaption{position:relative;padding:12px 10px;background:#0e1624;color:#e9c995;text-align:center;text-transform:uppercase;letter-spacing:.11em;font-size:.7rem;line-height:1.4;min-height:45px}
 .cv-controls{display:flex;justify-content:center;align-items:center;gap:8px;margin-top:12px;flex-wrap:wrap}.cv-note{color:#c2cad7;text-align:center;font-size:.83rem;margin:12px 0 0}.cv-note[hidden]{display:none}.cv-panel .cv-caption{display:block;color:#f4f0e9;letter-spacing:0;text-transform:none;font-size:.8rem;margin-top:4px}
+@media(min-width:721px){.cv-side .cv-images{aspect-ratio:auto;flex:1;min-height:0}}
 @media(max-width:720px){.cv-grid{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.cv-center{grid-column:1/-1;grid-row:1;width:min(100%,430px);justify-self:center}.cv-side figcaption{flex:1}.cv-panel figcaption{font-size:.62rem;padding:8px 4px}.cv-controls .button{white-space:normal;font-size:.8rem}.cv-cinema{padding:8px;margin-inline:0}}
 @media(prefers-reduced-motion:reduce){.cv-slide{transition:none!important;animation:none!important}}
 </style>

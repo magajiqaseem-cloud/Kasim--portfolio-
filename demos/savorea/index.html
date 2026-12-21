@@ -8,7 +8,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
 <noscript><link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet"></noscript>
-<link rel="stylesheet" href="site.css?v=responsive-balance-4"><link rel="stylesheet" href="menu.css?v=supper2"><link rel="stylesheet" href="ops.css">
+<link rel="stylesheet" href="site.css?v=cinema-compact-1"><link rel="stylesheet" href="menu.css?v=supper2"><link rel="stylesheet" href="ops.css">
 <script src="site.js?v=short-title2" defer></script><script src="menu-l10n.js" defer></script><script src="menu.js?v=short-note2" defer></script><script src="ops.js?v=supper2" defer></script></head>
 <body><a class="skip" href="#main" data-t="skip">Skip to content</a>
 <header class="mast">
@@ -62,12 +62,13 @@
   <div id="tour-scenes" class="tour-scenes"></div>
  </div>
  <section id="cinema" class="sv-cinema" aria-label="SAVORÉA cinematic dining film"><h3 class="sv-cinema-title">SAVORÉA on Film</h3><div class="sv-cinema-grid">
+<div class="sv-cinema-main"><video controls playsinline preload="none" poster="assets/savorea-film-poster.webp" width="720" height="1280" aria-label="SAVORÉA international dining cinematic film"><source src="assets/SAVOREA_International_Dining_GitHub_Optimized.mp4" type="video/mp4">Your browser does not support video playback.</video><p>SAVORÉA is a fictional dining concept.</p></div>
 <figure class="sv-cinema-side">
- <a href="#tour-viewer" data-room="0"><img src="assets/tour-01.webp" width="960" height="600" loading="lazy" alt=""><span>Take a Tour</span></a>
+ <a href="#tour-viewer" data-room="0"><img src="assets/tour-01.webp" width="960" height="600" loading="lazy" alt=""><span>Grand entrance</span></a>
 </figure>
-<div class="sv-cinema-main"><video controls playsinline preload="metadata" poster="assets/savorea-film-poster.webp" width="720" height="1280" aria-label="SAVORÉA international dining cinematic film"><source src="assets/SAVOREA_International_Dining_GitHub_Optimized.mp4" type="video/mp4">Your browser does not support video playback.</video><p>SAVORÉA is a fictional dining concept.</p></div>
+
 <figure class="sv-cinema-side">
- <a href="#tour-viewer" data-room="5"><img src="assets/tour-06.webp" width="960" height="600" loading="lazy" alt=""><span>Take a Tour</span></a>
+ <a href="#tour-viewer" data-room="5"><img src="assets/tour-06.webp" width="960" height="600" loading="lazy" alt=""><span>Private dining suites</span></a>
 </figure>
 </div></section>
 </section>
@@ -143,6 +144,12 @@ document.addEventListener('DOMContentLoaded',()=>{
  toggle.className='button ghost';
  film.append(toggle);
  let visible=false, paused=motion.matches, timer, step=0;
+ function caption(panel){
+   const room=rooms.options[Number(panel.dataset.room)];
+   if(room)panel.querySelector('span').textContent=room.text.replace(/^\d+\s*·\s*/,'');
+ }
+ panels.forEach(caption);
+ document.querySelector('#lang').addEventListener('change',()=>panels.forEach(caption));
  panels.forEach(panel=>{
    panel.addEventListener('click',()=>{
      rooms.value=panel.dataset.room;
@@ -163,6 +170,7 @@ document.addEventListener('DOMContentLoaded',()=>{
        next.style.opacity='1';
        previous.style.opacity='0';
        panel.dataset.room=room;
+       caption(panel);
        setTimeout(()=>previous.remove(),850);
      };
      next.src='assets/tour-'+String(room+1).padStart(2,'0')+'.webp';

@@ -283,12 +283,13 @@
 <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-GJBX0CJWRC');</script>
 <style>.case-walkthrough{margin-block:1rem;padding:1rem;border:1px solid #d4af3766;border-radius:8px}.case-walkthrough summary{cursor:pointer;color:#e8cc68;min-height:44px;display:list-item;align-content:center}.case-walkthrough a{text-decoration:underline}.case-walkthrough :focus-visible{outline:2px solid #D4AF37;outline-offset:3px}</style>
 <style>
-/* SAVORÉA portfolio card: improve preview prominence without changing other demos. */
-.d5-savorea .d5-shot{display:block;overflow:hidden;min-height:clamp(190px,24vw,300px)}
-.d5-savorea .d5-shot img{display:block;width:100%;height:clamp(190px,24vw,300px);object-fit:cover;object-position:center}
+/* SAVORÉA keeps the full dining-room composition, even in the phone list. */
+.d5-savorea .d5-shot img{width:100%;height:auto;aspect-ratio:16/9;object-fit:contain}
 .d5-savorea .d5-body{min-width:0}
-.d5-savorea .d5-body h3{overflow-wrap:break-word}
-@media(max-width:760px){.d5-savorea .d5-shot,.d5-savorea .d5-shot img{min-height:210px;height:210px}}
+@media(max-width:440px){
+ .d5.d5-savorea{flex-direction:column;align-items:stretch}
+ .d5-savorea .d5-shot{flex:auto}
+}
 </style>
 </head>
 <body>

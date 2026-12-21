@@ -39,6 +39,14 @@
  #cinema .sv-cinema-side span{padding:0;line-height:44px;background:none}
 }
 @media(prefers-reduced-motion:reduce){#cinema .sv-cinema-side img{transition:none}}
+@media(max-width:760px){
+ #top #hero-title{padding-inline-end:36px;font-size:clamp(28px,8.8vw,58px);line-height:1.12}
+ #top #hero-title em{display:block;white-space:normal;text-wrap:balance}
+ #tour-dock #tour-viewer:not(:fullscreen) .tour-tools{grid-template-columns:44px minmax(0,1fr) 44px 44px;gap:6px}
+ #tour-dock #tour-viewer:not(:fullscreen) #tour-pick{grid-column:1/-1;grid-row:2;font-size:.9rem;padding-inline:10px}
+ #tour-dock #tour-viewer:not(:fullscreen) #tour-full{grid-column:4;grid-row:1}
+ #tour-dock #tour-progress{grid-row:3}
+}
 </style></head>
 <body><a class="skip" href="#main" data-t="skip">Skip to content</a>
 <header class="mast">

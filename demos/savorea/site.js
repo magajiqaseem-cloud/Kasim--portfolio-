@@ -17,7 +17,7 @@ fr:'Entrée principale|Réception|Grande salle|Stations internationales|Cuisine 
 es:'Entrada principal|Recepción|Salón principal|Estaciones internacionales|Cocina abierta|Salones VIP|Terraza en la azotea|Cena para dos|Salón de postres y bebidas|El restaurante de noche'
 };
 const additions={
-en:['Explore','Return to dining','Fictional dining concept · Generated imagery · Simulated service','AROUND THE WORLD IN EIGHT SIGNATURE DISHES','Follow the smoke of suya, the fragrance of kabsa and the bright citrus of ceviche. Eight plates, each with a story of its own.'],
+en:['Explore','Return to dining','Fictional dining concept · Generated imagery · Simulated service','Eight Signature Dishes','Follow the smoke of suya, the fragrance of kabsa and the bright citrus of ceviche. Eight plates, each with a story of its own.'],
 ar:['استكشف','العودة إلى المطعم','نموذج مطعم خيالي · صور مولَّدة · خدمة محاكاة','حول العالم في ثمانية أطباق مميّزة','من عبق السُّويا المشوي إلى رائحة الكبسة وحموضة السيفيتشي المنعشة. ثمانية أطباق، لكل منها حكاية.'],
 zh:['探索','返回餐厅','虚构餐饮概念 · 生成图像 · 模拟服务','八道招牌菜，品味全世界','从苏亚烤肉的烟香、卡布萨饭的香料气息，到秘鲁酸橘汁腌鱼的清新酸香。八道菜，各有故事。'],
 fr:['Explorer','Retour au restaurant','Restaurant fictif · Images générées · Service simulé','Le tour du monde en huit plats signatures','Le fumé du suya, les épices de la kabsa et la fraîcheur du ceviche : huit assiettes, huit histoires.'],

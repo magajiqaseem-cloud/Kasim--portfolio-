@@ -9,16 +9,18 @@
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="site.css?v=cross-device2"><link rel="stylesheet" href="menu.css?v=supper2"><link rel="stylesheet" href="ops.css">
 <script src="site.js?v=android-tour1" defer></script><script src="menu-l10n.js" defer></script><script src="menu.js?v=jollof-party2" defer></script><script src="ops.js?v=supper2" defer></script><style>
+@media(min-width:761px) and (max-width:900px) and (orientation:portrait){#cinema .sv-cinema-main{grid-column:1/-1}} 
+@media(min-width:601px) and (max-width:760px) and (orientation:landscape){#cinema .sv-cinema-main{grid-column:auto;grid-row:auto}}
 #cinema{width:100%;max-width:none;padding-inline:0}
-#cinema .sv-cinema-grid{grid-template-columns:17% 66% 17%;gap:0}
+#cinema .sv-cinema-grid{grid-template-columns:1fr min(46%,52svh) 1fr;gap:0}
 #cinema .sv-cinema-main,#cinema .sv-cinema-side{border:0}
-#cinema video{max-height:none;aspect-ratio:auto 16/9}
+#cinema video{max-height:none;aspect-ratio:9/16}
 #cinema .sv-cinema-side a{display:block;position:relative;flex:1;overflow:hidden;color:#fff}
 #cinema .sv-cinema-side img{position:absolute;inset:0;min-height:0;max-height:none;height:100%;transition:opacity .8s}
 #cinema .sv-cinema-side span{position:absolute;inset:auto 0 0;text-align:center;background:linear-gradient(transparent,#061610ee);padding:56px 4px 18px;color:#f3d991;font-size:clamp(14px,1.3vw,20px)}
 #cinema a:focus-visible{outline:3px solid gold;outline-offset:-4px}
 #cinema button{display:block;margin:14px auto 0;min-height:44px}
-@media(max-width:900px){
+@media(max-width:900px) and (orientation:portrait), (max-width:600px){
  #cinema .sv-cinema-grid{grid-template-columns:100%;row-gap:12px}
  #cinema .sv-cinema-main{grid-row:1}
  #cinema .sv-cinema-side a{flex:auto;padding-bottom:44px}
@@ -83,7 +85,7 @@
 <figure class="sv-cinema-side">
  <a href="#tour-viewer" data-room="0"><img src="assets/tour-01.webp" width="960" height="600" loading="lazy" alt=""><span>Take a Tour</span></a>
 </figure>
-<div class="sv-cinema-main"><video controls playsinline preload="metadata" poster="assets/hero.webp" width="1920" height="1080" aria-label="SAVORÉA international dining cinematic film"><source src="assets/SAVOREA_International_Dining_GitHub_Optimized.mp4" type="video/mp4">Your browser does not support video playback.</video><p>Experience our international dining concept film. Imagery and services are fictional demonstrations.</p></div>
+<div class="sv-cinema-main"><video controls playsinline preload="metadata" width="720" height="1280" aria-label="SAVORÉA international dining cinematic film"><source src="assets/SAVOREA_International_Dining_GitHub_Optimized.mp4" type="video/mp4">Your browser does not support video playback.</video><p>Experience our international dining concept film. Imagery and services are fictional demonstrations.</p></div>
 <figure class="sv-cinema-side">
  <a href="#tour-viewer" data-room="5"><img src="assets/tour-06.webp" width="960" height="600" loading="lazy" alt=""><span>Take a Tour</span></a>
 </figure>

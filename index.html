@@ -28,7 +28,7 @@
 <link rel="stylesheet" href="home-upgrade.css?v=20261110d">
 <link rel="stylesheet" href="hero-cinema.css?v=global-showcase">
 <link rel="stylesheet" href="aureon-flagship.css">
-<link rel="stylesheet" href="studio-ribbons.css">
+<link rel="stylesheet" href="studio-ribbons.css?v=signature-v2">
 <style>
 /* Keep the approved SUV in frame while preserving the shared carousel layout. */
 .cine .cine-slide.cine-aureon-suv > img{object-fit:contain}
@@ -114,26 +114,37 @@ html{scroll-behavior:smooth}
 
 <!-- HERO -->
 <section class="hero studio-hero" id="top">
-  <div class="studio-ribbons" aria-hidden="true"></div>
-  <div class="floor">
-    <div class="wrap">
-      <div class="hero-grid">
-        <div class="hero-copy">
-          <a class="studio-founder" href="#portrait"><img src="profile-premium-20261115.webp" width="54" height="58" decoding="async" alt=""><span><b>Kasim Magaji</b><small>Founder &amp; Creative Lead</small></span></a>
-          <p class="hero-place"><span class="ng-flag" role="img" aria-label="Nigerian flag"><svg viewBox="0 0 40 26" width="30" height="20" aria-hidden="true"><defs><clipPath id="ngWave"><path d="M3 3 Q12 0 21 3 T39 3 V23 Q30 20 21 23 T3 23 Z"><animate attributeName="d" dur="2.4s" repeatCount="indefinite" values="M3 3 Q12 0 21 3 T39 3 V23 Q30 20 21 23 T3 23 Z;M3 3 Q12 6 21 3 T39 3 V23 Q30 26 21 23 T3 23 Z;M3 3 Q12 0 21 3 T39 3 V23 Q30 20 21 23 T3 23 Z"/></path></clipPath><linearGradient id="ngShade" x1="0" x2="1"><stop offset="0" stop-color="#000" stop-opacity="0"/><stop offset=".5" stop-color="#000" stop-opacity=".22"/><stop offset="1" stop-color="#000" stop-opacity="0"/><animateTransform attributeName="gradientTransform" type="translate" values="-1 0;1 0" dur="2.4s" repeatCount="indefinite"/></linearGradient></defs><rect x="1" y="1" width="1.6" height="25" rx=".8" fill="#D4AF37"/><g clip-path="url(#ngWave)"><rect x="3" y="0" width="12" height="26" fill="#008751"/><rect x="15" y="0" width="12" height="26" fill="#fff"/><rect x="27" y="0" width="12" height="26" fill="#008751"/><rect x="3" y="0" width="36" height="26" fill="url(#ngShade)"/></g></svg></span>Port Harcourt, Nigeria &middot; Serving clients worldwide</p>
-          <p class="hero-kicker">Kasim Elite Digital Global</p>
-          <p class="hero-tagline"><span class="sr-only">Your vision. Built into a standout website.</span><span class="tl-lines" aria-hidden="true"><span class="tl-row"><span class="tl-w tl-g" style="--i:0">Your</span> <span class="tl-w tl-g" style="--i:1">vision.</span></span> <span class="tl-row"><span class="tl-w tl-wh" style="--i:2">Built</span> <span class="tl-w tl-wh" style="--i:3">into</span> <span class="tl-w tl-wh" style="--i:4">a</span> <span class="tl-w tl-b" style="--i:5">standout</span> <span class="tl-w tl-g" style="--i:6">website.</span></span></span></p>
-          <h1 class="hero-title"><span class="premium-line">Transform Your Digital Presence.</span> <span class="premium-line">Elevate Your Brand.</span> <span class="premium-line gold-text">Grow Beyond Borders.</span></h1>
-          <p class="lede">I design websites, create cinematic product films and automate everyday tasks for businesses worldwide. Explore my automotive, real estate, logistics and fintech concepts. <span class="lede-facts">Work directly with me from the first conversation to launch.</span></p>
-          <div>
-            <div class="hero-actions">
-              <a class="btn btn-gold btn-start" href="/contact">Start Your Project <span aria-hidden="true">&rarr;</span></a>
-              <a class="btn btn-line" href="#work">Explore Our Work</a>
-            </div>
-            <p class="hero-review-note"><i aria-hidden="true"></i><span>Not ready yet? <a href="#review">Request a Free Website Review</a>: three specific fixes, in writing, within 48 hours. No obligation.</span></p>
-            <ul class="hero-proof" aria-label="How we work"><li>Fixed USD quotes</li><li>Written progress updates</li><li>You approve every stage</li><li>3+ Years Design &amp; web</li></ul>
-          </div>
+  <div class="studio-stage">
+    <picture class="studio-art" aria-hidden="true">
+      <source media="(max-width: 720px)" srcset="assets/kedg-ribbon-mobile.webp">
+      <img src="assets/kedg-ribbon-wide.webp" alt="" fetchpriority="high" decoding="async">
+    </picture>
+    <div class="studio-inner wrap">
+      <div class="studio-copy">
+        <p class="studio-kicker"><span aria-hidden="true"></span> Independent digital studio</p>
+        <h1>Made to be<br><em>remembered.</em></h1>
+        <p class="studio-lede">Founder-led website design, cinematic brand films and AI automation for ambitious businesses worldwide.</p>
+        <div class="studio-actions">
+          <a class="btn btn-gold btn-start" href="/contact">Start a Project <span aria-hidden="true">&#8599;&#65038;</span></a>
+          <a class="btn studio-work" href="#studio-showcase">Explore the Work <span aria-hidden="true">&darr;</span></a>
         </div>
+      </div>
+      <div class="studio-attribution">
+        <a class="studio-founder" href="#portrait">
+          <div class="studio-portrait"><img src="profile-premium-20261115.webp" width="176" height="208" decoding="async" alt=""></div>
+          <div class="studio-credit"><span>Meet the Founder</span><b>Kasim Magaji</b><small>Creative Lead <i aria-hidden="true">&#8599;&#65038;</i></small></div>
+        </a>
+      </div>
+      <p class="studio-origin"><span aria-hidden="true"></span> Based in Port Harcourt, Nigeria <i aria-hidden="true">/</i> Working worldwide</p>
+    </div>
+  </div>
+  <div class="floor studio-showcase" id="studio-showcase">
+    <div class="wrap">
+      <div class="studio-showcase-heading">
+        <div><p class="studio-kicker"><span aria-hidden="true"></span> Selected work</p><h2>Digital <em>worlds.</em></h2></div>
+        <a href="#work">All 12 concepts <span aria-hidden="true">&darr;</span></a>
+      </div>
+      <div class="hero-grid">
 
         <div class="hero-visual">
           <figure class="cine" aria-roledescription="carousel" aria-label="Concept projects by Kasim Elite Digital Global">
@@ -204,6 +215,8 @@ html{scroll-behavior:smooth}
           </div>
         </div>
       </div>
+      <div class="studio-review"><p class="hero-review-note"><i aria-hidden="true"></i><span>Not ready yet? <a href="#review">Request a Free Website Review</a>: three specific fixes, in writing, within 48 hours. No obligation.</span></p>
+            <ul class="hero-proof" aria-label="How we work"><li>Fixed USD quotes</li><li>Written progress updates</li><li>You approve every stage</li><li>3+ Years Design &amp; web</li></ul></div>
 
     </div>
   </div>

@@ -8,8 +8,8 @@
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
 <noscript><link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet"></noscript>
-<link rel="stylesheet" href="site.css?v=cinema-compact-1"><link rel="stylesheet" href="menu.css?v=supper2"><link rel="stylesheet" href="ops.css">
-<script src="site.js?v=short-title2" defer></script><script src="menu-l10n.js" defer></script><script src="menu.js?v=short-note2" defer></script><script src="ops.js?v=supper2" defer></script></head>
+<link rel="stylesheet" href="site.css?v=film-layout"><link rel="stylesheet" href="menu.css?v=supper2"><link rel="stylesheet" href="ops.css">
+<script src="site.js?v=film-labels" defer></script><script src="menu-l10n.js" defer></script><script src="menu.js?v=short-note2" defer></script><script src="ops.js?v=supper2" defer></script></head>
 <body><a class="skip" href="#main" data-t="skip">Skip to content</a>
 <header class="mast">
  <a class="brand" href="#top"><img src="mark.svg" alt="" width="42" height="42"><span>SAVORÉA<small data-t="brandline">International dining</small></span></a>
@@ -61,8 +61,10 @@
  <div class="wrap tour-ui">
   <div id="tour-scenes" class="tour-scenes"></div>
  </div>
- <section id="cinema" class="sv-cinema" aria-label="SAVORÉA cinematic dining film"><h3 class="sv-cinema-title">SAVORÉA on Film</h3><div class="sv-cinema-grid">
-<div class="sv-cinema-main"><video controls playsinline preload="none" poster="assets/savorea-film-poster.webp" width="720" height="1280" aria-label="SAVORÉA international dining cinematic film"><source src="assets/SAVOREA_International_Dining_GitHub_Optimized.mp4" type="video/mp4">Your browser does not support video playback.</video><p>SAVORÉA is a fictional dining concept.</p></div>
+ <section id="cinema" class="sv-cinema" aria-labelledby="cinema-title">
+ <h3 id="cinema-title" class="sv-cinema-title" data-t="filmTitle">SAVORÉA on Film</h3>
+ <div class="sv-cinema-grid">
+<div class="sv-cinema-main"><video controls playsinline preload="none" poster="assets/savorea-film-poster.webp" width="720" height="1280" aria-labelledby="cinema-title"><source src="assets/SAVOREA_International_Dining_GitHub_Optimized.mp4" type="video/mp4">Your browser does not support video playback.</video><p data-t="filmNote">A fictional dining concept.</p></div>
 <figure class="sv-cinema-side">
  <a href="#tour-viewer" data-room="0"><img src="assets/tour-01.webp" width="960" height="600" loading="lazy" alt=""><span>Grand entrance</span></a>
 </figure>
@@ -70,7 +72,15 @@
 <figure class="sv-cinema-side">
  <a href="#tour-viewer" data-room="5"><img src="assets/tour-06.webp" width="960" height="600" loading="lazy" alt=""><span>Private dining suites</span></a>
 </figure>
-</div></section>
+ </div>
+ <div class="sv-cinema-actions">
+  <button type="button" id="cinema-toggle" class="button ghost" hidden>
+   <span data-t="filmPlay">Play tour images</span>
+   <span data-t="filmPause" hidden>Pause tour images</span>
+  </button>
+  <a class="sv-cinema-enquiry" href="https://www.kasimempire.com/contact" data-t="filmEnquiry">Request a similar site</a>
+ </div>
+ </section>
 </section>
 <section id="menu" class="sv-food" aria-labelledby="sv-menu-h">
  <header class="sv-fhead"><p class="sv-kicker" data-sv="menuK">THE MENU · SEVEN COLLECTIONS</p><h2 id="sv-menu-h" data-sv="menuH">A table without borders.</h2><p data-sv="menuP">Find a familiar favourite or discover something new. This is an illustrative menu, not a real ordering service.</p></header>
@@ -139,10 +149,8 @@ document.addEventListener('DOMContentLoaded',()=>{
  const panels=[...film.querySelectorAll('.sv-cinema-side a')];
  const rooms=document.querySelector('#tour-pick');
  const motion=matchMedia('(prefers-reduced-motion: reduce)');
- const toggle=document.createElement('button');
- toggle.type='button';
- toggle.className='button ghost';
- film.append(toggle);
+ const toggle=film.querySelector('#cinema-toggle');
+ const [playLabel,pauseLabel]=toggle.children;
  let visible=false, paused=motion.matches, timer, step=0;
  function caption(panel){
    const room=rooms.options[Number(panel.dataset.room)];
@@ -178,7 +186,8 @@ document.addEventListener('DOMContentLoaded',()=>{
  }
  function schedule(){
    clearInterval(timer);
-   toggle.textContent=paused?'Play tour images':'Pause tour images';
+   playLabel.hidden=!paused;
+   pauseLabel.hidden=paused;
    if(visible&&!paused&&!document.hidden)timer=setInterval(advance,5000);
  }
  toggle.onclick=()=>{paused=!paused;schedule()};
@@ -186,6 +195,7 @@ document.addEventListener('DOMContentLoaded',()=>{
  document.addEventListener('visibilitychange',schedule);
  new IntersectionObserver(([entry])=>{visible=entry.isIntersecting;schedule()}).observe(film);
  schedule();
+ toggle.hidden=false;
 });
 </script>
 </body></html>

@@ -266,6 +266,10 @@ html{scroll-padding-top:var(--mast-offset,74px)}
 #top #hero-title span,#top #hero-title em { text-wrap:balance; }
 #top .hero-tag { font-size:clamp(1rem,2.6svh,1.23rem); margin-block:12px 16px; }
 #top .hero-links { margin-block-start:7px; }
+@media (min-width:761px) and (max-width:1100px) {
+ #top .hero-actions { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); }
+ #top .hero-actions .tour-link { grid-column:1/-1; }
+}
 
 #signature { padding-block:clamp(24px,5svh,48px); }
 #signature .section-head { margin-block-end:14px; }
@@ -298,39 +302,44 @@ html{scroll-padding-top:var(--mast-offset,74px)}
  #tour-dock:where(:not(:has(:fullscreen))) > .tour-frame { grid-template-columns:minmax(0,1fr) 218px; }
 }
 
-/* Keep the original portrait film intact; room shortcuts frame rather than crop it. */
-#cinema { width:min(92%,1200px); margin-inline:auto; padding-block:clamp(18px,4svh,42px) 0; }
-.sv-cinema-title { font-size:clamp(26px,3.4vw,48px); text-align:center; color:#f3d991; margin:0 0 14px; }
+/* Keep the portrait film prominent and show the full room photographs. */
+#cinema { width:min(calc(100% - 32px),1040px); margin-inline:auto; padding-block:clamp(14px,3svh,36px) 0; }
+.sv-cinema-title { font-size:clamp(28px,3.3vw,48px); text-align:center; color:#f3d991; margin:0 0 clamp(10px,1.7svh,18px); }
 .sv-cinema-grid {
- --film-width:min(30%,clamp(152px,29.25svh,248px));
- display:grid; grid-template-columns:minmax(0,1fr) var(--film-width) minmax(0,1fr);
- grid-template-areas:"room-one film room-two"; gap:clamp(8px,1.5vw,20px); align-items:center;
+ --film-width:clamp(190px,min(27vw,36svh),300px);
+ --room-width:clamp(160px,23vw,304px);
+ display:grid; grid-template-columns:minmax(0,var(--room-width)) var(--film-width) minmax(0,var(--room-width));
+ grid-template-areas:"room-one film room-two";
+ justify-content:center; align-items:center; gap:clamp(12px,2.3vw,32px);
 }
-.sv-cinema-main { grid-area:film; }
+.sv-cinema-main { grid-area:film; box-shadow:0 16px 38px #0005; }
 .sv-cinema-side:nth-of-type(1) { grid-area:room-one; }
 .sv-cinema-side:nth-of-type(2) { grid-area:room-two; }
 .sv-cinema-main,.sv-cinema-side { min-width:0; margin:0; background:#0a2018; border:1px solid var(--edge); border-radius:4px; overflow:hidden; }
+.sv-cinema-main { border-color:#c6a77380; }
 .sv-cinema-main video { display:block; width:100%; height:auto; aspect-ratio:9/16; object-fit:contain; background:#080808; }
-.sv-cinema-main p { margin:0; padding:8px 12px; text-align:center; color:var(--muted); font-size:.78rem; }
+.sv-cinema-main p { margin:0; padding:8px 10px; text-align:center; color:var(--muted); font-size:.78rem; line-height:1.4; }
 .sv-cinema-side a { position:relative; display:block; aspect-ratio:auto; padding-block-start:62.5%; overflow:hidden; text-decoration:none; }
 .sv-cinema-side img { position:absolute; inset:0 0 auto; width:100%; height:auto; aspect-ratio:8/5; object-fit:contain; transition:opacity .8s; }
-.sv-cinema-side span { display:grid; place-items:center; min-height:44px; padding-inline:6px; color:#f3d991; font-size:.82rem; text-align:center; }
-#cinema a:focus-visible { outline-offset:-4px; }
-#cinema button { display:block; margin:12px auto 0; }
+.sv-cinema-side span { display:grid; place-items:center; min-height:44px; padding:5px 8px; color:#f3d991; font-size:.82rem; line-height:1.35; text-align:center; }
+.sv-cinema-side a:focus-visible { outline-offset:-4px; }
+.sv-cinema-actions { display:flex; flex-wrap:wrap; align-items:center; justify-content:center; gap:4px 14px; margin-top:10px; }
+.sv-cinema-actions button[hidden] { display:none; }
+.sv-cinema-enquiry { display:inline-flex; align-items:center; min-height:44px; color:#f3d991; font-size:.87rem; text-decoration:underline; text-underline-offset:4px; }
 @media (prefers-reduced-motion:reduce) { .sv-cinema-side img { transition:none; } }
 
 @media (max-width:760px) {
  #top.hero { display:flex; flex-direction:column; gap:0; padding:0; }
  html:not(:has(.ops-page)) { scroll-padding-top:12px; }
  body:not(.ops-page)>.mast { position:relative; }
- #top.hero>img { border:0; box-shadow:none; aspect-ratio:5/3; object-fit:cover; object-position:right center; filter:brightness(1.07); }
+ #top.hero>img { border:0; box-shadow:none; filter:brightness(1.07); }
  #top .hero-copy { width:100%; padding:14px max(4.5vw,14px) 16px; }
  #top #hero-title { font-size:clamp(29px,9vw,62px); line-height:1.04; }
  #top .hero-tag { margin-block:7px 11px; }
  #signature .section-head { display:block; }
  #signature .section-head .kicker { margin-block-end:4px; }
  #signature .section-head>p { margin-block-start:5px; font-size:.83rem; }
- #sig-stage { --plate-height:clamp(164px,31svh,250px); width:min(calc(100% - 24px),520px); grid-template-columns:minmax(0,1fr); }
+ #sig-stage { --plate-height:clamp(164px,min(31svh,calc((100vw - 24px)*.5625)),250px); width:min(calc(100% - 24px),520px); grid-template-columns:minmax(0,1fr); }
  #signature .sig-copy { padding:11px 13px 14px; }
  #sig-tabs { grid-template-columns:repeat(4,minmax(0,1fr)); gap:4px; }
  #sig-tabs button { font-size:clamp(.7rem,3vw,.8rem); padding-inline:2px; }
@@ -339,18 +348,13 @@ html{scroll-padding-top:var(--mast-offset,74px)}
  #tour-dock #tour-viewer:not(:fullscreen) #tour-pick { grid-column:1/-1; grid-row:2; font-size:.83rem; }
  #tour-dock #tour-viewer:not(:fullscreen) #tour-full { grid-column:4; grid-row:1; }
  #tour-dock #tour-viewer:not(:fullscreen) #tour-progress { grid-row:3; }
- #cinema { width:min(calc(100% - 28px),490px); }
- .sv-cinema-title { margin-block-end:12px; }
+ #cinema { width:min(calc(100% - 28px),520px); padding-block-start:clamp(14px,2.4svh,22px); }
  .sv-cinema-grid {
-  --film-width:min(44%,clamp(132px,25svh,186px));
-  grid-template-columns:var(--film-width) minmax(0,1fr);
-  grid-template-areas:"film room-one" "film room-two";
-  gap:8px 10px; align-items:stretch;
+  grid-template-columns:repeat(2,minmax(0,1fr));
+  grid-template-areas:"film film" "room-one room-two";
+  gap:12px; align-items:stretch;
  }
- .sv-cinema-main { align-self:center; }
- .sv-cinema-main p { padding:6px 7px; font-size:.72rem; line-height:1.35; }
- .sv-cinema-side { align-self:center; }
- .sv-cinema-side span { font-size:.76rem; line-height:1.25; padding:4px 7px; }
- #cinema button { margin-block-start:9px; }
+ .sv-cinema-main { justify-self:center; width:min(100%,clamp(220px,min(73vw,34svh),300px)); }
+ .sv-cinema-side span { font-size:.79rem; }
 
 }

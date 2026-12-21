@@ -64,6 +64,17 @@ html{scroll-behavior:smooth}
 .hero h1{font-size:clamp(38px,4.6vw,62px);line-height:1.04;max-width:17ch}
 @media (max-width:600px){.hero-proof{font-size:12.5px}.hero-proof li:not(:last-child)::after{margin:0 8px}}
 </style>
+<style id="kedg-cinematic-homepage">
+.hero#top{isolation:isolate;background:radial-gradient(ellipse at 82% 42%,rgba(0,56,168,.32),transparent 65%),#050505}
+.hero#top>.cave{opacity:.86;filter:brightness(1.25) saturate(1.18);transform:scale(1.08);transform-origin:70% 65%}
+.hero#top>.floor{background:linear-gradient(90deg,rgba(5,5,5,.79),rgba(5,5,5,.32) 53%,transparent 80%)}
+.hero#top h1{font-family:"Cormorant Garamond",Georgia,serif;font-size:clamp(42px,5.4vw,76px);line-height:1.02;letter-spacing:-.025em;text-shadow:0 3px 24px #050505}
+.hero#top .hero-place{color:#f0d58a;letter-spacing:.045em}
+.hero#top .hero-kicker{color:#f2e7ce;letter-spacing:.12em}
+.hero#top .lede{color:#e9e7e3;text-shadow:0 2px 12px #050505}
+@media(prefers-reduced-motion:no-preference){.hero#top>.cave{animation:kedg-cave-glow 12s ease-in-out infinite alternate}@keyframes kedg-cave-glow{from{filter:brightness(1.12) saturate(1.12)}to{filter:brightness(1.38) saturate(1.25)}}}
+@media(max-width:900px){.hero#top>.floor{background:linear-gradient(180deg,rgba(5,5,5,.78),rgba(5,5,5,.38) 55%,transparent)}.hero#top>.cave{transform:scale(1.03);opacity:.78}.hero#top h1{font-size:clamp(38px,8vw,58px)}}
+</style>
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>

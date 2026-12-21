@@ -76,6 +76,12 @@
  #signature #sig-serving{margin-block:6px 10px}
 }
 @media(max-width:349px){#sig-tabs{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:760px){
+ /* Transfer 20px from above each title to the gap before its photo. */
+ #signature{padding-block:calc(clamp(44px,8vw,72px) - 20px)}
+ #signature .section-head{margin-block-end:32px}
+ #tour > .section-head{margin-block-end:40px}
+}
 </style></head>
 <body><a class="skip" href="#main" data-t="skip">Skip to content</a>
 <header class="mast">

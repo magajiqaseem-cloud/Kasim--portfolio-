@@ -28,7 +28,7 @@
 <link rel="stylesheet" href="home-upgrade.css?v=20261110d">
 <link rel="stylesheet" href="hero-cinema.css?v=global-showcase">
 <link rel="stylesheet" href="aureon-flagship.css">
-<link rel="stylesheet" href="studio-ribbons.css?v=signature-v2">
+<link rel="stylesheet" href="studio-ribbons.css?v=signature-v3">
 <style>
 /* Keep the approved SUV in frame while preserving the shared carousel layout. */
 .cine .cine-slide.cine-aureon-suv > img{object-fit:contain}
@@ -135,7 +135,7 @@ html{scroll-behavior:smooth}
           <div class="studio-credit"><span>Meet the Founder</span><b>Kasim Magaji</b><small>Creative Lead <i aria-hidden="true">&#8599;&#65038;</i></small></div>
         </a>
       </div>
-      <p class="studio-origin"><span aria-hidden="true"></span> Based in Port Harcourt, Nigeria <i aria-hidden="true">/</i> Working worldwide</p>
+      <p class="studio-origin"><span class="ng-flag" role="img" aria-label="Nigerian flag"><svg viewBox="0 0 40 26" width="30" height="20" aria-hidden="true"><defs><clipPath id="ngWave"><path d="M3 3 Q12 0 21 3 T39 3 V23 Q30 20 21 23 T3 23 Z"><animate attributeName="d" dur="2.4s" repeatCount="indefinite" values="M3 3 Q12 0 21 3 T39 3 V23 Q30 20 21 23 T3 23 Z;M3 3 Q12 6 21 3 T39 3 V23 Q30 26 21 23 T3 23 Z;M3 3 Q12 0 21 3 T39 3 V23 Q30 20 21 23 T3 23 Z"/></path></clipPath><linearGradient id="ngShade" x1="0" x2="1"><stop offset="0" stop-color="#000" stop-opacity="0"/><stop offset=".5" stop-color="#000" stop-opacity=".22"/><stop offset="1" stop-color="#000" stop-opacity="0"/><animateTransform attributeName="gradientTransform" type="translate" values="-1 0;1 0" dur="2.4s" repeatCount="indefinite"/></linearGradient></defs><rect x="1" y="1" width="1.6" height="25" rx=".8" fill="#D4AF37"/><g clip-path="url(#ngWave)"><rect x="3" y="0" width="12" height="26" fill="#008751"/><rect x="15" y="0" width="12" height="26" fill="#fff"/><rect x="27" y="0" width="12" height="26" fill="#008751"/><rect x="3" y="0" width="36" height="26" fill="url(#ngShade)"/></g></svg></span> Based in Port Harcourt, Nigeria <i aria-hidden="true">/</i> Working worldwide</p>
     </div>
   </div>
   <div class="floor studio-showcase" id="studio-showcase">
@@ -163,8 +163,8 @@ html{scroll-behavior:smooth}
                 <div class="cine-cap"><p class="cine-kick">Dunemark Logistics &middot; Logistics</p><p class="cine-title">From quote to shipment tracking</p><a class="cine-link" href="demos/dunemark/" target="_blank" rel="noopener" data-demo="dunemark">View live concept<span class="sr-only"> of Dunemark Logistics (opens in a new tab)</span><span aria-hidden="true"> &rarr;</span></a></div>
               </div>
               <div class="cine-slide" data-kb="in" inert>
-                <img src="demos/veloria/nova.webp" width="749" height="567" alt="NOVARYN concept preview" decoding="async" loading="lazy">
-                <div class="cine-cap"><p class="cine-kick">NOVARYN Electronics &middot; Consumer electronics</p><p class="cine-title">Five products, one showroom</p><a class="cine-link" href="novaryn/" target="_blank" rel="noopener" data-demo="novaryn">View live concept<span class="sr-only"> of NOVARYN Electronics (opens in a new tab)</span><span aria-hidden="true"> &rarr;</span></a></div>
+                <span class="collection-art"><img src="assets/novaryn-collection.svg" width="1600" height="900" alt="NOVARYN phone, laptop, TV, headphones and watch" decoding="async" loading="lazy"></span>
+                <div class="cine-cap"><p class="cine-kick">NOVARYN Electronics</p><p class="cine-title">Five products, one showroom</p><a class="cine-link" href="novaryn/" target="_blank" rel="noopener" data-demo="novaryn">View live concept<span class="sr-only"> of NOVARYN Electronics (opens in a new tab)</span><span aria-hidden="true"> &rarr;</span></a></div>
               </div>
               <div class="cine-slide" data-kb="in" inert>
                 <img src="demos/veloria/small.webp" width="900" height="600" alt="Veloria concept preview" decoding="async" loading="lazy">
@@ -184,8 +184,8 @@ html{scroll-behavior:smooth}
                 <div class="cine-cap"><p class="cine-kick">CAELIVARO Global Aviation &middot; Private aviation</p><p class="cine-title">Above the ordinary</p><a class="cine-link" href="demos/caelivaro/" target="_blank" rel="noopener" data-demo="caelivaro">View live concept<span class="sr-only"> of CAELIVARO Global Aviation (opens in a new tab)</span><span aria-hidden="true"> &rarr;</span></a></div>
               </div>
               <div class="cine-slide" data-kb="in" inert>
-                <img src="demos/axionova/scene0.webp" width="830" height="464" alt="Enterprise command center" decoding="async" loading="lazy">
-                <div class="cine-cap"><p class="cine-kick">AXIONOVA AI &middot; Enterprise AI</p><p class="cine-title">Intelligence beyond limits</p><a class="cine-link" href="demos/axionova/" target="_blank" rel="noopener" data-demo="axionova">View live concept<span class="sr-only"> of AXIONOVA AI (opens in a new tab)</span><span aria-hidden="true"> &rarr;</span></a></div>
+                <span class="collection-art neural-art"><img src="demos/axionova/core.webp" width="1536" height="1024" alt="AXIONOVA’s glowing neural network sphere" decoding="async" loading="lazy"></span>
+                <div class="cine-cap"><p class="cine-kick">AXIONOVA &middot; Enterprise AI</p><p class="cine-title">Intelligence beyond limits</p><a class="cine-link" href="demos/axionova/" target="_blank" rel="noopener" data-demo="axionova">View live concept<span class="sr-only"> of AXIONOVA AI (opens in a new tab)</span><span aria-hidden="true"> &rarr;</span></a></div>
               </div>
 
               <div class="cine-slide cine-ui" data-kb="drift" inert>
@@ -277,7 +277,7 @@ html{scroll-behavior:smooth}
       <article class="work-card reveal">
         <a class="work-shot" href="novaryn/" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true">
           <span class="work-bar"><i></i><i></i><i></i></span>
-          <img src="demos/veloria/nova.webp" alt="" width="749" height="567" loading="lazy" decoding="async">
+          <span class="collection-art"><img src="assets/novaryn-collection.svg" alt="" width="1600" height="900" loading="lazy" decoding="async"></span>
         </a>
         <div class="work-body">
           <p class="work-meta"><span class="tag-concept">Concept</span>Consumer electronics</p>
@@ -327,7 +327,7 @@ html{scroll-behavior:smooth}
         <div class="work-body"><p class="work-meta"><span class="tag-concept">Concept</span>Private aviation</p><h3>CAELIVARO Global Aviation</h3><p>A fictional private aviation showcase with a cinematic cabin tour, fleet comparison and an illustrative charter estimator.</p><a class="work-link" data-demo="caelivaro" href="demos/caelivaro/" target="_blank" rel="noopener">View live concept <span aria-hidden="true">&#8599;</span><span class="sr-only"> (CAELIVARO Global Aviation, opens in a new tab)</span></a></div>
       </article>
       <article class="work-card reveal">
-        <a class="work-shot" href="demos/axionova/" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true"><span class="work-bar"><i></i><i></i><i></i></span><img src="demos/axionova/scene0.webp" alt="" width="830" height="464" loading="lazy" decoding="async"></a>
+        <a class="work-shot" href="demos/axionova/" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true"><span class="work-bar"><i></i><i></i><i></i></span><span class="collection-art neural-art"><img src="demos/axionova/core.webp" alt="" width="1536" height="1024" loading="lazy" decoding="async"></span></a>
         <div class="work-body"><p class="work-meta"><span class="tag-concept">Concept</span>Enterprise AI</p><h3>AXIONOVA AI</h3><p>Explore a simulated AI command center, build a workflow and estimate the value of time saved.</p><a class="work-link" data-demo="axionova" href="demos/axionova/" target="_blank" rel="noopener">View live concept <span aria-hidden="true">&#8599;</span><span class="sr-only"> (AXIONOVA AI, opens in a new tab)</span></a></div>
       </article>
       <article class="work-card reveal">

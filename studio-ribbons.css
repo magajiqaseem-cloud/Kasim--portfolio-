@@ -119,23 +119,21 @@
     radial-gradient(ellipse closest-side,#ffba4970,transparent)
 }
 @media(prefers-reduced-motion:no-preference) and (forced-colors:none){
-  .hero.studio-hero .studio-copy h1::after{animation:studio-glint 4.8s ease-in-out both}
+  .hero.studio-hero .studio-copy h1::after{animation:studio-glint 6s ease-in-out infinite}
   @keyframes studio-glint{
-    0%,10%{transform:translate(-135%,-50%);opacity:0}
-    24%{opacity:1}
-    64%{transform:translate(220%,-50%);opacity:.95}
-    74%{transform:translate(240%,-50%);opacity:0}
-    75%{transform:translateY(-50%);opacity:0}
-    100%{opacity:1}
+    0%{transform:translate(-125%,-50%);opacity:0}
+    9%{opacity:1}
+    40%{transform:translate(185%,-50%);opacity:1}
+    50%,100%{transform:translate(235%,-50%);opacity:0}
   }
   @supports(background-clip:text){
     .studio-stage h1 em{
       background-image:linear-gradient(108deg,transparent 42%,#fff5c888 48%,#fff 50%,transparent 56%),
         linear-gradient(165deg,#f6c76c 8%,#fff3c6 30%,#e5a742 46%,#fff6d2 58%,#efb451 76%,#ffeab1);
       background-size:250% 100%,100% 100%;background-repeat:no-repeat;
-      animation:studio-polish 2.6s .85s ease-in-out both
+      animation:studio-polish 6s ease-in-out infinite
     }
-    @keyframes studio-polish{from{background-position:100% 0,0 0}to{background-position:0 0,0 0}}
+    @keyframes studio-polish{0%,6%{background-position:100% 0,0 0}44%,100%{background-position:0 0,0 0}}
   }
 }
 @media(min-width:721px) and (max-height:740px){
@@ -148,4 +146,26 @@
 }
 @media(min-width:721px){
   .studio-founder::before{inset:34% -22px -12px 20%;background:radial-gradient(ellipse,#06070afc 32%,#040613d6 59%,transparent 78%)}
+}
+
+/* A tapered ribbon follows the italic line and curls up beyond the full stop. */
+.hero.studio-hero .studio-copy h1{margin-bottom:clamp(29px,.48em,65px)}
+.studio-stage h1 em{position:relative}
+.studio-stage h1 em::after{
+  content:"";position:absolute;pointer-events:none;left:0;bottom:-.32em;
+  width:117%;aspect-ratio:5.4;
+  background:center/100% 100% no-repeat url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 540 100' preserveAspectRatio='none'><defs><linearGradient id='g'><stop stop-color='%2393612d'/><stop offset='.18' stop-color='%23fff3bd'/><stop offset='.35' stop-color='%23d49036'/><stop offset='.57' stop-color='%23fff1b9'/><stop offset='.76' stop-color='%23b16c25'/><stop offset='.93' stop-color='%23ffe19a'/><stop offset='1' stop-color='%23fffbea'/></linearGradient><linearGradient id='b'><stop stop-color='%23062672'/><stop offset='.55' stop-color='%234184fa'/><stop offset='.83' stop-color='%230736af'/><stop offset='1' stop-color='%23112856'/></linearGradient><radialGradient id='halo'><stop stop-color='%23ffe3a8'/><stop offset='.2' stop-color='%23f3b64f' stop-opacity='.55'/><stop offset='1' stop-color='%23ce822e' stop-opacity='0'/></radialGradient></defs><path fill='url(%23b)' d='M85 83C217 42 368 133 496 27C389 129 198 58 85 83Z'/><path fill='url(%23g)' d='M0 87C119 26 356 134 500 21C372 136 131 39 0 87Z'/><path stroke='url(%23g)' stroke-width='1.35' fill='none' d='M32 91C158 39 458 120 481 62C494 28 395 69 312 90'/><circle cx='500' cy='21' r='21' fill='url(%23halo)'/><path fill='%23fff1c8' d='M500 1Q501 20 517 21Q501 22 500 41Q499 22 483 21Q499 20 500 1'/><g fill='%23f8cf7e'><circle cx='472' cy='34' r='1.6'/><circle cx='521' cy='34' r='1.3'/><circle cx='506' cy='51' r='1'/><circle cx='457' cy='46' r='.9'/></g></svg>")
+}
+@media(prefers-reduced-motion:no-preference){
+  /* Three seconds of drawing and fading, then three seconds at rest. */
+  .studio-stage h1 em::after{animation:studio-ink 6s ease-in-out infinite}
+  @keyframes studio-ink{
+    0%{clip-path:inset(0 100% 0 0);opacity:0}
+    7%{opacity:1}
+    27%,40%{clip-path:inset(0);opacity:1}
+    50%,100%{clip-path:inset(0);opacity:0}
+  }
+}
+@media(forced-colors:active){
+  .studio-stage h1 em::after,.hero.studio-hero .studio-copy h1::after,.hero.studio-hero .studio-copy h1::before{display:none}
 }

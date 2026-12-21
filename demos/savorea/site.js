@@ -8,7 +8,13 @@ zh:'跳转到内容|国际餐饮|菜单|导览|餐饮礼宾|活动|运营|语言
 fr:'Aller au contenu|Cuisine internationale|Menu|Visite|Conciergerie|Événements|Gestion|Langue|Réserver|Collection mondiale KEDG · N° 12|Des saveurs exceptionnelles.|Des expériences extraordinaires.|Le monde à une seule table.|Explorer le menu|Réserver votre table|Visiter le restaurant|Découvrir nos plats signatures|Sept collections culinaires|Une visite en dix scènes|Une table internationale|01 / La table signature|Trois plats qui valent le voyage.|Du riz jollof fumé du Nigeria au ceviche péruvien aux agrumes, voici un premier aperçu de notre carte.|AFRIQUE|Jollof nigérian|PÉNINSULE ARABIQUE|Kabsa saoudienne à l’agneau|AMÉRIQUE LATINE|Ceviche péruvien|02 / Les salles|Une soirée chez SAVORÉA.|Du premier accueil aux dernières lueurs de la terrasse. Balayez, choisissez une salle ou laissez la visite défiler.|Salle précédente|Salle suivante|Lancer la visite|Mettre en pause|Revoir la visite|Concept d’hospitalité fictif. Les plats, images, prix, réservations et données sont indicatifs. Aucune commande, aucun paiement et aucune réservation ne sont traités.|Conçu et développé par Kasim Elite Digital Global.|Découvrir KEDG',
 es:'Saltar al contenido|Cocina internacional|Menú|Recorrido|Concierge|Eventos|Operaciones|Idioma|Reservar|Colección global KEDG · N.º 12|Sabores excepcionales.|Experiencias extraordinarias.|El mundo en una sola mesa.|Explorar el menú|Reservar tu mesa|Recorrer el restaurante|Descubrir nuestros platos insignia|Siete colecciones culinarias|Un recorrido en diez escenas|Una mesa internacional|01 / La mesa insignia|Tres platos que merecen el viaje.|Del arroz jollof nigeriano ahumado al ceviche peruano con cítricos, estos platos presentan la carta de SAVORÉA.|ÁFRICA|Jollof nigeriano|PENÍNSULA ARÁBIGA|Kabsa saudí de cordero|AMÉRICA LATINA|Ceviche peruano|02 / Los salones|Una velada en SAVORÉA.|Desde la bienvenida hasta la última luz de la terraza. Desliza, elige una sala o deja que avance el recorrido.|Sala anterior|Sala siguiente|Iniciar recorrido|Pausar recorrido|Repetir recorrido|Concepto ficticio de hostelería. Los platos, imágenes, precios, reservas y datos son ilustrativos. No se tramitan pedidos, pagos ni reservas reales.|Diseñado y desarrollado por Kasim Elite Digital Global.|Explorar KEDG'
 };
-const film={en:['Watch the SAVORÉA short','A silent cinematic short made from original concept imagery, not footage of a real restaurant.'],ar:['شاهد فيلم SAVORÉA القصير','فيلم صامت من صور تصوّرية أصلية، وليس تصويراً لمطعم حقيقي.'],zh:['观看 SAVORÉA 短片','这是一部由原创概念画面制作的无声短片，并非真实餐厅实拍。'],fr:['Voir le court-métrage SAVORÉA','Un court-métrage muet créé avec des images originales de démonstration, pas une vidéo d’un restaurant réel.'],es:['Ver el cortometraje de SAVORÉA','Cortometraje silencioso creado con imágenes conceptuales originales, no filmado en un restaurante real.']};
+const film={
+ en:['SAVORÉA on Film','A fictional dining concept.','Play tour images','Pause tour images','Request a similar site'],
+ ar:['فيلم SAVORÉA','نموذج لمطعم خيالي.','شغّل صور الجولة','أوقف صور الجولة مؤقتًا','اطلب تصميم موقع مماثل'],
+ zh:['SAVORÉA 影片','虚构的餐饮概念。','播放导览图片','暂停导览图片','咨询类似网站的设计'],
+ fr:['SAVORÉA en images','Un concept de restaurant fictif.','Lancer le défilement','Mettre le défilement en pause','Demander un site similaire'],
+ es:['SAVORÉA en vídeo','Un concepto de restaurante ficticio.','Reproducir las imágenes del recorrido','Pausar las imágenes del recorrido','Solicitar un sitio web similar']
+};
 const names={
 en:'Grand entrance|Reception|Main dining hall|International stations|Open kitchen|Private VIP suites|Rooftop terrace|Dinner for two|Dessert & beverage lounge|The restaurant at night',
 ar:'المدخل الرئيسي|الاستقبال|قاعة الطعام الرئيسية|محطات الطهي العالمية|المطبخ المفتوح|أجنحة كبار الضيوف|شرفة السطح|عشاء لشخصين|صالة الحلويات والمشروبات|المطعم ليلاً',
@@ -39,7 +45,7 @@ let locale='en',label={},roomNames=[],i=0,current=0,busy=0,playing=false,manual=
 function localize(l){
  locale=strings[l]?l:'en';const row=strings[locale].split('|');
  label=Object.fromEntries(keys.map((key,k)=>[key,row[k]]));roomNames=names[locale].split('|');
- [label.filmTitle,label.filmNote]=film[locale];
+ [label.filmTitle,label.filmNote,label.filmPlay,label.filmPause,label.filmEnquiry]=film[locale];
  [label.browseNav,label.returnDining,label.conceptStrip,label.sigTitle,label.sigIntro]=additions[locale];
  [label.fullScreen,label.exitFull,label.chooseScene,label.rotateHint,label.sceneProgress]=fullscreenLabels[locale];
  document.documentElement.lang=locale;document.documentElement.dir=locale==='ar'?'rtl':'ltr';e('lang').value=locale;

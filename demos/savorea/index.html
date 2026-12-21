@@ -6,92 +6,10 @@
 <meta name="theme-color" content="#080808"><link rel="icon" href="mark.svg" type="image/svg+xml">
 <link rel="preload" as="image" href="assets/hero.webp">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="site.css?v=cross-device2"><link rel="stylesheet" href="menu.css?v=supper2"><link rel="stylesheet" href="ops.css">
-<script src="site.js?v=short-title2" defer></script><script src="menu-l10n.js" defer></script><script src="menu.js?v=short-note2" defer></script><script src="ops.js?v=supper2" defer></script><style>
-@media(min-width:761px) and (max-width:900px) and (orientation:portrait){#cinema .sv-cinema-main{grid-column:1/-1}} 
-@media(min-width:601px) and (max-width:760px) and (orientation:landscape){#cinema .sv-cinema-main{grid-column:auto;grid-row:auto}}
-#cinema{width:100%;max-width:none;padding-inline:0}
-#cinema .sv-cinema-grid{grid-template-columns:1fr min(46%,52svh) 1fr;gap:0}
-#cinema .sv-cinema-main,#cinema .sv-cinema-side{border:0}
-#cinema video{max-height:none;aspect-ratio:9/16}
-#cinema .sv-cinema-side a{display:block;position:relative;flex:1;overflow:hidden;color:#fff}
-#cinema .sv-cinema-side img{position:absolute;inset:0;min-height:0;max-height:none;height:calc(100% - 44px);transition:opacity .8s}
-#cinema .sv-cinema-side span{position:absolute;inset:auto 0 0;text-align:center;background:#071b14;padding:0 4px;line-height:44px;color:#f3d991;font-size:clamp(14px,1.3vw,20px)}
-#cinema a:focus-visible{outline:3px solid gold;outline-offset:-4px}
-#cinema button{display:block;margin:14px auto 0;min-height:44px}
-@media(max-width:900px){
- #top.hero{display:block;padding:0;min-height:0}
- #top.hero>img{position:static;width:100%;height:auto;object-fit:contain;display:block}
- #top.hero:after{display:none}
- #top .hero-copy{width:100%;padding:28px 5vw 20px}
- .sig-stage{width:100%;grid-template-columns:minmax(0,1fr)}
- .sig-stage .sig-image{width:100%;max-width:640px;margin:auto}
- .sig-image:after,.sv-image-btn:after{position:static;margin:6px auto}
- #tour-viewer .tour-img{object-fit:contain;animation:none!important;transform:none!important}
-}
-@media(max-width:900px){
- #cinema .sv-cinema-grid{grid-template-columns:100%;row-gap:12px}
- #cinema .sv-cinema-main{grid-row:1}
- #cinema .sv-cinema-side a{flex:auto;display:grid;grid-template-columns:100%;row-gap:10px}
- #cinema .sv-cinema-side img{position:static;grid-area:1/1;width:100%;height:auto;aspect-ratio:8/5;object-fit:contain}
- #cinema .sv-cinema-side span{position:static;grid-area:2/1;padding:0 0 12px;line-height:1.5;background:none}
-}
-@media(prefers-reduced-motion:reduce){#cinema .sv-cinema-side img{transition:none}}
-@media(max-width:760px){
- #top #hero-title{padding-inline-end:36px;font-size:clamp(28px,8.8vw,58px);line-height:1.12}
- #top #hero-title em{display:block;white-space:normal;text-wrap:balance}
- #tour-dock #tour-viewer:not(:fullscreen) .tour-tools{grid-template-columns:44px minmax(0,1fr) 44px 44px;gap:6px}
- #tour-dock #tour-viewer:not(:fullscreen) #tour-pick{grid-column:1/-1;grid-row:2;font-size:.9rem;padding-inline:10px}
- #tour-dock #tour-viewer:not(:fullscreen) #tour-full{grid-column:4;grid-row:1}
- #tour-dock #tour-progress{grid-row:3}
-}
-#sig-stage .sig-image img[src$="jollof-grilled-chicken.webp"],
-#sv-dish-dialog img[src$="jollof-grilled-chicken.webp"]{display:block;height:auto;aspect-ratio:auto 1672/941;object-fit:contain}
-#sv-dish-dialog img[src$="jollof-grilled-chicken.webp"]{width:100%}
-@media(max-width:900px){
- html:not(:has(.ops-page)){scroll-padding-top:8px}
- body>.mast{position:relative;inset:auto}
- #tour-dock #tour-viewer:not(:fullscreen){display:flex;flex-direction:column;height:auto}
- #tour-dock #tour-viewer:not(:fullscreen) .tour-stage{flex:none;width:100%;height:auto;aspect-ratio:8/5}
- #tour-dock #tour-viewer:not(:fullscreen) .tour-deck{position:static;width:100%;height:auto;padding-block-start:18px}
- #tour > .section-head{margin-block-end:20px}
- #tour #tour-title{margin:0}
- #tour #cinema .sv-cinema-title{margin-bottom:20px}
- #cinema .sv-cinema-main p{padding-block:18px}
- #tour-viewer .tour-img{transition-duration:.25s}
-}
-@media(max-width:900px){
- #signature [data-t="sigIntro"],#signature [data-t="sigK"]{display:none}
- #signature .section-head{margin-block:0 12px;display:block}
- #signature #sig-title,#tour #tour-title,#cinema .sv-cinema-title{font-size:clamp(22px,6.2vw,32px);line-height:1.15;margin:0 0 12px}
- #signature .sig-copy{padding-block:10px 14px}
- #signature #sig-serving,#cinema .sv-cinema-main p{font-size:.85rem;line-height:1.4}
-}
-@media(max-width:900px){
- #sig-story{display:none}
- #sig-tabs{grid-template-columns:repeat(4,minmax(0,1fr));gap:3px;margin-top:8px}
- #sig-tabs button{min-width:0;min-height:44px;padding:4px 1px;font-size:clamp(12px,3.25vw,14px);overflow-wrap:anywhere}
- #signature #sig-name{font-size:clamp(24px,6.7vw,34px);margin-block:4px}
- #signature #sig-serving{margin-block:6px 10px}
-}
-@media(max-width:349px){#sig-tabs{grid-template-columns:repeat(3,minmax(0,1fr))}}
-
-/* Final signature and tour image fit: keep film untouched. */
-#signature{padding-block:clamp(24px,4vw,56px)}
-#signature .section-head{margin-block:0 14px}
-#sig-stage .sig-image{position:relative;display:block;align-self:stretch;width:100%;max-width:none;margin:0;min-height:0;aspect-ratio:16/9;overflow:hidden}
-#sig-stage .sig-image img,#sig-stage .sig-image img[src$="jollof-grilled-chicken.webp"]{display:block;width:100%;height:100%;max-width:none;margin:0;aspect-ratio:auto;object-fit:cover;object-position:center}
-#sig-stage .sig-image:after{position:absolute;inset:auto 10px 10px auto;margin:0}
-#tour-viewer .tour-img{object-fit:cover}
-@media(max-width:900px){
- #signature{padding-block:20px 26px}
- #sig-stage{width:100%;max-width:none;gap:0}
- #cinema .sv-cinema-side a{display:block;position:relative;aspect-ratio:auto;padding-top:62.5%;padding-bottom:44px;overflow:hidden}
- #cinema .sv-cinema-side img{position:absolute;inset:0;width:100%;height:calc(100% - 44px);aspect-ratio:auto;object-fit:cover}
- #cinema .sv-cinema-side span{position:absolute;inset:auto 0 0;line-height:44px;padding:0;background:#071b14}
-}
-</style></head>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
+<noscript><link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet"></noscript>
+<link rel="stylesheet" href="site.css?v=hero-framing"><link rel="stylesheet" href="menu.css?v=supper2"><link rel="stylesheet" href="ops.css">
+<script src="site.js?v=film-labels" defer></script><script src="menu-l10n.js" defer></script><script src="menu.js?v=short-note2" defer></script><script src="ops.js?v=supper2" defer></script></head>
 <body><a class="skip" href="#main" data-t="skip">Skip to content</a>
 <header class="mast">
  <a class="brand" href="#top"><img src="mark.svg" alt="" width="42" height="42"><span>SAVORÉA<small data-t="brandline">International dining</small></span></a>
@@ -101,7 +19,7 @@
 </header>
 <main id="main">
 <section class="hero" id="top" aria-labelledby="hero-title">
- <img src="assets/hero.webp" width="1680" height="945" alt="" fetchpriority="high">
+ <div class="hero-photo"><img src="assets/hero.webp" width="1680" height="945" alt="" fetchpriority="high"></div>
  <div class="hero-copy">
   <p class="kicker" data-t="collection">KEDG global collection · No. 12</p>
   <h1 id="hero-title"><span data-t="line1">Exceptional Flavours.</span><em data-t="line2">Extraordinary Experiences.</em></h1>
@@ -114,7 +32,7 @@
 <section class="section signature" id="signature" aria-labelledby="sig-title">
  <header class="section-head wrap"><div><p class="kicker" data-t="sigK">01 / The signature table</p><h2 id="sig-title" data-t="sigTitle">Eight Signature Dishes</h2></div><p data-t="sigIntro">Follow the smoke of suya, the fragrance of kabsa and the bright citrus of ceviche. Eight plates, each with a story of its own.</p></header>
  <div id="sig-stage" class="sig-stage wrap">
-  <button class="sig-image" type="button" data-sv-action="details" data-sv-id="jollof"><img src="assets/jollof-grilled-chicken.webp" width="1672" height="941" alt="Nigerian jollof with grilled chicken, cucumber, tomatoes and sliced peppers" decoding="async" loading="lazy"></button>
+  <button class="sig-image" type="button" data-sv-action="details" data-sv-id="jollof"><img src="assets/jollof-grilled-chicken.webp" width="1200" height="675" alt="Nigerian jollof with grilled chicken, cucumber, tomatoes and sliced peppers" decoding="async" loading="lazy"></button>
   <div class="sig-copy"><p class="kicker" id="sig-region">01 / 08 · Africa</p><h3 id="sig-name">Nigerian Jollof Rice</h3><p id="sig-story">Smoky party-style rice, slow-cooked in a roasted tomato and red pepper base.</p><p id="sig-serving">Shown with grilled chicken. The menu version is vegan.</p><button class="button ghost" type="button" data-sv-action="details" data-sv-id="jollof" id="sig-view">View dish</button><div id="sig-tabs" role="group" aria-labelledby="sig-title" class="sig-tabs"></div></div>
  </div>
 </section>
@@ -143,15 +61,26 @@
  <div class="wrap tour-ui">
   <div id="tour-scenes" class="tour-scenes"></div>
  </div>
- <section id="cinema" class="sv-cinema" aria-label="SAVORÉA cinematic dining film"><h3 class="sv-cinema-title">SAVORÉA on Film</h3><div class="sv-cinema-grid">
+ <section id="cinema" class="sv-cinema" aria-labelledby="cinema-title">
+ <h3 id="cinema-title" class="sv-cinema-title" data-t="filmTitle">SAVORÉA on Film</h3>
+ <div class="sv-cinema-grid">
+<div class="sv-cinema-main"><video controls playsinline preload="none" poster="assets/savorea-film-poster.webp" width="720" height="1280" aria-labelledby="cinema-title"><source src="assets/SAVOREA_International_Dining_GitHub_Optimized.mp4" type="video/mp4">Your browser does not support video playback.</video><p data-t="filmNote">A fictional dining concept.</p></div>
 <figure class="sv-cinema-side">
- <a href="#tour-viewer" data-room="0"><img src="assets/tour-01.webp" width="960" height="600" loading="lazy" alt=""><span>Take a Tour</span></a>
+ <a href="#tour-viewer" data-room="0"><img src="assets/tour-01.webp" width="960" height="600" loading="lazy" alt=""><span>Grand entrance</span></a>
 </figure>
-<div class="sv-cinema-main"><video controls playsinline preload="metadata" width="720" height="1280" aria-label="SAVORÉA international dining cinematic film"><source src="assets/SAVOREA_International_Dining_GitHub_Optimized.mp4" type="video/mp4">Your browser does not support video playback.</video><p>SAVORÉA is a fictional dining concept.</p></div>
+
 <figure class="sv-cinema-side">
- <a href="#tour-viewer" data-room="5"><img src="assets/tour-06.webp" width="960" height="600" loading="lazy" alt=""><span>Take a Tour</span></a>
+ <a href="#tour-viewer" data-room="5"><img src="assets/tour-06.webp" width="960" height="600" loading="lazy" alt=""><span>Private dining suites</span></a>
 </figure>
-</div></section>
+ </div>
+ <div class="sv-cinema-actions">
+  <button type="button" id="cinema-toggle" class="button ghost" hidden>
+   <span data-t="filmPlay">Play tour images</span>
+   <span data-t="filmPause" hidden>Pause tour images</span>
+  </button>
+  <a class="sv-cinema-enquiry" href="https://www.kasimempire.com/contact" data-t="filmEnquiry">Request a similar site</a>
+ </div>
+ </section>
 </section>
 <section id="menu" class="sv-food" aria-labelledby="sv-menu-h">
  <header class="sv-fhead"><p class="sv-kicker" data-sv="menuK">THE MENU · SEVEN COLLECTIONS</p><h2 id="sv-menu-h" data-sv="menuH">A table without borders.</h2><p data-sv="menuP">Find a familiar favourite or discover something new. This is an illustrative menu, not a real ordering service.</p></header>
@@ -220,11 +149,15 @@ document.addEventListener('DOMContentLoaded',()=>{
  const panels=[...film.querySelectorAll('.sv-cinema-side a')];
  const rooms=document.querySelector('#tour-pick');
  const motion=matchMedia('(prefers-reduced-motion: reduce)');
- const toggle=document.createElement('button');
- toggle.type='button';
- toggle.className='button ghost';
- film.append(toggle);
+ const toggle=film.querySelector('#cinema-toggle');
+ const [playLabel,pauseLabel]=toggle.children;
  let visible=false, paused=motion.matches, timer, step=0;
+ function caption(panel){
+   const room=rooms.options[Number(panel.dataset.room)];
+   if(room)panel.querySelector('span').textContent=room.text.replace(/^\d+\s*·\s*/,'');
+ }
+ panels.forEach(caption);
+ document.querySelector('#lang').addEventListener('change',()=>panels.forEach(caption));
  panels.forEach(panel=>{
    panel.addEventListener('click',()=>{
      rooms.value=panel.dataset.room;
@@ -245,6 +178,7 @@ document.addEventListener('DOMContentLoaded',()=>{
        next.style.opacity='1';
        previous.style.opacity='0';
        panel.dataset.room=room;
+       caption(panel);
        setTimeout(()=>previous.remove(),850);
      };
      next.src='assets/tour-'+String(room+1).padStart(2,'0')+'.webp';
@@ -252,7 +186,8 @@ document.addEventListener('DOMContentLoaded',()=>{
  }
  function schedule(){
    clearInterval(timer);
-   toggle.textContent=paused?'Play tour images':'Pause tour images';
+   playLabel.hidden=!paused;
+   pauseLabel.hidden=paused;
    if(visible&&!paused&&!document.hidden)timer=setInterval(advance,5000);
  }
  toggle.onclick=()=>{paused=!paused;schedule()};
@@ -260,6 +195,7 @@ document.addEventListener('DOMContentLoaded',()=>{
  document.addEventListener('visibilitychange',schedule);
  new IntersectionObserver(([entry])=>{visible=entry.isIntersecting;schedule()}).observe(film);
  schedule();
+ toggle.hidden=false;
 });
 </script>
 </body></html>

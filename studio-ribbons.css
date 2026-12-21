@@ -97,3 +97,55 @@
   .cine .collection-art + .cine-cap{position:relative;background:#0d111b;border-top:1px solid #d4af3759;padding:clamp(14px,1.5vw,24px)}
 }
 .work-grid .work-card .work-shot .collection-art img{height:100%;aspect-ratio:auto;object-position:center}
+
+/* A travelling highlight follows the headline, independent of the ribbon artwork. */
+.hero.studio-hero .studio-copy h1{
+  position:relative;width:fit-content;max-width:100%;margin-top:clamp(27px,2.55vw,44px)
+}
+.hero.studio-hero .studio-copy h1::before,
+.hero.studio-hero .studio-copy h1::after{
+  content:"";position:absolute;pointer-events:none;display:block;
+  top:-.125em;left:0;margin:0;transform:translateY(-50%)
+}
+.hero.studio-hero .studio-copy h1::before{
+  width:100%;height:1px;
+  background:linear-gradient(90deg,transparent,#987136 10%,#ffe6a2 38%,#b28a4e 63%,transparent 100%)
+}
+.hero.studio-hero .studio-copy h1::after{
+  width:26%;height:.46em;left:24%;border:0;box-shadow:none;
+  background:radial-gradient(ellipse 1.5% 28%,white,transparent),
+    radial-gradient(ellipse 14% 5%,white,#fff5cb 45%,transparent),
+    radial-gradient(ellipse 7% 18%,#fffde6 12%,#ffca65a8 40%,transparent),
+    radial-gradient(ellipse closest-side,#ffba4970,transparent)
+}
+@media(prefers-reduced-motion:no-preference) and (forced-colors:none){
+  .hero.studio-hero .studio-copy h1::after{animation:studio-glint 4.8s ease-in-out both}
+  @keyframes studio-glint{
+    0%,10%{transform:translate(-135%,-50%);opacity:0}
+    24%{opacity:1}
+    64%{transform:translate(220%,-50%);opacity:.95}
+    74%{transform:translate(240%,-50%);opacity:0}
+    75%{transform:translateY(-50%);opacity:0}
+    100%{opacity:1}
+  }
+  @supports(background-clip:text){
+    .studio-stage h1 em{
+      background-image:linear-gradient(108deg,transparent 42%,#fff5c888 48%,#fff 50%,transparent 56%),
+        linear-gradient(165deg,#f6c76c 8%,#fff3c6 30%,#e5a742 46%,#fff6d2 58%,#efb451 76%,#ffeab1);
+      background-size:250% 100%,100% 100%;background-repeat:no-repeat;
+      animation:studio-polish 2.6s .85s ease-in-out both
+    }
+    @keyframes studio-polish{from{background-position:100% 0,0 0}to{background-position:0 0,0 0}}
+  }
+}
+@media(min-width:721px) and (max-height:740px){
+  .studio-inner{min-height:calc(100svh - 80px);padding-block:22px 20px;row-gap:12px}
+  .studio-copy{padding-block:6px 12px}
+  .studio-attribution{margin:0 1.5vw 12px 0}
+  .studio-origin{padding-top:11px}
+  .hero.studio-hero .studio-copy h1{font-size:clamp(54px,min(7.1vw,13svh),94px);margin-bottom:14px}
+  .studio-actions{margin-top:18px}
+}
+@media(min-width:721px){
+  .studio-founder::before{inset:34% -22px -12px 20%;background:radial-gradient(ellipse,#06070afc 32%,#040613d6 59%,transparent 78%)}
+}

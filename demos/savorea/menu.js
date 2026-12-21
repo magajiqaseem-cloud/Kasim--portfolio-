@@ -85,7 +85,7 @@ const origins={
  es:'Nigeria|Nigeria|Arabia Saudí|Emiratos Árabes Unidos|Sichuan, China|Japón|Francia|Perú'
 };
 const platedJollof={
- src:'assets/signature-jollof-gold.webp',
+ src:'assets/jollof-grilled-chicken.webp',
  note:{
   en:'Party serving suggestion: jollof with grilled chicken and sliced vegetables. The vegan menu dish is served without chicken.',
   ar:'اقتراح للتقديم في المناسبات: أرز جولوف مع الدجاج المشوي والخضروات المقطّعة إلى شرائح. يُقدَّم طبق الجولوف النباتي في القائمة دون دجاج.',

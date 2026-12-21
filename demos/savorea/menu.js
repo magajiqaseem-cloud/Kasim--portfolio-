@@ -85,7 +85,7 @@ const origins={
  es:'Nigeria|Nigeria|Arabia Saudí|Emiratos Árabes Unidos|Sichuan, China|Japón|Francia|Perú'
 };
 const platedJollof={
- src:'assets/signature-jollof-party.webp',
+ src:'assets/signature-jollof-gold.webp',
  note:{
   en:'Party serving suggestion: jollof with grilled chicken and sliced vegetables. The vegan menu dish is served without chicken.',
   ar:'اقتراح للتقديم في المناسبات: أرز جولوف مع الدجاج المشوي والخضروات المقطّعة إلى شرائح. يُقدَّم طبق الجولوف النباتي في القائمة دون دجاج.',
@@ -230,7 +230,7 @@ function renderLang(){
  cats.replaceChildren(...C[lang].map((s,i)=>{const item=button(s,'','category',String(i));item.setAttribute('aria-pressed',String(i===category));return item;}));
  cards();refreshCart();conversation();signature();if(selectedDish&&$('sv-dish-dialog').open)detail(selectedDish,selectedServing);
 }
-$('sig-stage')?.addEventListener('click',event=>{const btn=event.target.closest('[data-sv-action="details"]');if(btn)openDish(data.get(btn.dataset.svId),btn.matches('.sig-image')&&btn.dataset.svId==='jollof');});
+$('sig-stage')?.addEventListener('click',event=>{const btn=event.target.closest('[data-sv-action="details"]');if(btn)openDish(data.get(btn.dataset.svId),btn.dataset.svId==='jollof' && !!btn.closest('#sig-stage'));});
 root.addEventListener('click',e=>{
  const b=e.target.closest('[data-sv-action]');if(!b)return;
  const id=b.dataset.svId;

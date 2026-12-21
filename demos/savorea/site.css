@@ -277,8 +277,10 @@ html{scroll-padding-top:var(--mast-offset,74px)}
 #sig-stage { --plate-height:clamp(210px,49svh,370px); grid-template-columns:minmax(0,.98fr) minmax(0,1.02fr); }
 #sig-stage .sig-image {
  display:grid; place-items:center; position:relative; min-width:0; min-height:0;
- height:var(--plate-height); background:radial-gradient(ellipse,#1c3227,#0b1711 80%);
+ justify-self:center; width:min(100%,var(--plate-height)); height:auto; aspect-ratio:1;
+ background:transparent; border:1px solid var(--edge); border-radius:4px; box-shadow:0 14px 30px #060b0870;
 }
+#sig-stage .sig-image[data-sv-id="jollof"] { width:min(100%,calc(var(--plate-height)*1.78)); aspect-ratio:1672/941; }
 #sig-stage .sig-image img { width:100%; height:100%; max-width:none; min-height:0; aspect-ratio:auto; object-fit:contain; }
 #sig-stage .sig-image:after { position:absolute; inset:auto 10px 10px auto; margin:0; }
 #signature .sig-copy { padding:clamp(14px,2.2vw,28px); }
@@ -341,6 +343,8 @@ html{scroll-padding-top:var(--mast-offset,74px)}
  #signature .section-head .kicker { margin-block-end:4px; }
  #signature .section-head>p { margin-block-start:5px; font-size:.83rem; }
  #sig-stage { --plate-height:clamp(164px,min(31svh,calc((100vw - 24px)*.5625)),250px); width:min(calc(100% - 24px),520px); grid-template-columns:minmax(0,1fr); }
+ #sig-stage .sig-image { width:min(78%,300px); margin-block:10px 0; }
+ #sig-stage .sig-image[data-sv-id="jollof"] { width:100%; margin:0; }
  #signature .sig-copy { padding:11px 13px 14px; }
  #sig-tabs { grid-template-columns:repeat(4,minmax(0,1fr)); gap:4px; }
  #sig-tabs button { font-size:clamp(.7rem,3vw,.8rem); padding-inline:2px; }

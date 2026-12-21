@@ -45,3 +45,15 @@
   .studio-ribbons::before{animation:studio-ribbon-arrival 4s cubic-bezier(.2,.72,.26,1) both}
   @keyframes studio-ribbon-arrival{from{opacity:.54;transform:translate3d(0,-17px,0) scale(1.09)}to{opacity:1;transform:translate3d(0,0,0) scale(1.03)}}
 }
+
+/* Keep the opening copy and its primary actions high on short laptop screens. */
+@media (min-width:1000px){.hero.studio-hero .hero-grid{align-items:start}}
+@media (min-width:1000px) and (max-height:680px){
+  .studio-hero .hero-place{margin-bottom:16px}
+  .studio-hero .hero-tagline{font-size:19px;line-height:1.16;margin:5px 0 11px}
+  .hero.studio-hero h1.hero-title::after{margin-top:10px}
+  .hero.studio-hero .hero-copy > .lede{font-size:15px;line-height:1.45;margin-top:12px}
+  .studio-hero .lede-facts{margin-top:5px}
+  .studio-hero .hero-copy > div{margin-top:12px}
+  .studio-hero .hero-actions{margin-top:0}
+}

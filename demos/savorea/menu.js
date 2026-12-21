@@ -87,7 +87,7 @@ const origins={
 const platedJollof={
  src:'assets/jollof-grilled-chicken.webp',
  note:{
-  en:'Party serving suggestion: jollof with grilled chicken and sliced vegetables. The vegan menu dish is served without chicken.',
+  en:'Shown with grilled chicken. The menu version is vegan.',
   ar:'اقتراح للتقديم في المناسبات: أرز جولوف مع الدجاج المشوي والخضروات المقطّعة إلى شرائح. يُقدَّم طبق الجولوف النباتي في القائمة دون دجاج.',
   zh:'宴席摆盘示例：乔洛夫饭配烤鸡和切片蔬菜。菜单上的纯素乔洛夫饭不含鸡肉。',
   fr:'Suggestion de présentation festive : riz jollof, poulet grillé et légumes émincés. Le jollof végan du menu est servi sans poulet.',

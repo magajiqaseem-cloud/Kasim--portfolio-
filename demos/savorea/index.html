@@ -76,6 +76,21 @@
  #signature #sig-serving{margin-block:6px 10px}
 }
 @media(max-width:349px){#sig-tabs{grid-template-columns:repeat(3,minmax(0,1fr))}}
+
+/* Final signature and tour image fit: keep film untouched. */
+#signature{padding-block:clamp(24px,4vw,56px)}
+#signature .section-head{margin-block:0 14px}
+#sig-stage .sig-image{position:relative;display:block;align-self:stretch;width:100%;max-width:none;margin:0;min-height:0;aspect-ratio:16/9;overflow:hidden}
+#sig-stage .sig-image img,#sig-stage .sig-image img[src$="jollof-grilled-chicken.webp"]{display:block;width:100%;height:100%;max-width:none;margin:0;aspect-ratio:auto;object-fit:cover;object-position:center}
+#sig-stage .sig-image:after{position:absolute;inset:auto 10px 10px auto;margin:0}
+#tour-viewer .tour-img{object-fit:cover}
+@media(max-width:900px){
+ #signature{padding-block:20px 26px}
+ #sig-stage{width:100%;max-width:none;gap:0}
+ #cinema .sv-cinema-side a{display:block;position:relative;aspect-ratio:auto;padding-top:62.5%;padding-bottom:44px;overflow:hidden}
+ #cinema .sv-cinema-side img{position:absolute;inset:0;width:100%;height:calc(100% - 44px);aspect-ratio:auto;object-fit:cover}
+ #cinema .sv-cinema-side span{position:absolute;inset:auto 0 0;line-height:44px;padding:0;background:#071b14}
+}
 </style></head>
 <body><a class="skip" href="#main" data-t="skip">Skip to content</a>
 <header class="mast">

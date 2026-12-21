@@ -50,6 +50,14 @@
 #sig-stage .sig-image img[src$="jollof-grilled-chicken.webp"],
 #sv-dish-dialog img[src$="jollof-grilled-chicken.webp"]{display:block;height:auto;aspect-ratio:auto 1672/941;object-fit:contain}
 #sv-dish-dialog img[src$="jollof-grilled-chicken.webp"]{width:100%}
+@media(max-width:900px){
+ html:not(:has(.ops-page)){scroll-padding-top:8px}
+ body>.mast{position:relative;inset:auto}
+ #tour-dock #tour-viewer:not(:fullscreen){display:flex;flex-direction:column;height:auto}
+ #tour-dock #tour-viewer:not(:fullscreen) .tour-stage{flex:none;width:100%;height:auto;aspect-ratio:8/5}
+ #tour-dock #tour-viewer:not(:fullscreen) .tour-deck{position:static;width:100%;height:auto}
+ #tour-viewer .tour-img{transition-duration:.25s}
+}
 </style></head>
 <body><a class="skip" href="#main" data-t="skip">Skip to content</a>
 <header class="mast">

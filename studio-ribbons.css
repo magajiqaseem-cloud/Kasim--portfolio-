@@ -9,7 +9,7 @@
 .studio-copy{min-width:0;padding-block:18px 32px}
 .studio-kicker{display:flex;align-items:center;gap:10px;margin:0;color:#e9cb91;font:600 11px/1.35 var(--sans);letter-spacing:.22em;text-transform:uppercase}
 .studio-kicker span{width:6px;height:6px;flex:none;transform:rotate(45deg);background:#e4bb67;box-shadow:0 0 12px #deb86d84}
-.hero.studio-hero .studio-copy h1{margin:21px 0 19px;max-width:none;color:#fff9ed;font:600 clamp(72px,7.1vw,137px)/.92 var(--serif);letter-spacing:-.037em;text-wrap:initial}
+.hero.studio-hero .studio-copy h1{margin:21px 0 19px;max-width:none;color:#fff9ed;font:600 clamp(72px,7.1vw,116px)/.92 var(--serif);letter-spacing:-.037em;text-wrap:initial}
 .hero.studio-hero .studio-copy h1::after{content:none}
 .studio-stage h1 em,.studio-showcase-heading h2 em{color:#efd49c;font-weight:500}
 .studio-lede{max-width:36ch;margin:0;color:#e3dfd8;font-size:clamp(16px,1.35vw,19px);line-height:1.55}
@@ -47,6 +47,9 @@
   .studio-inner{min-height:580px;grid-template-columns:1.15fr .85fr;column-gap:18px}
   .hero.studio-hero .studio-copy h1{font-size:clamp(55px,8.5vw,82px)}
   .studio-credit b{font-size:25px}
+}
+@media (min-width:1440px){
+  .studio-inner.wrap{max-width:1280px}
 }
 @media (max-width:720px){
   .studio-stage::before{background:linear-gradient(180deg,#060608 0%,#060608f5 26%,#060608e6 42%,#06060850 59%,transparent 72%,#06060820 84%,#060608 100%)}

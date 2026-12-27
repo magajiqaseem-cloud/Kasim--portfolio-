@@ -309,7 +309,7 @@ html{scroll-padding-top:var(--mast-offset,74px)}
 #cinema { width:min(calc(100% - 32px),1040px); margin-inline:auto; padding-block:clamp(14px,3svh,36px) 0; }
 .sv-cinema-title { font-size:clamp(28px,3.3vw,48px); text-align:center; color:#f3d991; margin:0 0 clamp(10px,1.7svh,18px); }
 .sv-cinema-grid {
- --film-width:clamp(190px,min(27vw,36svh),300px);
+ --film-width:clamp(235px,min(32vw,49svh),360px);
  --room-width:clamp(160px,23vw,304px);
  display:grid; grid-template-columns:minmax(0,var(--room-width)) var(--film-width) minmax(0,var(--room-width));
  grid-template-areas:"room-one film room-two";
@@ -359,7 +359,7 @@ html{scroll-padding-top:var(--mast-offset,74px)}
   grid-template-areas:"film film" "room-one room-two";
   gap:12px; align-items:stretch;
  }
- .sv-cinema-main { justify-self:center; width:min(100%,clamp(164px,min(51vw,26svh),220px)); }
+ .sv-cinema-main { justify-self:center; width:min(100%,380px); }
  .sv-cinema-side span { font-size:.79rem; }
 
 }

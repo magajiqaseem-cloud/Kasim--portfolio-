@@ -137,7 +137,7 @@
   }
 }
 @media(min-width:721px) and (max-height:740px){
-  .studio-inner{min-height:calc(100svh - 80px);padding-block:22px 20px;row-gap:12px}
+  .studio-inner{min-height:clamp(405px,calc(100svh - 141px),620px);padding-block:20px 16px;row-gap:12px}
   .studio-copy{padding-block:6px 12px}
   .studio-attribution{margin:0 1.5vw 12px 0}
   .studio-origin{padding-top:11px}
@@ -168,4 +168,64 @@
 }
 @media(forced-colors:active){
   .studio-stage h1 em::after,.hero.studio-hero .studio-copy h1::after,.hero.studio-hero .studio-copy h1::before{display:none}
+}
+
+/* Align the twelve concept cards without the spans used by the old five-card grid. */
+#work.featured {
+  padding-block: clamp(52px, 7.5vw, 100px);
+}
+
+#work .work-grid {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+#work .work-grid > .work-card {
+  min-width: 0;
+  grid-column: auto;
+}
+
+#work .work-grid .work-shot img {
+  aspect-ratio: 16 / 9;
+  object-position: center;
+}
+
+#work .work-grid .work-card.work-savorea .work-shot img {
+  object-fit: contain;
+}
+
+#work .work-grid .work-card .work-shot .collection-art img {
+  aspect-ratio: auto;
+}
+
+#work .work-body {
+  padding: clamp(16px, 2vw, 23px);
+}
+
+.studio-hero .cine-segs {
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+}
+
+.studio-hero .cine-pause {
+  align-self: stretch;
+  height: auto;
+}
+
+@media (max-width: 1000px) {
+  #work .work-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .studio-hero .cine-segs {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 640px) {
+  #work .work-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .studio-hero .cine-segs {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
 }

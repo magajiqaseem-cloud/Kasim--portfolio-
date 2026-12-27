@@ -182,14 +182,16 @@ footer a{color:var(--signal)}
   .steps li:nth-child(2)::after{display:none}
   .split,.quote .split{grid-template-columns:1fr;gap:44px}
 }
-@media (max-width:760px){
-  body{font-size:16px}
+@media (max-width:880px){
   .nav{display:none;position:absolute;left:0;right:0;top:68px;background:var(--ink);border-bottom:1px solid rgba(255,255,255,.1)}
   .nav.open{display:block}
   .nav ul{flex-direction:column;gap:0;padding:8px 20px 16px}
   .nav a{display:block;padding:12px 0;font-size:17px;border-bottom:1px solid rgba(255,255,255,.08)}
   .burger{display:block}
   .top-cta .btn{display:none}
+}
+@media (max-width:760px){
+  body{font-size:16px}
   section.band{padding:68px 0}
   .services{grid-template-columns:1fr}
   .svc:nth-child(n){padding:24px 0;border-left:0}

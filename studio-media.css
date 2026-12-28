@@ -1,0 +1,311 @@
+/* Homepage film and the corresponding work on the Services page. */
+.studio-film {
+  padding-block: clamp(48px, 7vw, 94px);
+  background:
+    radial-gradient(ellipse at 76% 50%, #112657 0%, transparent 48%),
+    linear-gradient(145deg, #06070c 25%, #0a1021 75%, #05060a);
+  border-block: 1px solid var(--line);
+}
+
+.studio-film-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.2fr) minmax(0, .8fr);
+  align-items: center;
+  gap: clamp(28px, 6vw, 96px);
+}
+
+.studio-film-copy {
+  min-width: 0;
+}
+
+.studio-film h2 {
+  font-size: clamp(48px, 7vw, 100px);
+  line-height: .92;
+  letter-spacing: -.04em;
+}
+
+.studio-film h2 em {
+  color: #f4d397;
+  font-weight: 500;
+}
+
+.studio-film .lede {
+  margin-block-start: 22px;
+  max-width: 39ch;
+}
+
+.studio-film-languages {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 16px;
+  padding: 0;
+  margin: 21px 0;
+  list-style: none;
+  color: #f3d79f;
+  font-size: .86rem;
+  font-weight: 600;
+}
+
+.studio-film-projects {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  max-width: 31rem;
+  column-gap: 20px;
+  border-top: 1px solid #ddbb754d;
+}
+
+.studio-film-projects a {
+  display: flex;
+  align-items: center;
+  min-height: 44px;
+  border-bottom: 1px solid #ddbb754d;
+  text-decoration: none;
+  font-size: .88rem;
+}
+
+.studio-film-projects a:hover,
+.studio-film-link:hover {
+  color: #f3d79f;
+  text-decoration: underline;
+  text-underline-offset: .22em;
+}
+
+.studio-film-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 7px 18px;
+  margin-block-start: 24px;
+}
+
+.studio-film-actions .btn {
+  min-height: 44px;
+  text-align: center;
+}
+
+.studio-film-link {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  font-size: .88rem;
+  text-underline-offset: .25em;
+}
+
+.studio-film-player {
+  min-width: 0;
+  width: min(100%, 23rem);
+  justify-self: center;
+  margin: 0;
+}
+
+.studio-film-player video,
+.studio-film-archive video {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 9 / 16;
+  object-fit: contain;
+  background: #05080f;
+  border-radius: clamp(12px, 2vw, 22px);
+  border: 1px solid #e4b96c75;
+  box-shadow: 0 26px 60px -24px #000b;
+}
+
+.studio-film-player figcaption {
+  margin-top: 12px;
+  text-align: center;
+  color: #d8d9e1;
+  font-size: .85rem;
+}
+
+.studio-film-archive {
+  margin-top: clamp(20px, 4vw, 38px);
+  border-top: 1px solid var(--line);
+}
+
+.studio-film-archive summary {
+  min-height: 44px;
+  width: fit-content;
+  padding: 11px 0;
+  cursor: pointer;
+  color: #edd19a;
+  font-size: .88rem;
+}
+
+.studio-film-archive video {
+  width: min(100%, 21rem);
+  margin-block-start: 10px;
+}
+
+.studio-workshop .mw-films {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: clamp(14px, 3vw, 28px);
+  max-width: 60rem;
+  margin-inline: auto;
+}
+
+.studio-workshop .mw-film video {
+  object-fit: contain;
+}
+
+.studio-workshop #photo-comparisons {
+  margin-top: clamp(38px, 7vw, 74px);
+}
+
+.edit-gallery {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: clamp(14px, 2vw, 24px);
+}
+
+.edit-card {
+  min-inline-size: 0;
+  margin: 0;
+  padding: 15px;
+  background: linear-gradient(165deg, #0c1527, #08090f 65%);
+  border: 1px solid #d9b47255;
+  border-radius: 16px;
+}
+
+.edit-card legend {
+  padding-inline: 8px;
+  font: 600 clamp(21px, 2.5vw, 29px) / 1.05 var(--serif);
+  color: #f8ddb0;
+}
+
+.edit-card > p {
+  min-height: 3em;
+  font-size: .88rem;
+  line-height: 1.5;
+  color: var(--muted);
+}
+
+.edit-card > input {
+  position: absolute;
+  inline-size: 1px;
+  block-size: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  margin: 0;
+}
+
+.edit-options {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 3px;
+  margin: 10px 0;
+  padding: 3px;
+  border-radius: 9px;
+  border: 1px solid #f2d3a24d;
+  background: #04060b;
+}
+
+.edit-options label {
+  display: grid;
+  place-items: center;
+  min-height: 44px;
+  padding: 3px;
+  border-radius: 6px;
+  color: #e4e8f0;
+  font-size: .85rem;
+  cursor: pointer;
+}
+
+.edit-card [value="both"]:checked ~ .edit-options label:nth-child(1),
+.edit-card [value="before"]:checked ~ .edit-options label:nth-child(2),
+.edit-card [value="after"]:checked ~ .edit-options label:nth-child(3) {
+  background: #f2d399;
+  color: #140e08;
+  font-weight: 700;
+}
+
+.edit-card [value="both"]:focus-visible ~ .edit-options label:nth-child(1),
+.edit-card [value="before"]:focus-visible ~ .edit-options label:nth-child(2),
+.edit-card [value="after"]:focus-visible ~ .edit-options label:nth-child(3) {
+  outline: 2px solid #f2d399;
+  outline-offset: 1px;
+}
+
+.edit-frames {
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: minmax(0, 1fr);
+  gap: 4px;
+  aspect-ratio: 1.04;
+}
+
+.edit-frames figure {
+  display: grid;
+  grid-template-rows: minmax(0, 1fr) auto;
+  min-width: 0;
+  min-height: 0;
+  margin: 0;
+  overflow: hidden;
+  border-radius: 7px;
+  background: #0d111c;
+}
+
+.edit-frames img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+.edit-frames figcaption {
+  padding: 5px 3px;
+  font-size: .78rem;
+  text-align: center;
+  color: var(--muted);
+}
+
+.edit-frames .edit-after figcaption {
+  color: #f8ddb0;
+}
+
+.edit-card [value="before"]:checked ~ .edit-frames .edit-after,
+.edit-card [value="after"]:checked ~ .edit-frames .edit-before {
+  display: none;
+}
+
+@media (max-width: 700px) {
+  .studio-film-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .studio-film-copy {
+    display: contents;
+  }
+
+  .studio-film-intro {
+    grid-row: 1;
+  }
+
+  .studio-film-player {
+    grid-row: 2;
+  }
+
+  .studio-film h2 {
+    font-size: clamp(46px, 11vw, 64px);
+  }
+
+  .edit-gallery {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .edit-card > p {
+    min-height: unset;
+  }
+}
+
+@media (max-width: 560px) {
+  .studio-workshop .mw-films {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .studio-workshop .mw-film:first-child {
+    grid-column: 1 / -1;
+    width: min(100%, 21rem);
+    justify-self: center;
+    margin-bottom: 8px;
+  }
+}

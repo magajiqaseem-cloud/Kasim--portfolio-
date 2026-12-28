@@ -28,7 +28,8 @@
 <link rel="stylesheet" href="home-upgrade.css?v=20261110d">
 <link rel="stylesheet" href="hero-cinema.css?v=global-showcase">
 <link rel="stylesheet" href="aureon-flagship.css">
-<link rel="stylesheet" href="studio-ribbons.css?v=signature-v3">
+<link rel="stylesheet" href="studio-ribbons.css?v=signature-v5">
+<link rel="stylesheet" href="studio-media.css">
 <style>
 /* Keep the approved SUV in frame while preserving the shared carousel layout. */
 .cine .cine-slide.cine-aureon-suv > img{object-fit:contain}
@@ -46,10 +47,10 @@
 .cine .cine-slide.cine-savorea>img{position:relative;inset:auto;min-height:0;object-fit:contain;animation:none}
 .cine .cine-savorea .cine-cap{position:relative;padding:clamp(12px,1.5vw,22px);background:#0a1b15;border-top:1px solid #d4af3759}
 .cine.is-live .cine-slide.cine-savorea:is(.is-on,.is-prev)>img{animation:none}
-.work-grid .work-card.work-savorea:nth-child(n+4) .work-shot img{aspect-ratio:16/9;object-fit:contain}
+.work-grid .work-card.work-savorea:nth-child(n+4) .work-shot img{aspect-ratio:8/5;object-fit:contain}
 </style>
 <script>document.documentElement.classList.add('js')</script>
-<script src="app.js?v=20261111w" defer></script>
+<script src="app.js?v=studio-v4" defer></script>
 <script src="hero-cinema.js?v=global-showcase" defer></script>
 <script src="aureon-flagship.js" defer></script>
 <noscript><style>
@@ -129,7 +130,7 @@ html{scroll-behavior:smooth}
       <div class="studio-copy">
         <p class="studio-kicker"><span aria-hidden="true"></span> Independent digital studio</p>
         <h1>Made to be<br><em>remembered.</em></h1>
-        <p class="studio-lede">Founder-led website design, cinematic brand films and AI automation for ambitious businesses worldwide.</p>
+        <p class="studio-lede">Founder-led websites, cinematic brand films and AI automation for businesses ready to reach new markets.</p>
         <div class="studio-actions">
           <a class="btn btn-gold btn-start" href="/contact">Start a Project <span aria-hidden="true">&#8599;&#65038;</span></a>
           <a class="btn studio-work" href="#studio-showcase">Explore the Work <span aria-hidden="true">&darr;</span></a>
@@ -137,7 +138,7 @@ html{scroll-behavior:smooth}
       </div>
       <div class="studio-attribution">
         <a class="studio-founder" href="#portrait">
-          <div class="studio-portrait"><img src="profile-premium-20261115.webp" width="176" height="208" decoding="async" alt=""></div>
+          <div class="studio-portrait"><img src="profile-premium-20261115.webp" width="176" height="208" alt=""></div>
           <div class="studio-credit"><span>Meet the Founder</span><b>Kasim Magaji</b><small>Creative Lead <i aria-hidden="true">&#8599;&#65038;</i></small></div>
         </a>
       </div>
@@ -157,7 +158,7 @@ html{scroll-behavior:smooth}
             <div class="cine-glow" aria-hidden="true"></div>
             <div class="cine-stage">
               <div class="cine-slide cine-aureon-suv is-on" data-kb="in">
-                <img src="demos/aureon/inventory/tr.webp" width="880" height="495" alt="Golden SUV concept vehicle in the Aureon Motors showroom" decoding="async" fetchpriority="high">
+                <img src="demos/aureon/inventory/tr.webp" width="880" height="495" alt="Golden SUV concept vehicle in the Aureon Motors showroom" decoding="async">
                 <div class="cine-cap"><p class="cine-kick">Aureon Motors &middot; Automotive</p><p class="cine-title">The showroom, after hours</p><a class="cine-link" href="demos/aureon/" target="_blank" rel="noopener" data-demo="aureon">View live concept<span class="sr-only"> of Aureon Motors (opens in a new tab)</span><span aria-hidden="true"> &rarr;</span></a></div>
               </div>
               <div class="cine-slide" data-kb="left" inert>
@@ -203,7 +204,7 @@ html{scroll-behavior:smooth}
                 <div class="cine-cap"><p class="cine-kick">NexaCoin &middot; Crypto</p><p class="cine-title">An exchange built around clarity</p><a class="cine-link" href="https://nexacoin-landing-kedg.lovable.app" target="_blank" rel="noopener" data-demo="nexacoin">View live concept<span class="sr-only"> of NexaCoin (opens in a new tab)</span><span aria-hidden="true"> &rarr;</span></a></div>
               </div>
               <div class="cine-slide cine-savorea" data-kb="in" inert>
-                <img src="demos/savorea/assets/hero.webp" width="1680" height="945" alt="SAVORÉA dining room with emerald velvet seating and brass evening lighting" decoding="async" loading="lazy">
+                <img src="demos/savorea/assets/tour-01.webp" width="960" height="600" alt="SAVORÉA’s illuminated grand entrance at dusk" decoding="async" loading="lazy">
                 <div class="cine-cap"><p class="cine-kick">SAVORÉA International Dining &middot; Hospitality</p><p class="cine-title">The world at one table</p><a class="cine-link" href="demos/savorea/" target="_blank" rel="noopener" data-demo="savorea">View live concept<span class="sr-only"> of SAVORÉA International Dining (opens in a new tab)</span><span aria-hidden="true"> &rarr;</span></a></div>
               </div>
               <span class="cine-vignette" aria-hidden="true"></span>
@@ -221,7 +222,7 @@ html{scroll-behavior:smooth}
           </div>
         </div>
       </div>
-      <div class="studio-review"><p class="hero-review-note"><i aria-hidden="true"></i><span>Not ready yet? <a href="#review">Request a Free Website Review</a>: three specific fixes, in writing, within 48 hours. No obligation.</span></p>
+      <div class="studio-review"><p class="hero-review-note"><i aria-hidden="true"></i><span>Not ready yet? <a href="#review">Request a free website review</a> and get three specific fixes, in writing, within 48 hours.</span></p>
             <ul class="hero-proof" aria-label="How we work"><li>Fixed USD quotes</li><li>Written progress updates</li><li>You approve every stage</li><li>3+ Years Design &amp; web</li></ul></div>
 
     </div>
@@ -236,8 +237,8 @@ html{scroll-behavior:smooth}
   <div class="wrap">
     <div class="section-head">
       <p class="eyebrow">Featured work</p>
-      <h2 id="work-title">Twelve interactive website concepts.</h2>
-      <p class="lede">Explore twelve interactive website concepts demonstrating our approach to visual design, functionality and modern digital experiences. Each is designed and built end to end for a fictional brand with sample data.</p>
+      <h2 id="work-title">Twelve concepts. Ready to explore.</h2>
+      <p class="lede">Try the tours, dashboards and booking flows we built for twelve fictional brands.</p>
     </div>
     <div class="work-grid">
       <article class="work-card reveal">
@@ -363,7 +364,7 @@ html{scroll-behavior:smooth}
         </div>
       </article>
       <article class="work-card work-savorea reveal">
-        <a class="work-shot" href="demos/savorea/" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true"><span class="work-bar"><i></i><i></i><i></i></span><img src="demos/savorea/assets/hero.webp" alt="" width="1680" height="945" loading="lazy" decoding="async"></a>
+        <a class="work-shot" href="demos/savorea/" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true"><span class="work-bar"><i></i><i></i><i></i></span><img src="demos/savorea/assets/tour-01.webp" alt="" width="960" height="600" loading="lazy" decoding="async"></a>
         <div class="work-body"><p class="work-meta"><span class="tag-concept">Concept</span>Restaurants &amp; Hospitality</p><h3>SAVORÉA International Dining</h3><p>Take an immersive restaurant tour, explore seven cuisines and try a simulated dining concierge and reservation.</p><a class="work-link" data-demo="savorea" href="demos/savorea/" target="_blank" rel="noopener">View live concept <span aria-hidden="true">&#8599;</span><span class="sr-only"> (SAVORÉA International Dining, opens in a new tab)</span></a></div>
       </article>
     </div>
@@ -438,6 +439,48 @@ html{scroll-behavior:smooth}
       <p class="review-alt">Prefer chat? <a href="https://wa.me/2347033255503?text=Hi%20Kasim%2C%20please%20send%20me%20a%20free%203-point%20review%20of%20my%20website%3A%20" target="_blank" rel="noopener">Ask on WhatsApp</a> &middot; or email <a href="mailto:hello@kasimempire.com?subject=Free%20website%20review">hello@kasimempire.com</a></p>
       <p class="form-status" id="r-status" role="status" aria-live="polite" hidden></p>
     </form>
+  </div>
+</section>
+
+<!-- STUDIO FILM -->
+<section class="section studio-film" id="multilingual" aria-labelledby="studio-film-title">
+  <div class="wrap">
+    <div class="studio-film-grid">
+      <div class="studio-film-copy">
+        <div class="studio-film-intro">
+          <p class="eyebrow">Multilingual brand film</p>
+          <h2 id="studio-film-title">One message.<br><em>Six languages.</em></h2>
+          <p class="lede">See how the same pitch travels across markets, then explore the four website concepts featured in the film.</p>
+        </div>
+        <div class="studio-film-details">
+          <ul class="studio-film-languages" aria-label="Languages in the film">
+            <li>English</li><li>Russian</li><li>Portuguese</li><li>Arabic</li><li>Mandarin</li><li>French</li>
+          </ul>
+          <nav class="studio-film-projects" aria-label="Website concepts featured in the film">
+            <a href="/demos/aureon/" data-demo="aureon">Aureon Motors</a>
+            <a href="/demos/dunemark/" data-demo="dunemark">Dunemark Shipping</a>
+            <a href="/demos/palmstone/" data-demo="palmstone">Palmstone Estates</a>
+            <a href="/demos/vitanova/" data-demo="vitanova">VitaNova Global</a>
+          </nav>
+          <div class="studio-film-actions">
+            <a class="btn btn-gold" href="https://wa.me/2347033255503?text=Hi%20Kasim%2C%20I%20would%20like%20a%20multilingual%20video." target="_blank" rel="noopener">Ask for a multilingual video</a>
+            <a class="studio-film-link" href="/services#photo-comparisons">See the before-and-after edits</a>
+          </div>
+        </div>
+      </div>
+      <figure class="studio-film-player">
+        <video controls playsinline preload="none" poster="assets/studio/kedg-global-film.webp" width="720" height="1280" aria-label="Kasim Magaji's multilingual brand film" aria-describedby="studio-film-caption">
+          <source src="assets/studio/kedg-global-film.mp4" type="video/mp4">
+        </video>
+        <figcaption id="studio-film-caption">1 min 53 sec · On-screen captions</figcaption>
+      </figure>
+    </div>
+    <details class="studio-film-archive">
+      <summary>Watch the original studio introduction</summary>
+      <video controls playsinline preload="none" poster="img-showreel-poster-vertical.webp" width="720" height="1280" aria-label="Original Kasim Elite Digital Global studio introduction">
+        <source src="kedg-showreel-3.mp4" type="video/mp4">
+      </video>
+    </details>
   </div>
 </section>
 
@@ -563,65 +606,6 @@ html{scroll-behavior:smooth}
   </div>
 </section>
 
-
-<!-- FILM -->
-<section class="section film">
-  <div class="wrap">
-    <div class="section-head">
-      <h2>One film, the whole studio.</h2>
-      <p class="lede">Instead of scattered clips, a single showreel moves through my services and specialties and ends in the studio where your project begins.</p>
-    </div>
-    <div class="film-grid">
-    <div class="screen" id="screen">
-      <img decoding="async" src="img-showreel-poster-vertical.webp" alt="Kasim Magaji introducing Kasim Elite Digital Global, opening frame of the showreel" loading="lazy" width="720" height="1280">
-      <video controls playsinline preload="none" poster="img-showreel-poster-vertical.webp" aria-label="Kasim Elite Digital Global showreel">
-        <source src="kedg-showreel-3.mp4" type="video/mp4">
-      </video>
-      <div class="poster-ui"><p>A 45-second introduction from me: what I build and how to start a project.</p></div>
-    </div>
-    <ol class="chapters">
-      <li><b>Introduction</b><span>0:00</span></li>
-      <li><b>Website redesigns</b><span>0:04</span></li>
-      <li><b>Specialties</b><span>0:16</span></li>
-      <li><b>How I work</b><span>0:26</span></li>
-      <li><b>Start a project</b><span>0:36</span></li>
-    </ol>
-    </div>
-  </div>
-</section>
-
-<!-- MULTILINGUAL -->
-<section class="section ml" id="multilingual">
-  <div class="wrap ml-grid">
-    <div class="ml-copy">
-      <p class="ml-kicker">Multilingual video &amp; translation</p>
-      <h2>One message, five languages.</h2>
-      <p class="lede">The same introduction in English, French, Russian, Portuguese and Arabic, with captions in each language. I do this for brands that need to speak to customers outside their home market.</p>
-      <ul class="ml-langs" aria-label="Languages in this video">
-        <li>English</li><li>French</li><li>Russian</li><li>Portuguese</li><li>Arabic</li>
-      </ul>
-      <p class="ml-note">AI-assisted translation, voice and captions. Any language the tools support can be added.</p>
-      <div class="hero-actions"><a class="btn btn-gold" href="https://wa.me/2347033255503?text=Hi%20Kasim%2C%20I%20would%20like%20a%20multilingual%20video." target="_blank" rel="noopener">Ask for a multilingual video</a></div>
-    </div>
-    <figure class="ml-phone">
-      <video controls playsinline preload="none" poster="img-multilingual-poster.webp" width="360" height="640" aria-label="Kasim Magaji speaking in five languages with captions">
-        <source src="kedg-multilingual-1.mp4" type="video/mp4">
-      </video>
-      <figcaption>60 seconds · tap play for sound</figcaption>
-    </figure>
-  </div>
-</section>
-<style id="multilingual-css">
-.ml-grid{display:grid;grid-template-columns:1.1fr .9fr;gap:clamp(32px,6vw,80px);align-items:center}
-.ml-kicker{font-size:12.5px;letter-spacing:.14em;text-transform:uppercase;color:#D4AF37;margin:0 0 12px}
-.ml-langs{list-style:none;padding:0;margin:22px 0 0;display:flex;flex-wrap:wrap;gap:8px}
-.ml-langs li{border:1px solid rgba(212,175,55,.45);color:#fff;border-radius:999px;padding:6px 14px;font-size:14px}
-.ml-note{font-size:13.5px;color:rgba(255,255,255,.6);margin:16px 0 22px}
-.ml-phone{margin:0;justify-self:center;width:min(320px,100%)}
-.ml-phone video{display:block;width:100%;height:auto;aspect-ratio:9/16;border-radius:26px;border:1px solid rgba(212,175,55,.5);background:#050505;box-shadow:0 0 0 8px #0a0a0a,0 0 0 9px rgba(255,255,255,.08),0 30px 70px rgba(0,56,168,.35)}
-.ml-phone figcaption{text-align:center;font-size:13px;color:rgba(255,255,255,.55);margin-top:18px}
-@media (max-width:820px){.ml-grid{grid-template-columns:1fr}.ml-phone{order:-1}}
-</style>
 
 <!-- CASE STUDIES -->
 <section class="section" id="concepts">

@@ -30,9 +30,6 @@
     var live=document.getElementById('filter-status');
     if(live){var n=document.querySelectorAll('[data-cat]:not([hidden])').length;live.textContent='Showing '+n+(n===1?' item':' items')}
   })});
-  // Showreel: only show the player once the real file exists
-  var s=document.getElementById('screen');
-  if(s&&location.protocol!=='file:'){fetch('kedg-showreel.mp4',{method:'HEAD'}).then(function(r){if(r.ok)s.classList.add('has-video')}).catch(function(){})}
   // Contact form: sends to Formspree (xbdvwjgg); WhatsApp kept as an alternative
   var form=document.getElementById('enquiry');
   if(form){

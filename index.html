@@ -49,7 +49,19 @@
 .cine.is-live .cine-slide.cine-savorea:is(.is-on,.is-prev)>img{animation:none}
 .work-grid .work-card.work-savorea:nth-child(n+4) .work-shot img{aspect-ratio:8/5;object-fit:contain}
 </style>
-<script>document.documentElement.classList.add('js')</script>
+<script>
+document.documentElement.classList.add('js');
+document.addEventListener('error', function retryImage(event) {
+  const image = event.target;
+  if (!(image instanceof HTMLImageElement) || !image.dataset.fallbackSrc) return;
+
+  const fallbackSrc = image.dataset.fallbackSrc;
+  delete image.dataset.fallbackSrc;
+  // Let the fallback URL take precedence over any responsive source.
+  image.closest('picture')?.querySelector('source')?.remove();
+  image.src = fallbackSrc;
+}, true);
+</script>
 <script src="app.js?v=studio-v4" defer></script>
 <script src="hero-cinema.js?v=global-showcase" defer></script>
 <script src="aureon-flagship.js" defer></script>
@@ -126,8 +138,8 @@ html{scroll-behavior:smooth}
 <section class="hero studio-hero" id="top">
   <div class="studio-stage">
     <picture class="studio-art" aria-hidden="true">
-      <source media="(max-width: 720px)" srcset="assets/kedg-ribbon-mobile.webp">
-      <img src="assets/kedg-ribbon-wide.webp" alt="" fetchpriority="high" decoding="async">
+      <source media="(max-width: 720px)" srcset="/assets/kedg-ribbon-mobile.webp?v=hero-20261228">
+      <img src="/assets/kedg-ribbon-wide.webp?v=hero-20261228" alt="" fetchpriority="high" decoding="async" data-fallback-src="/assets/kedg-ribbon-wide.webp">
     </picture>
     <div class="studio-inner wrap">
       <div class="studio-copy">
@@ -141,7 +153,10 @@ html{scroll-behavior:smooth}
       </div>
       <div class="studio-attribution">
         <a class="studio-founder" href="#portrait">
-          <div class="studio-portrait celestial-frame"><span class="portrait-celestial" aria-hidden="true"></span><img src="profile-premium-20261115.webp" width="800" height="1000" alt=""></div>
+          <div class="studio-portrait celestial-frame">
+            <span class="portrait-celestial" aria-hidden="true"></span>
+            <img src="/profile-premium-20261115.webp?v=hero-20261228" width="800" height="1000" alt="" fetchpriority="high" data-fallback-src="/profile-premium-20261115.webp">
+          </div>
           <div class="studio-credit"><span>Meet the Founder</span><b>Kasim Magaji</b><small>Founder &amp; Creative Lead <i aria-hidden="true">&#8599;&#65038;</i></small></div>
         </a>
       </div>
@@ -713,7 +728,7 @@ html{scroll-behavior:smooth}
 <!-- ABOUT -->
 <section class="section about founder-showcase" id="about">
   <div class="wrap about-grid">
-    <div class="founder-art"><div class="celestial-frame"><span class="portrait-celestial" aria-hidden="true"></span><figure class="portrait arch" id="portrait" style="margin:0"><img decoding="async" src="profile-premium-20261115.webp" alt="Kasim Magaji in a blue and gold suit in his studio" loading="lazy" width="560" height="700"><figcaption class="portrait-badge"><b>3+</b> Years Design &amp; web</figcaption></figure></div></div>
+    <div class="founder-art"><div class="celestial-frame"><span class="portrait-celestial" aria-hidden="true"></span><figure class="portrait arch" id="portrait" style="margin:0"><img decoding="async" src="/profile-premium-20261115.webp?v=hero-20261228" alt="Kasim Magaji in a blue and gold suit in his studio" loading="lazy" width="560" height="700" data-fallback-src="/profile-premium-20261115.webp"><figcaption class="portrait-badge"><b>3+</b> Years Design &amp; web</figcaption></figure></div></div>
     <div class="founder-copy">
       <p class="founder-kicker">The vision behind KEDG</p>
       <h2>Kasim <em>Magaji</em></h2>

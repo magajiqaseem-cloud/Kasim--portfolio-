@@ -1,0 +1,151 @@
+/* KEDG founder signature — homepage and About only.
+   Original portrait asset is untouched; ornament is independent CSS. */
+.celestial-frame{
+  position:relative;isolation:isolate;min-width:0;
+  --portrait-gold:#f3dba3;
+  --portrait-edge:linear-gradient(140deg,#6f4721 0%,#f9e9b9 16%,#ad773e 31%,#f4d69a 53%,#8a592c 73%,#f6e5b9 88%,#95703a 100%);
+  --celestial-star:clamp(28px,3.4vw,47px);
+}
+.portrait-celestial{
+  position:absolute;inset:0;z-index:-1;pointer-events:none;
+  filter:drop-shadow(0 0 9px #eac37a4d);
+}
+.portrait-celestial::before{
+  content:"";position:absolute;inset:5% -8% 9%;
+  border:1px solid #e5b87193;border-top-color:#f6e2b5e8;
+  border-bottom-color:#a4773e64;border-right-color:#f8e7bc;
+  border-radius:50%;transform:rotate(-13deg);
+  box-shadow:0 0 23px #2668e54d,inset 0 0 28px #315edb25;
+}
+.portrait-celestial::after{
+  content:"";position:absolute;right:calc(var(--celestial-star) * -.68);top:8%;
+  width:var(--celestial-star);height:var(--celestial-star);
+  clip-path:polygon(50% 0%,56% 35%,100% 50%,56% 65%,50% 100%,44% 65%,0% 50%,44% 35%);
+  background:conic-gradient(from 16deg,#fdf0cb,#b7813d 20%,#fff3ce 27%,#d8a359 45%,#fff7df 53%,#95632d 73%,#f5d694 84%,#fdf0cb);
+}
+.portrait-celestial{
+  background:
+    radial-gradient(circle at 4% 20%,#fff4d5 0 1px,transparent 2.5px),
+    radial-gradient(circle at 95% 4%,#e4b56a 0 1.4px,transparent 3px),
+    radial-gradient(circle at 99% 31%,#9dbdff 0 1px,transparent 2.5px),
+    radial-gradient(circle at 4% 81%,#d7b071 0 1.2px,transparent 2.8px),
+    radial-gradient(circle at 96% 78%,#f8e9bd 0 1px,transparent 2.5px),
+    radial-gradient(ellipse at 50% 49%,#153c9745,transparent 74%);
+  background-size:112% 106%;background-position:center;
+}
+.celestial-frame:focus-within{outline-color:#f3dba3}
+
+/* Home opening: portrait takes its own generous column, never sits over copy. */
+.studio-hero .studio-inner{
+  grid-template-columns:minmax(0,1.02fr) minmax(0,.98fr);
+  grid-template-rows:auto auto;
+}
+.studio-hero .studio-attribution{
+  align-self:center;justify-self:end;max-width:100%;margin:0;
+  padding:28px 8px 25px 14px;min-width:0;
+}
+.studio-hero .studio-founder{
+  display:flex;gap:clamp(16px,2vw,28px);align-items:flex-end;max-width:100%;
+}
+.studio-hero .studio-founder::before{
+  inset:20% -8px -10px 4%;background:radial-gradient(ellipse at 60% 75%,#05070beb 4%,#05070bba 47%,transparent 76%);
+}
+.studio-hero .studio-portrait{
+  width:clamp(210px,20.3vw,340px);aspect-ratio:auto;flex:0 0 auto;
+  padding:5px;border:1px solid #e4c795;
+  border-radius:48% 48% 12px 12px / 23% 23% 12px 12px;
+  background:var(--portrait-edge);
+  box-shadow:0 22px 55px #000b,0 0 27px #3265df42,0 0 0 3px #101322;
+}
+.studio-hero .studio-portrait img{
+  display:block;width:100%;height:auto;object-fit:contain;object-position:center;
+  border-radius:inherit;position:relative;
+}
+.studio-hero .studio-credit{
+  min-width:0;max-width:220px;padding-bottom:8px;text-shadow:0 2px 11px #02030a;
+}
+.studio-hero .studio-credit span,.studio-hero .studio-credit small,.studio-hero .studio-credit b{white-space:normal}
+.studio-hero .studio-credit span{font-size:10px;letter-spacing:.13em}
+.studio-hero .studio-credit b{
+  font:600 clamp(30px,3.2vw,47px)/.98 var(--serif);
+  color:#fff2d1;letter-spacing:-.025em;margin:7px 0 8px;
+}
+.studio-hero .studio-credit small{
+  color:#f1d9a9;font:600 clamp(12px,1.1vw,14px)/1.45 var(--sans);
+}
+
+/* The longer founder profiles use the same frame and ornament at portrait scale. */
+.founder-showcase .founder-art{padding:clamp(24px,3vw,42px)}
+.founder-showcase .founder-art .celestial-frame{width:min(100%,440px)}
+.founder-showcase .founder-art .portrait,
+.kedg-about .ab-portrait .portrait.full{
+  width:100%;max-width:none;aspect-ratio:auto;padding:5px;
+  border:1px solid #e7ce9a;border-radius:48% 48% 14px 14px / 23% 23% 14px 14px;
+  background:var(--portrait-edge);
+  box-shadow:0 24px 62px #000b,0 0 34px #3265df36,0 0 0 3px #101322;
+}
+.founder-showcase .founder-art .portrait img,
+.kedg-about .ab-portrait .portrait.full img{
+  display:block;width:100%;height:auto;object-fit:contain;border-radius:inherit;
+}
+.kedg-about .ab-portrait{
+  padding:28px 26px;max-width:100%;width:100%;
+}
+.kedg-about .ab-portrait .celestial-frame{width:min(100%,430px);margin-inline:auto}
+.kedg-about .founder-about-copy{min-width:0}
+.kedg-about .page-hero .founder-about-copy h1{
+  font-size:clamp(52px,7.3vw,102px);max-width:100%;line-height:.96;
+}
+.kedg-about .founder-title{color:#f0d6a3;font-weight:600}
+.founder-copy .roles li:first-child{color:#f2d9a7;border-color:#cfa86d80}
+
+/* Compact laptops and tablets: stack the founder's credit beneath the image
+   to preserve the headline and photo at realistic viewport sizes. */
+@media (min-width:821px) and (max-width:1100px){
+  .studio-hero .studio-attribution{justify-self:center;padding:20px 12px}
+  .studio-hero .studio-founder{flex-direction:column;align-items:center;gap:14px}
+  .studio-hero .studio-credit{max-width:none;text-align:center;padding-bottom:0}
+  .studio-hero .studio-credit b{font-size:clamp(30px,3.4vw,40px)}
+  .studio-hero .studio-inner{min-height:max(440px,calc(100svh - 130px))}
+}
+@media(max-width:820px){
+  .studio-hero .studio-inner{
+    grid-template-columns:minmax(0,1fr);grid-template-rows:auto auto auto;min-height:0;
+    gap:0;padding-block:30px 15px;
+  }
+  .studio-hero .studio-copy{padding-block:0}
+  .studio-hero .studio-attribution{
+    justify-self:center;align-self:center;min-height:0;width:100%;
+    padding:24px 10px 24px 5px;margin:0;
+  }
+  .studio-hero .studio-founder{justify-content:center;align-items:flex-end;gap:clamp(13px,4vw,25px)}
+  .studio-hero .studio-portrait{width:clamp(156px,44vw,210px)}
+  .studio-hero .studio-credit{max-width:202px;flex:0 1 auto}
+  .studio-hero .studio-credit b{font-size:clamp(28px,6.8vw,38px)}
+  .studio-hero .studio-credit span{font-size:9px;letter-spacing:.1em}
+  .studio-hero .studio-credit small{font-size:12px}
+  .kedg-about .ab-portrait{max-width:470px;margin-inline:auto;padding:26px 25px}
+  .founder-showcase .founder-art{padding:22px 24px}
+}
+@media(max-width:375px){
+  .studio-hero .studio-attribution{padding-inline:2px}
+  .studio-hero .studio-founder{gap:12px}
+  .studio-hero .studio-credit b{font-size:27px}
+  .studio-hero .studio-credit small{font-size:11px}
+  .studio-hero .studio-portrait{padding:4px}
+}
+@media(prefers-reduced-motion:no-preference){
+  .portrait-celestial::after{animation:founder-star-shimmer 7s ease-in-out infinite}
+  .portrait-celestial::before{animation:founder-orbit-light 9s ease-in-out infinite}
+  @keyframes founder-star-shimmer{
+    0%,100%{transform:scale(.94);opacity:.86}50%{transform:scale(1.05);opacity:1}
+  }
+  @keyframes founder-orbit-light{
+    0%,100%{opacity:.65}50%{opacity:1}
+  }
+}
+@media(forced-colors:active){
+  .portrait-celestial{display:none}
+  .studio-hero .studio-portrait,.founder-showcase .founder-art .portrait,.kedg-about .ab-portrait .portrait.full{border:2px solid CanvasText}
+  .studio-hero .studio-credit b,.studio-hero .studio-credit small,.kedg-about .founder-title{color:CanvasText}
+}

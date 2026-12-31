@@ -52,7 +52,7 @@ Encre;990;1;Lacquer fountain pen with gold nib|قلم حبر مطلي بريشة
  return {id,name,p:+p,c:+c,desc,g:id>>2}
 })
 const shop='Shop all|تسوق الكل|Tout voir|全部商品',club='Private Club|النادي الخاص|Club privé|私人俱乐部',journal='Journal|المجلة|Journal|期刊',wish='Wishlist|المفضلة|Favoris|心愿单',cart='Shopping bag|حقيبة التسوق|Panier|购物袋',search='Search|بحث|Recherche|搜索',tour='Take a tour|ابدأ الجولة|Visite guidée|探索精品店',style='Personal stylist|منسق الأزياء|Styliste privé|私人造型师',conc='Concierge|المساعد|Conciergerie|礼宾服务',about='About the Maison|عن الدار|La Maison|品牌故事',contact='Client services|خدمة العملاء|Service client|客户服务',shipping='Shipping & returns|الشحن والإرجاع|Livraison et retours|配送与退货',privacy='Privacy & demo|الخصوصية والعرض|Confidentialité et démo|隐私与演示',recent='Recently viewed|شوهد مؤخراً|Vus récemment|最近浏览',compare='Compare|مقارنة|Comparer|比较',newIn='New Arrivals|وصل حديثاً|Nouveautés|新品',checkout='Guest checkout · Demo|الدفع التجريبي|Commande invité · Démo|游客结账 · 演示',demo='KEDG concept · No real orders or payments|تصور تجريبي دون طلبات أو دفع حقيقي|Concept KEDG · Aucun achat réel|KEDG 概念店 · 无实际订单或付款',fx='Illustrative rates|أسعار صرف توضيحية|Taux indicatifs|示例汇率',budget='Maximum price|أقصى سعر|Prix maximum|最高价格',size='Size|المقاس|Taille|尺寸',color='Color|اللون|Couleur|颜色',craft='Discover the Craftsmanship|اكتشف الحرفية|Découvrez le savoir-faire|探索工艺',wrap='Gift wrapping|تغليف الهدايا|Emballage cadeau|礼品包装',add='Add to bag|أضف إلى الحقيبة|Ajouter au panier|加入购物袋',book='Private appointment|موعد خاص|Rendez-vous privé|私人预约',remove='Remove|حذف|Retirer|移除',collection='Build your luxury collection|كوّن مجموعتك الفاخرة|Composez votre collection|打造专属系列'
-const paths={menu:'M2 6h20M2 12h20M2 18h20',search:'M19 10a8 8 0 1 1-16 0 8 8 0 1 1 16 0M17 16l5 6',wish:'M12 21 3 12C-3 4 7 0 12 7 17 0 27 4 21 12Z',bag:'M4 7h16l1 15H3zM8 9V6a4 4 0 0 1 8 0v3',globe:'M22 12a10 10 0 1 1-20 0 10 10 0 1 1 20 0M2 12h20M12 2Q3 12 12 22Q21 12 12 2Z',play:'M7 4v16l12-8Z',star:'M10 4Q10 13 2 14Q10 15 10 23Q11 15 19 14Q11 13 10 4ZM19 1v8M15 5h8',left:'M16 4l-8 8 8 8',right:'M8 4l8 8-8 8',pause:'M8 5v14M16 5v14',zoom:'M2 9V2h7M15 2h7v7M22 15v7h-7M9 22H2v-7'}
+const paths={compass:'M22 12a10 10 0 1 1-20 0 10 10 0 1 1 20 0ZM16 8l-2.6 5.4L8 16l2.6-5.4Z',menu:'M2 6h20M2 12h20M2 18h20',search:'M19 10a8 8 0 1 1-16 0 8 8 0 1 1 16 0M17 16l5 6',wish:'M12 21 3 12C-3 4 7 0 12 7 17 0 27 4 21 12Z',bag:'M4 7h16l1 15H3zM8 9V6a4 4 0 0 1 8 0v3',globe:'M22 12a10 10 0 1 1-20 0 10 10 0 1 1 20 0M2 12h20M12 2Q3 12 12 22Q21 12 12 2Z',play:'M7 4v16l12-8Z',star:'M10 4Q10 13 2 14Q10 15 10 23Q11 15 19 14Q11 13 10 4ZM19 1v8M15 5h8',left:'M16 4l-8 8 8 8',right:'M8 4l8 8-8 8',pause:'M8 5v14M16 5v14',zoom:'M2 9V2h7M15 2h7v7M22 15v7h-7M9 22H2v-7'}
 const icon=k=>`<svg aria-hidden="true" viewBox="0 0 24 24"><path d="${paths[k]}"/></svg>`
 const link=(url,label,cls='')=>`<a class="${cls}" href="#${url}">${t(label)}</a>`
 const btn=(action,label,cls='',body='')=>`<button type="button" data-act="${action}" aria-label="${t(label)}" class="${cls}">${body||t(label)}</button>`
@@ -79,13 +79,48 @@ function grid(ids){return ids.length?'<div class="grid">'+ids.map(id=>{
 const slides=[['e5','The <i>Rouge</i> Edit|مجموعة <i>روج</i>|Sélection <i>Rouge</i>|<i>绯红</i>特辑','edit'],['e2','Sculpted <i>Light</i>|نحت الضوء|Lumière sculptée|雕琢光影','jewel'],['e1','After <i>Hours</i>|بعد الغروب|Après minuit|入夜时分','g0'],['e4','Amber <i>Veil</i>|حجاب العنبر|Voile ambré|琥珀轻纱','g5']]
 let slide=0,timer,playing=false
 const prev='Previous|السابق|Précédent|上一张',next='Next|التالي|Suivant|下一张',pause='Pause|توقف|Pause|暂停',play='Play|تشغيل|Lecture|播放'
+const watch='Watch film|مشاهدة الفيلم|Voir le film|观看短片'
+const verticalFilm='(max-width: 760px) and (orientation: portrait)'
+function showcase(){
+ const label=t('Maison Aurel cinematic showcase|عرض ميزون أوريل السينمائي|Film de la Maison Aurel|Maison Aurel 品牌短片')
+ return `<section class="maison-film" id="film" aria-label="${label}">
+   <video playsinline controls preload="none" aria-label="${label}" hidden>
+    <track kind="captions" src="maison-en.vtt" srclang="en" label="English">
+   </video>
+   <button type="button" class="film-poster" data-act="watch" aria-label="${t(watch)} · Maison Aurel · 0:50">
+    <picture><source media="${verticalFilm}" srcset="maison-portrait.webp">
+    <img src="maison-wide.webp" alt="" width="1280" height="720"></picture>
+    <span>${icon('play')}${t(watch)} <time dir="ltr" datetime="PT50S">0:50</time></span>
+   </button>
+   <p hidden role="alert"><a class="line">${t('Open video|فتح الفيديو|Ouvrir la vidéo|打开视频')} ↗</a></p>
+ </section>`
+}
+function playFilm(){
+ const film=$('#film'),video=film.querySelector('video'),poster=film.querySelector('button'),notice=film.querySelector('p')
+ if(playing){stop();cycle(0)}
+ if(!video.src||video.ended||video.error){
+  const variant=matchMedia(verticalFilm).matches?'portrait':'wide'
+  video.poster='maison-'+variant+'.webp'
+  notice.querySelector('a').href='maison-'+variant+'.mp4'
+  video.onerror=()=>{notice.hidden=false}
+  video.onended=()=>{video.hidden=true;poster.hidden=false}
+  video.src='maison-'+variant+'.mp4'
+ }
+ notice.hidden=true
+ poster.hidden=true
+ video.hidden=false
+ film.scrollIntoView({block:'center',behavior:'instant'})
+ video.focus({preventScroll:true})
+ video.play().catch(err=>{if(err.name!=='AbortError')notice.hidden=false})
+}
 function hero(){
  let [src,name,url]=slides[slide]
- return `${img(src,'',true)}<div class="copy"><div class="eyebrow">${t('Autumn / Winter 2026|خريف / شتاء ٢٠٢٦|Automne / Hiver 2026|2026 秋冬')}</div>${title(name)}<div class="actions">${cta(url,'Shop the collection|تسوق المجموعة|Voir la collection|选购系列')}${btn('tour',tour,'play',icon('play')+t(tour))}</div></div><div class="progress" dir="ltr">${btn('prev',prev,'',icon('left'))} 0${slide+1}<span style="--done:${25*(slide+1)}%"></span>04 ${btn('next',next,'',icon('right'))}${btn('auto',playing?pause:play,'',icon(playing?'pause':'play'))}</div>`
+ return `${img(src,'',true)}<div class="copy"><div class="eyebrow">${t('Autumn / Winter 2026|خريف / شتاء ٢٠٢٦|Automne / Hiver 2026|2026 秋冬')}</div>${title(name)}<div class="actions">${cta(url,'Shop the collection|تسوق المجموعة|Voir la collection|选购系列')}<span class="film-links">${btn('tour',tour,'play',icon('compass')+t(tour))}${btn('watch',watch,'play',icon('play')+t(watch))}</span></div></div><div class="progress" dir="ltr">${btn('prev',prev,'',icon('left'))} 0${slide+1}<span style="--done:${25*(slide+1)}%"></span>04 ${btn('next',next,'',icon('right'))}${btn('auto',playing?pause:play,'',icon(playing?'pause':'play'))}</div>`
 }
 function panels(data){return '<div class="panels">'+data.map(([id,l,url])=>`<a href="#${url}">${img('e'+id)}<h2>${t(l)} ↗</h2></a>`).join('')+'</div>'}
 const band=(l,url,ids)=>`<section><div class="row">${heading(l)}${line(url,'View all|عرض الكل|Tout voir|查看全部')}</div>${grid(ids)}</section>`
 function home(){return `<div class="hero">${hero()}</div>
+${showcase()}
 ${band(newIn,'new',arrivals.slice(0,4))}
 ${panels([[5,genres[1],'g1'],[1,genres[0],'g0']])}
 ${band(nav[4][1],'jewel',[10,14,9,15])}
@@ -133,6 +168,7 @@ function product(id){
  </div></div>${heading('You may also like|قد يعجبك أيضاً|Vous aimerez aussi|相关推荐')}${grid([...group(p.g).filter(i=>i!==id),p.g===4?30:16])}</section>`
 }
 function show(body,cls=''){
+ $('#film video')?.pause()
  modal.className=cls
  modal.innerHTML=btn('close','Close|إغلاق|Fermer|关闭','close','×')+body
  if(!modal.open)modal.showModal()
@@ -206,7 +242,8 @@ const info={
  shipping:[shipping,'Standard delivery is free above the threshold shown below, including the threshold, before discounts. Express has a flat fee. Salon pickup is free. Illustrative returns within 14 days, unused in original packaging. No goods are shipped.|التوصيل العادي مجاني من الحد أدناه قبل الخصم. السريع ثابت والاستلام مجاني. إرجاع تجريبي خلال ١٤ يوماً دون استعمال بالعبوة الأصلية. لا شحن فعلي.|Standard offert dès le seuil indiqué avant remise. Express forfaitaire, retrait gratuit. Retour fictif sous 14 jours en état neuf dans son emballage. Aucun envoi.|折前满以下金额免标准运费，加急固定收费，到店自提免费。模拟退货期限14天，需未使用且保留原包装。无实际发货。'],
  privacy:[privacy,'This KEDG demo stores preferences, shopping activity and mock reservations locally. No payment, email signup or order is transmitted. The concierge uses catalog rules. Prices and exchange rates are illustrative. Clear saved data below.|يحفظ العرض التفضيلات والتسوق والمواعيد محلياً. لا إرسال لمدفوعات أو اشتراكات أو طلبات. المساعد يعتمد على قواعد والأسعار تقريبية.|Préférences, activité et réservations fictives restent sur cet appareil. Aucun envoi de paiement, inscription ou commande. Conseils par règles et taux indicatifs.|偏好、购物和模拟预约仅保存在本机。不发送付款、订阅或订单。礼宾基于目录规则，价格与汇率仅供示例。']}
 function render(){
- stop();modal.close();let html='',r=route=location.hash.slice(1)||'home'
+ stop();$('#film video')?.pause();modal.close()
+ let html='',r=route=location.hash==='#film'?'home':location.hash.slice(1)||'home'
  document.documentElement.lang=state.lang;document.documentElement.dir=state.lang==='ar'?'rtl':'ltr'
  header();footer()
  if(r==='home')html=home()
@@ -225,6 +262,7 @@ function render(){
  $('.assist')?.remove()
  if(r==='home')$('.hero').insertAdjacentHTML('beforeend',assistantLink())
  $('.assist')?.setAttribute('aria-label',t(conc))
+ if(location.hash==='#film')requestAnimationFrame(()=>$('#film')?.scrollIntoView({block:'center'}))
 }
 function stop(){clearInterval(timer);playing=false;clearTimeout(tourTimer)}
 function assistantLink(){return link('concierge',icon('star')+'<span>'+t(conc)+'</span>','assist').replace('<a ','<a aria-label="'+t(conc)+'" ')}
@@ -243,6 +281,7 @@ function click(action,el){
  if(a==='apply'){state.lang=$('#lang').value;state.currency=$('#currency').value;limit='';render()}
  if(a==='auto'){playing=!playing;clearInterval(timer);if(playing)timer=setInterval(()=>cycle(1),6500);cycle(0);$('.hero [data-act=auto]').focus({preventScroll:true})}
  if(a==='next'||a==='prev'){cycle(a==='next'?1:-1);$('.hero [data-act='+a+']').focus({preventScroll:true})}
+ if(a==='watch')playFilm()
  if(a==='tour'){if(playing){stop();cycle(0)}step=0;run=!matchMedia('(prefers-reduced-motion: reduce)').matches;tourFrame()}
  if(a==='toggle'){run=!run;if(step===stops.length-1)step=0;tourFrame()}
  if(a==='back'||a==='forward')move(a==='back'?-1:1)
@@ -296,7 +335,7 @@ document.onsubmit=e=>{
  save()
 }
 function arrow(n){if(modal.open){if(modal.classList.contains('tour'))move(n)}else if($('.hero')&&$('.hero').getBoundingClientRect().bottom>0)cycle(n);else if($('.photo'))click('angle:'+(1-angle))}
-document.onkeydown=e=>{if(['ArrowRight','ArrowLeft'].includes(e.key)&&!['INPUT','SELECT'].includes(e.target.tagName))arrow(e.key==='ArrowRight'?1:-1)}
+document.onkeydown=e=>{if(['ArrowRight','ArrowLeft'].includes(e.key)&&!['INPUT','SELECT','VIDEO'].includes(e.target.tagName))arrow(e.key==='ArrowRight'?1:-1)}
 let touch
 document.ontouchstart=e=>{touch=e.target.closest('.tour,.hero,.photo')?e.touches[0]:null}
 document.ontouchend=e=>{if(touch){let d=e.changedTouches[0];if(Math.abs(touch.clientX-d.clientX)>Math.max(50,Math.abs(d.clientY-touch.clientY)))arrow(d.clientX<touch.clientX?1:-1)}}

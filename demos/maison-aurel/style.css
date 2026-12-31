@@ -19,3 +19,32 @@ dialog{width:min(510px,94vw);color:inherit;background:#fcfaf6;border:none;paddin
 @media(max-width:355px){.progress span{width:24px}.assist{right:2%}.hero .actions{gap:9px}.hero .cta{padding:0 10px}}
 @media(min-width:761px) and (max-width:900px){.hero h1{font-size:6.2vw}.hero .actions{gap:10px}}
 @media(prefers-reduced-motion:no-preference){.zoom{scroll-behavior:auto}details[open] p{animation:enter .4s both}}
+
+/* The interactive tour and the collection film have separate controls. */
+.film-links{display:inline-flex;align-items:center;gap:22px;flex-wrap:wrap}
+.hero .film-links .play{white-space:nowrap;text-shadow:0 1px 5px #1e0706}
+.film-links [data-act=tour] svg{border:0;padding:7px;fill:none;stroke-width:1.25}
+.film-links [data-act=watch] svg{color:#29130d;fill:currentColor;background:var(--gold);border-color:var(--gold)}
+.maison-film{position:relative;background:#0b0806;color:#fff9ee;padding:0;isolation:isolate}
+.maison-film [hidden]{display:none}
+.maison-film video,.film-poster{display:block;width:100%;aspect-ratio:16/9;max-height:100dvh;object-fit:contain}
+.film-poster{position:relative;overflow:hidden;background:#100a07}
+.film-poster:hover{opacity:1}
+.film-poster img{position:absolute;inset:0;height:100%;object-fit:cover}
+.film-poster span{position:absolute;top:33%;left:50%;transform:translate(-50%,-50%);display:inline-flex;align-items:center;white-space:nowrap;gap:14px;padding:15px 23px;border-radius:40px;border:1px solid #edcf99cc;box-shadow:0 6px 36px #17090244;background:#140f0be6;font-size:12px;letter-spacing:.14em;text-transform:uppercase;transition:background .22s}
+.film-poster svg{width:18px;height:18px;fill:currentColor;color:#f4d39b}
+.film-poster time{letter-spacing:.08em;border-inline-start:1px solid #e1c39570;padding-inline-start:14px;color:#f4d39b}
+.film-poster:hover span,.film-poster:focus-visible span{background:var(--wine)}
+.maison-film :focus-visible{outline:3px solid #ffdfa9;outline-offset:-4px}
+.maison-film p{padding:15px;margin:0;text-align:center}
+@media(max-width:1000px){.film-links{gap:16px}}
+@media(max-width:760px){
+ .hero .actions{flex-direction:column;align-items:flex-start;gap:12px}
+ .film-links{gap:8px 19px}
+ .film-links [data-act=tour] svg{padding:5px}
+ .film-poster span{padding:12px 18px;gap:10px;font-size:11px}
+}
+@media(max-width:760px) and (orientation:portrait){
+ .maison-film video,.film-poster{aspect-ratio:9/16}
+ .film-poster span{top:40%}
+}

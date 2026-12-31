@@ -19,7 +19,7 @@
   <meta property="og:video:width" content="1080">
   <meta property="og:video:height" content="1920">
   <meta name="twitter:card" content="summary_large_image">
-  <link rel="stylesheet" href="./film.css">
+  <link rel="stylesheet" href="./film.css?v=wide-view-1">
   <link rel="stylesheet" href="./tour.css">
   <script defer src="./film.js"></script>
   <script defer src="./tour.js"></script>
@@ -37,11 +37,15 @@
 </header>
 <main>
   <div class="stage" id="film">
+    <div class="film-wing film-wing-left" aria-hidden="true"><img src="./tour-dashboard.webp" alt="" width="900" height="1600"></div>
+    <div class="film-player">
     <video id="nexacoin-video" width="1080" height="1920" controls playsinline preload="none" poster="./poster.webp" aria-label="NEXACOIN crypto exchange concept film, 58 seconds">
       <source src="./nexacoin.mp4" type="video/mp4">
       <a href="./nexacoin.mp4">Open the NEXACOIN film</a>
     </video>
     <button class="play" type="button" hidden><span class="triangle" aria-hidden="true"></span>Play film <span class="duration">0:58</span></button>
+    </div>
+    <div class="film-wing film-wing-right" aria-hidden="true"><img src="./tour-mobile.webp" alt="" width="900" height="1600"></div>
   </div>
   <section aria-labelledby="title">
     <p class="kicker">Crypto <span aria-hidden="true">/</span> Concept film</p>

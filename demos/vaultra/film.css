@@ -57,3 +57,30 @@ h1{margin:12px 0 14px;font:400 clamp(3.2rem,7vw,6.12rem)/1.03 Georgia,serif;lett
 @media(max-width:420px){.actions{display:grid;grid-template-columns:1fr}.note{font-size:.75rem}}
 @media(max-width:350px){.chapters img{width:54px;height:41px}.chapters button{gap:8px;font-size:.89rem}}
 @media(forced-colors:active){h1{-webkit-text-fill-color:currentColor}}
+
+/* Wide cinematic presentation: preserve the complete 9:16 master, with
+   approved scene artwork either side and the information below the film. */
+.film-player{position:relative;min-width:0;width:100%;height:100%;aspect-ratio:9/16;isolation:isolate}
+.film-wing{display:none}
+@media(min-width:761px){
+  header{width:min(96%,1680px)}
+  main{display:block;width:100%;max-width:1920px;min-height:auto;padding:0 0 48px}
+  .stage{--film-height:clamp(620px,calc(100svh - 78px),860px);display:grid;grid-template-columns:minmax(0,1fr) minmax(0,calc(var(--film-height) * .5625)) minmax(0,1fr);gap:0;align-items:stretch;justify-self:auto;width:100%;height:var(--film-height);aspect-ratio:auto;margin:0;border-radius:0;box-shadow:none;border-block:1px solid var(--line);background:#050910}
+  .film-player{width:100%;height:100%;aspect-ratio:auto;z-index:1;box-shadow:0 0 30px #0009;outline:1px solid #d4af3760}
+  .film-player video{object-fit:contain;width:100%;height:100%}
+  .film-player .play{top:50%;bottom:auto;transform:translate(-50%,-50%)}
+  .film-wing{display:block;position:relative;min-width:0;overflow:hidden;background:#071225}
+  .film-wing img{display:block;width:100%;height:100%;object-fit:cover;object-position:center;opacity:.86}
+  .film-wing::after{content:'';position:absolute;inset:0;pointer-events:none;background:linear-gradient(0deg,#0609105c,transparent 36%,transparent 70%,#06091037)}
+  .film-wing-left::after{background:linear-gradient(90deg,#05091024 0%,transparent 32%,#05091086 100%)}
+  .film-wing-right::after{background:linear-gradient(270deg,#05091024 0%,transparent 32%,#05091086 100%)}
+  main>section{width:min(92%,1280px);max-width:none;margin:0 auto;padding:32px 0 0}
+  main>section h1{font-size:clamp(2.9rem,5.2vw,5.4rem);line-height:1.05}
+  .intro{max-width:none}
+  .chapters{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:10px;margin-top:20px;border-top:0}
+  .chapters button{min-width:0;grid-template-columns:64px minmax(0,1fr) auto;gap:10px;border:1px solid var(--line);padding:10px;border-radius:8px}
+  .chapters img{width:64px;height:48px}
+  .chapters span{font-size:.9rem}
+  .actions{margin-top:22px;max-width:620px}
+}
+@media(max-width:760px){.film-player{width:100%;height:100%;aspect-ratio:9/16}}
